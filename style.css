@@ -140,7 +140,6 @@ button:hover:enabled {
   display: block;
   text-align: left;
   width: 100%;
-  border-bottom: 1px solid var(--line);
   padding: 16px 12px;
   font-weight: 400;
 }
@@ -632,4 +631,27 @@ article .authorWork:hover {
   #daily .today {
     display: none;
   }
+}
+.shelf-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.archive-action {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#archives {
+  margin-top: 12px;
+}
+#archives summary {
+  display: list-item;
+  line-height: 48px;
+}
+#archives .shelf-row {
+  padding: 10px 0;
 }

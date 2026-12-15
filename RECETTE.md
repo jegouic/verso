@@ -13,7 +13,7 @@ Base de comparaison `7282549` sur `main`. Tests sur Linux, Chromium 156.0.8078.7
 | Import et export JSON | Conforme | Téléchargement et comparaison après restauration, annulation et refus d’une source dangereuse | Remplacement intégral après confirmation |
 | Fonctionnalités du prototype | Corrigé | Ajout, lecture, statistiques, apprentissage, récitation guidée, deux indices, correction, révélation, notation, fin de révision et quatre intervalles de départ testés | Élisions sans apostrophe désormais acceptées |
 | GitHub Pages et gratuité | Compatible en local | Serveur statique sous /verso/, API Pages confirmant la construction de main, ressources locales sans service payant | Accès HTTP public bloqué par le proxy (403), branche de recette non déployée |
-| Conservation lors des mises à jour | Conforme au scénario | Migration depuis v1, remplacement du cache 4 par le 6, comparaison de la sauvegarde après redémarrage, maintien du cache d’une autre application | Simulation locale avec anciennes ressources issues de Git et titre témoin |
+| Conservation lors des mises à jour | Conforme au scénario | Migration depuis v1, remplacement du cache 4 par le 7, comparaison de la sauvegarde après redémarrage, maintien du cache d’une autre application | Simulation locale avec anciennes ressources issues de Git et titre témoin |
 | Architecture et évolutions | Conforme à la revue | Inspection de storage.js, scheduler.js et du format versionné. Calcul des échéances testé à date fixe | Supabase et FSRS restent hors périmètre |
 | Documentation | Conforme | Relecture du README, des principes et conventions AGENTS.md et des sept thèmes de ROADMAP.md | L’anthologie figure déjà dans main |
 | Non-régression de l’anthologie | Conforme | Validateur des 127 textes, 9 collections et 30 fiches, filtres, favoris et ajout hors ligne à deux largeurs | Aucun contrôle éditorial externe |
@@ -27,6 +27,7 @@ python3 scripts/validate.py
 python3 tests/smoke.py
 python3 tests/anthology.py
 python3 tests/setup.py
+python3 tests/archive.py
 python3 tests/update.py
 ```
 

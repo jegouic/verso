@@ -44,6 +44,7 @@ export function decode(raw) {
         typeof p.id === "string" &&
         /^[\w-]+$/.test(p.id) &&
         !ids.has(p.id) &&
+        (p.archived === undefined || typeof p.archived === "boolean") &&
         typeof p.title === "string" &&
         p.title.trim() &&
         typeof p.author === "string" &&

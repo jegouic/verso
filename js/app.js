@@ -52,10 +52,11 @@ let mode = "read",
   shown = false,
   correct = false;
 function selected() {
-  return db.poems.find((p) => p.id === db.selected) || db.poems[0];
+  return db.poems.find((p) => !p.archived && p.id === db.selected) ||
+    db.poems.find((p) => !p.archived);
 }
 function due() {
-  return db.poems.flatMap((p) =>
+  return db.poems.filter((p) => !p.archived).flatMap((p) =>
     lines(p)
       .map((_, i) => ({ p, i }))
       .filter((c) => {
@@ -70,22 +71,53 @@ function mastered(p) {
 function renderSide() {
   const count = due().length;
   $("dueCount").textContent = count ? " · " + count : "";
+  const archived = db.poems.filter((p) => p.archived);
+  const active = selected();
   $("library").innerHTML =
     '<div class="eyebrow">Mes poèmes</div>' +
-    db.poems
+    db.poems.filter((p) => !p.archived)
       .map((p) => {
         const n = lines(p).length,
           seen = lines(p).filter((_, i) => info(p, i).attempts > 0).length;
-        return /* HTML */ `<button
-          class="sideitem ${p.id === db.selected ? "active" : ""}"
+        return /* HTML */ `<div class="shelf-row"><button
+          class="sideitem ${p === active ? "active" : ""}"
           data-poem="${esc(p.id)}"
         >
           <strong>${esc(p.title)}</strong
           ><span class="small">${esc(p.author || "Auteur inconnu")}</span>
           ${seen ? `<span class="reading">${seen}/${n} vers étudiés</span>` : ""}
-        </button>`;
+        </button>
+        <button class="archive-action" data-archive="${esc(p.id)}"
+          aria-label="Archiver ${esc(p.title)}">Archiver</button></div>`;
       })
-      .join("");
+      .join("") +
+    (archived.length ? `<details id="archives" ${active ? "" : "open"}>
+      <summary>Poèmes archivés (${archived.length})</summary>
+      ${archived.map((p) => `<div class="shelf-row">
+        <div><strong>${esc(p.title)}</strong><br><span class="small">${esc(p.author)}</span></div>
+        <button class="archive-action" data-restore="${esc(p.id)}"
+          aria-label="Restaurer ${esc(p.title)}">Restaurer</button></div>`).join("")}
+    </details>` : "");
+  for (const button of $("library").querySelectorAll("[data-archive], [data-restore]")) {
+    button.onclick = () => {
+      const { archive, restore } = button.dataset;
+      const poem = db.poems.find((p) => p.id === (archive || restore));
+      if (archive) {
+        if (!confirm(`Archiver « ${poem.title} » ? Le poème quittera le répertoire actif et les révisions. Ta progression sera conservée.${session ? " La séance en cours sera interrompue." : ""}`)) return;
+        poem.archived = true;
+        // La sauvegarde v2 exige un identifiant valide, même si tout est archivé.
+        db.selected = selected()?.id || poem.id;
+      } else {
+        delete poem.archived;
+        db.selected = poem.id;
+        closeLibrary();
+      }
+      session = null;
+      mode = "read";
+      save();
+      render();
+    };
+  }
   document.querySelectorAll("[data-poem]").forEach(
     (b) =>
       (b.onclick = () => {
@@ -108,8 +140,20 @@ function render() {
     renderSession();
     return;
   }
-  const p = selected(),
-    ls = lines(p),
+  const p = selected();
+  if (!p) {
+    $("main").innerHTML = `<h1>Aucun poème actif</h1>
+      <p>Retrouve tes textes dans « Poèmes archivés » ou choisis un nouveau poème dans <a href="#anthologie">l’anthologie</a>.</p>
+      <button id="showArchives" class="btn">Voir les archives</button>`;
+    $("showArchives").onclick = () => {
+      $("shelf").classList.add("open");
+      $("toggle").setAttribute("aria-expanded", "true");
+      $("archives").open = true;
+      $("archives").querySelector("summary").focus();
+    };
+    return;
+  }
+  const ls = lines(p),
     m = mastered(p),
     seen = ls.filter((_, i) => info(p, i).attempts > 0).length,
     d = due().filter((c) => c.p.id === p.id).length;
@@ -523,6 +567,7 @@ if ("serviceWorker" in navigator) {
 
 function statusOf(p) {
   if (!p) return "Hors répertoire";
+  if (p.archived) return "Archivé";
   const verses = lines(p);
   if (mastered(p) === verses.length) return "Maîtrisé";
   const seen = verses.filter((_, i) => info(p, i).attempts);
@@ -750,8 +795,8 @@ function poemPage(p, authors) {
  <button class="by" id="writer">${esc(p.author)} (${esc(authorDates(p))})</button>
  ${profile ? `<a class="directoryLink" href="#auteur/${esc(profile.id)}">Fiche de l’auteur →</a>` : ""}</div>
  <p class="lead">${esc(p.intro)}</p><p class="small">${description(p)} · ${p.words} mots<br>${esc([p.movement, ...p.themes].join(" · "))}</p>
- <div class="actions"><button id="begin" class="btn primary">${started ? "Reprendre" : "Commencer"} l’apprentissage</button>
- ${copy ? '<button class="btn" id="openCopy">Voir dans mon répertoire</button>' : '<button class="btn" id="enroll">Ajouter à mon répertoire</button>'}
+ <div class="actions"><button id="begin" class="btn primary">${copy?.archived ? "Restaurer et apprendre" : started ? "Reprendre l’apprentissage" : "Commencer l’apprentissage"}</button>
+ ${copy ? '<button class="btn" id="openCopy">' + (copy.archived ? "Restaurer dans mon répertoire" : "Voir dans mon répertoire") + '</button>' : '<button class="btn" id="enroll">Ajouter à mon répertoire</button>'}
  <button id="heart" class="btn" aria-pressed="${!!favorite(p)}">${favorite(p) ? "Retirer des favoris" : "Ajouter aux favoris"}</button></div>
  ${copy && copy.text !== text ? "<p>Ton répertoire conserve une autre version. Tu apprendras cette copie personnelle.</p>" : ""}
  <div class="poem">${p.stanzas.map((s, i) => `${p.envoi && i === p.stanzas.length - 1 ? '<div class="eyebrow">Envoi</div>' : ""}<p>${s.map((v) => `<span>${esc(v)}</span>`).join("")}</p>`).join("")}</div>
@@ -766,6 +811,7 @@ function poemPage(p, authors) {
   }
   function openCopy(learn) {
     enroll();
+    if (copy) delete copy.archived;
     db.selected = p.id;
     session = null;
     mode = "read";

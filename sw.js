@@ -1,5 +1,5 @@
 const prefix = "verso:" + self.registration.scope + ":";
-const cacheName = prefix + "6";
+const cacheName = prefix + "7";
 const files = [
   "./",
   "index.html",

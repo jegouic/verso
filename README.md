@@ -6,6 +6,8 @@ Application personnelle de mémorisation de poésie, utilisable hors connexion. 
 
 Le prototype monolithique est séparé en HTML, CSS et modules JavaScript. Sur téléphone, le bouton **Choisir un poème** déplie les poèmes et la commande d’ajout. Sur ordinateur, ils restent visibles à gauche.
 
+**Archiver** retire le poème de la liste active et des révisions sans effacer son texte ni ses résultats. Ouvre **Poèmes archivés** puis **Restaurer** pour le reprendre. Les échéances passées redeviennent immédiatement dues. L’export JSON inclut les archives, avec le champ facultatif `archived` sur chaque poème.
+
 **Apprendre** présente jusqu’à six vers en donnant priorité aux nouveaux. **Réciter** parcourt le texte vers par vers. Deux indices et l’affichage de la réponse restent disponibles. **Réviser aujourd’hui** rassemble les vers arrivés à échéance. Le calcul du prototype est conservé, avec un premier rappel à dix minutes pour « À revoir » et des intervalles progressifs allant jusqu’à 120 jours. Le bouton **Progression** détaille les résultats.
 
 ## Installation et utilisation hors ligne

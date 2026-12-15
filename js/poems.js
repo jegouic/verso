@@ -4,6 +4,10 @@ async function read(name) {
   return response.json();
 }
 export const initial = await read("initial");
-export const catalogue = Promise.all([read("poems"), read("collections")])
-  .then(([poems, collections]) => ({ poems, collections }))
+export const catalogue = Promise.all([
+  read("poems"),
+  read("collections"),
+  read("authors"),
+])
+  .then(([poems, collections, authors]) => ({ poems, collections, authors }))
   .catch(() => null);

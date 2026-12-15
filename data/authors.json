@@ -1,0 +1,440 @@
+[
+  {
+    "id": "christine-de-pizan",
+    "name": "Christine de Pizan",
+    "birth": 1364,
+    "death": 1430,
+    "movement": "Poésie médiévale",
+    "bio": "Née à Venise et élevée à la cour de France, elle vit de sa plume après son veuvage. Dans les ballades et les rondeaux, le retour obstiné des mêmes mots donne une forme à l’absence.",
+    "selection": [
+      "christine-de-pizan-seulete-suy-et-seulete-vueil-estre",
+      "christine-de-pizan-quelque-chiere-que-je-face",
+      "christine-de-pizan-en-esperant-de-mieulx-avoir"
+    ],
+    "references": [],
+    "approxBirth": true,
+    "approxDeath": true
+  },
+  {
+    "id": "jean-de-la-fontaine",
+    "name": "Jean de La Fontaine",
+    "birth": 1621,
+    "death": 1695,
+    "movement": "Classicisme",
+    "bio": "Au XVIIᵉ siècle, La Fontaine emprunte à Ésope et à bien d’autres conteurs. Les longueurs de vers changent au fil du récit pour faire entendre une flatterie, un reproche ou une réplique qui met fin au débat.",
+    "selection": [
+      "jean-de-la-fontaine-la-cigale-et-la-fourmi",
+      "jean-de-la-fontaine-le-corbeau-et-le-renard",
+      "jean-de-la-fontaine-le-loup-et-le-chien",
+      "jean-de-la-fontaine-le-loup-et-l-agneau",
+      "jean-de-la-fontaine-le-chene-et-le-roseau"
+    ],
+    "references": []
+  },
+  {
+    "id": "pierre-de-ronsard",
+    "name": "Pierre de Ronsard",
+    "birth": 1524,
+    "death": 1585,
+    "movement": "La Pléiade",
+    "bio": "Au sein de la Pléiade, le poète vendômois adapte en français l’ode antique et le sonnet italien. Ses poèmes amoureux mesurent souvent le temps à la vie d’une fleur.",
+    "selection": [
+      "pierre-de-ronsard-a-cassandre-mignonne-allons-voir-si-la-rose",
+      "pierre-de-ronsard-a-un-aubespin",
+      "pierre-de-ronsard-chanson-pour-boire-dessus-lherbe-tendre"
+    ],
+    "references": []
+  },
+  {
+    "id": "joachim-du-bellay",
+    "name": "Joachim du Bellay",
+    "birth": 1522,
+    "death": 1560,
+    "movement": "La Pléiade",
+    "bio": "Auteur de la Défense et illustration de la langue française, il séjourne à Rome de 1553 à 1557. La distance transforme son Anjou natal en pays de mémoire.",
+    "selection": [
+      "joachim-du-bellay-heureux-qui-comme-ulysse",
+      "joachim-du-bellay-dun-vanneur-de-bled-aux-vents",
+      "joachim-du-bellay-si-nostre-vie-est-moins-quune-journee"
+    ],
+    "references": [],
+    "approxBirth": true
+  },
+  {
+    "id": "francois-de-malherbe",
+    "name": "François de Malherbe",
+    "birth": 1555,
+    "death": 1628,
+    "movement": "Classicisme",
+    "bio": "Né à Caen, Malherbe devient poète de cour sous Henri IV. Dans ses stances, la régularité des retours de rimes et des pauses soutient une parole qui cherche à consoler.",
+    "selection": [
+      "francois-de-malherbe-consolation-a-monsieur-du-perier"
+    ],
+    "references": [
+      "Les Larmes de saint Pierre",
+      "Prière pour le roi Henri le Grand allant en Limousin"
+    ]
+  },
+  {
+    "id": "nicolas-boileau",
+    "name": "Nicolas Boileau",
+    "birth": 1636,
+    "death": 1711,
+    "movement": "Classicisme",
+    "bio": "Satiriste et critique, Boileau observe les travers de ses contemporains. Dans L’Art poétique, il adresse aux écrivains des conseils dont le rythme facilite encore la mémorisation.",
+    "selection": [
+      "nicolas-boileau-lart-poetique-chant-i-extrait",
+      "nicolas-boileau-enigme",
+      "nicolas-boileau-lamateur-dhorloges"
+    ],
+    "references": []
+  },
+  {
+    "id": "victor-hugo",
+    "name": "Victor Hugo",
+    "birth": 1802,
+    "death": 1885,
+    "movement": "Romantisme",
+    "bio": "Dans Les Contemplations, Hugo rassemble des souvenirs de jeunesse, des scènes de famille et les poèmes écrits après la mort de sa fille Léopoldine. Une promenade peut y devenir un dialogue avec une absente.",
+    "selection": [
+      "hugo",
+      "victor-hugo-la-coccinelle",
+      "victor-hugo-quand-nous-habitions-tous-ensemble",
+      "victor-hugo-veni-vidi-vixi",
+      "victor-hugo-aux-feuillantines"
+    ],
+    "references": []
+  },
+  {
+    "id": "alfred-de-musset",
+    "name": "Alfred de Musset",
+    "birth": 1810,
+    "death": 1857,
+    "movement": "Romantisme",
+    "bio": "Poète et dramaturge romantique, Musset fait circuler ses chansons entre la scène et la page. Ses personnages savent déclarer leur amour tout en prétendant le taire.",
+    "selection": [
+      "alfred-de-musset-sur-une-morte",
+      "alfred-de-musset-au-lecteur",
+      "alfred-de-musset-chanson-de-fortunio"
+    ],
+    "references": []
+  },
+  {
+    "id": "elisa-mercoeur",
+    "name": "Élisa Mercœur",
+    "birth": 1809,
+    "death": 1835,
+    "movement": "Romantisme",
+    "bio": "Née à Nantes, elle publie adolescente son premier volume de poésie en 1827. Sa mère rassemble après sa mort ses poèmes et ses textes en prose dans une édition accompagnée de souvenirs biographiques.",
+    "selection": [],
+    "references": [
+      "Poésies (1827)",
+      "Œuvres complètes (1843)"
+    ],
+    "note": "Ses œuvres sont dans le domaine public. Verso attend une transcription vérifiée avant de les proposer à la lecture."
+  },
+  {
+    "id": "marceline-desbordes-valmore",
+    "name": "Marceline Desbordes-Valmore",
+    "birth": 1786,
+    "death": 1859,
+    "movement": "Romantisme",
+    "bio": "D’abord comédienne et chanteuse, elle prête aux voix de l’enfance et du deuil les rythmes de la chanson. De brusques changements de mètre font entendre l’émotion dans la phrase.",
+    "selection": [
+      "marceline-desbordes-valmore-les-roses-de-saadi",
+      "marceline-desbordes-valmore-dormeuse",
+      "marceline-desbordes-valmore-la-petite-pleureuse-a-sa-mere",
+      "marceline-desbordes-valmore-ma-fille"
+    ],
+    "references": []
+  },
+  {
+    "id": "charles-baudelaire",
+    "name": "Charles Baudelaire",
+    "birth": 1821,
+    "death": 1867,
+    "movement": "Modernité poétique",
+    "bio": "Le poète des Fleurs du mal observe les rues de Paris et rêve de départs. Une odeur, un regard ou un son suffit à faire basculer le lecteur dans un autre paysage.",
+    "selection": [
+      "charles-baudelaire-lalbatros",
+      "charles-baudelaire-correspondances",
+      "charles-baudelaire-a-une-passante",
+      "charles-baudelaire-linvitation-au-voyage",
+      "charles-baudelaire-harmonie-du-soir"
+    ],
+    "references": []
+  },
+  {
+    "id": "paul-verlaine",
+    "name": "Paul Verlaine",
+    "birth": 1844,
+    "death": 1896,
+    "movement": "Symbolisme",
+    "bio": "Des Poèmes saturniens aux Romances sans paroles, Verlaine travaille les demi-teintes et les sonorités. Les répétitions rapprochent parfois ses vers d’une mélodie entendue de loin.",
+    "selection": [
+      "verlaine",
+      "paul-verlaine-clair-de-lune",
+      "paul-verlaine-mon-reve-familier",
+      "paul-verlaine-marine",
+      "paul-verlaine-spleen"
+    ],
+    "references": []
+  },
+  {
+    "id": "arthur-rimbaud",
+    "name": "Arthur Rimbaud",
+    "birth": 1854,
+    "death": 1891,
+    "movement": "Modernité poétique",
+    "bio": "Né à Charleville, Rimbaud compose très jeune ses premiers poèmes et fréquente les cercles poétiques parisiens. Du sonnet au poème en prose, il change sans cesse la manière de voir et de nommer le monde.",
+    "selection": [
+      "arthur-rimbaud-sensation",
+      "rimbaud",
+      "arthur-rimbaud-ma-boheme",
+      "arthur-rimbaud-voyelles",
+      "arthur-rimbaud-le-bateau-ivre"
+    ],
+    "references": []
+  },
+  {
+    "id": "renee-vivien",
+    "name": "Renée Vivien",
+    "birth": 1877,
+    "death": 1909,
+    "movement": "Symbolisme",
+    "bio": "Née à Londres, Pauline Tarn choisit le français et le nom de Renée Vivien. Lectrice et traductrice de Sappho, elle reprend les formes antiques pour écrire le désir amoureux entre femmes.",
+    "selection": [
+      "renee-vivien-les-solitaires",
+      "renee-vivien-sur-le-rythme-saphique",
+      "renee-vivien-sonnet-pour-la-lune",
+      "renee-vivien-hymne-a-la-lenteur",
+      "renee-vivien-je-taime-detre-faible"
+    ],
+    "references": []
+  },
+  {
+    "id": "anna-de-noailles",
+    "name": "Anna de Noailles",
+    "birth": 1876,
+    "death": 1933,
+    "movement": "Lyrisme",
+    "bio": "Issue d’une famille d’origine roumaine et grecque, elle publie Le Cœur innombrable en 1901. Sa poésie associe la précision des sensations au sentiment aigu du temps qui passe.",
+    "selection": [
+      "anna-de-noailles-jai-tant-reve-par-vous",
+      "anna-de-noailles-je-dormais-je-meveille",
+      "anna-de-noailles-jespere-de-mourir"
+    ],
+    "references": []
+  },
+  {
+    "id": "guillaume-apollinaire",
+    "name": "Guillaume Apollinaire",
+    "birth": 1880,
+    "death": 1918,
+    "movement": "Esprit nouveau",
+    "bio": "Né à Rome et installé à Paris, il fréquente les peintres de l’avant-garde. Ses manuscrits permettent de suivre les transformations du rythme et de la ponctuation qui précèdent la publication d’Alcools.",
+    "selection": [
+      "guillaume-apollinaire-le-pont-mirabeau",
+      "guillaume-apollinaire-chantre",
+      "guillaume-apollinaire-ladieu"
+    ],
+    "references": []
+  },
+  {
+    "id": "andre-breton",
+    "name": "André Breton",
+    "birth": 1896,
+    "death": 1966,
+    "movement": "Surréalisme",
+    "bio": "Cofondateur du surréalisme, Breton publie en 1924 le premier Manifeste du surréalisme. L’écriture automatique, les rêves et les rencontres imprévues nourrissent sa recherche poétique.",
+    "selection": [],
+    "references": [
+      "L’Union libre",
+      "Clair de terre",
+      "Le Revolver à cheveux blancs"
+    ]
+  },
+  {
+    "id": "paul-eluard",
+    "name": "Paul Éluard",
+    "birth": 1895,
+    "death": 1952,
+    "movement": "Surréalisme",
+    "bio": "Passé par Dada puis le surréalisme, Éluard écrit aussi dans la clandestinité sous l’Occupation. La répétition, familière à sa poésie amoureuse, porte dans Liberté une parole de résistance.",
+    "selection": [
+      "paul-eluard-liberte",
+      "paul-eluard-lamoureuse",
+      "paul-eluard-la-courbe-de-tes-yeux"
+    ],
+    "references": []
+  },
+  {
+    "id": "louis-aragon",
+    "name": "Louis Aragon",
+    "birth": 1897,
+    "death": 1982,
+    "movement": "Surréalisme et poésie engagée",
+    "bio": "Membre du premier groupe surréaliste, Aragon revient pendant la Résistance à la rime et aux formes chantées. Plusieurs de ses poèmes ont connu une seconde vie en musique.",
+    "selection": [],
+    "references": [
+      "Les Yeux d’Elsa",
+      "La Rose et le Réséda",
+      "Strophes pour se souvenir"
+    ]
+  },
+  {
+    "id": "robert-desnos",
+    "name": "Robert Desnos",
+    "birth": 1900,
+    "death": 1945,
+    "movement": "Surréalisme",
+    "bio": "Dans les années 1920, Desnos participe aux expériences de sommeil hypnotique du groupe surréaliste. Il écrit pour la radio, s’engage dans la Résistance et meurt du typhus à Terezín en 1945, peu après la libération du camp.",
+    "selection": [],
+    "references": [
+      "J’ai tant rêvé de toi",
+      "La Fourmi",
+      "Le Pélican"
+    ]
+  },
+  {
+    "id": "raymond-queneau",
+    "name": "Raymond Queneau",
+    "birth": 1903,
+    "death": 1976,
+    "movement": "Oulipo",
+    "bio": "Cofondateur de l’Oulipo en 1960, Queneau joue avec les règles de composition et les sons du français parlé. Dans Cent mille milliards de poèmes, le lecteur assemble lui-même des sonnets.",
+    "selection": [],
+    "references": [
+      "Cent mille milliards de poèmes",
+      "Pour un art poétique",
+      "Si tu t’imagines"
+    ]
+  },
+  {
+    "id": "jacques-prevert",
+    "name": "Jacques Prévert",
+    "birth": 1900,
+    "death": 1977,
+    "movement": "Poésie du quotidien",
+    "bio": "Scénariste et poète, Prévert fait entrer dans Paroles les voix de la rue et de la salle de classe. Ses listes et ses jeux de mots déjouent les automatismes du langage.",
+    "selection": [],
+    "references": [
+      "Barbara",
+      "Le Cancre",
+      "Déjeuner du matin"
+    ]
+  },
+  {
+    "id": "andree-chedid",
+    "name": "Andrée Chedid",
+    "birth": 1920,
+    "death": 2011,
+    "movement": "Poésie contemporaine",
+    "bio": "Née au Caire dans une famille libanaise, elle s’installe à Paris en 1946. Dans ses récits comme dans ses poèmes, elle interroge les liens qui traversent les générations et les frontières.",
+    "selection": [],
+    "references": [
+      "Terre et poésie",
+      "Fraternité de la parole",
+      "Rythmes"
+    ]
+  },
+  {
+    "id": "cecile-sauvage",
+    "name": "Cécile Sauvage",
+    "birth": 1883,
+    "death": 1927,
+    "movement": "Lyrisme",
+    "bio": "Originaire des Alpes de Haute-Provence, Cécile Sauvage prête une attention particulière aux sons du paysage. L’Âme en bourgeon accompagne l’attente de son fils, le futur compositeur Olivier Messiaen.",
+    "selection": [
+      "cecile-sauvage-je-suis-nee-au-milieu-du-jour",
+      "cecile-sauvage-le-bonheur-est-melancolique",
+      "cecile-sauvage-je-me-souviens-de-mon-enfance"
+    ],
+    "references": []
+  },
+  {
+    "id": "genevieve-pastre",
+    "name": "Geneviève Pastre",
+    "birth": 1924,
+    "death": 2012,
+    "movement": "Poésie contemporaine",
+    "bio": "Poétesse, éditrice et militante lesbienne, elle crée sa propre maison d’édition et contribue à rendre visibles les écritures lesbiennes en France. Ses essais et ses mémoires éclairent son engagement.",
+    "selection": [],
+    "references": [
+      "De l’amour lesbien (essai)",
+      "Athènes et le péril saphique (essai)",
+      "Une femme en apesanteur (mémoires)"
+    ]
+  },
+  {
+    "id": "louise-labe",
+    "name": "Louise Labé",
+    "birth": 1524,
+    "death": 1566,
+    "movement": "Renaissance",
+    "bio": "Publiées à Lyon en 1555, ses Œuvres réunissent prose, élégies et sonnets. Dans le dernier sonnet, la voix qui a confié ses contradictions amoureuses se tourne vers ses lectrices.",
+    "selection": [
+      "louise-labe-je-vis-je-meurs",
+      "louise-labe-baise-mencor",
+      "louise-labe-ne-reprenez-dames-si-jai-ayme"
+    ],
+    "references": [],
+    "approxBirth": true
+  },
+  {
+    "id": "marguerite-yourcenar",
+    "name": "Marguerite Yourcenar",
+    "birth": 1903,
+    "death": 1987,
+    "movement": "Humanisme",
+    "bio": "Née à Bruxelles, elle partage sa vie entre l’Europe et les États-Unis. Dans Feux, les figures de la mythologie et de l’histoire antique prêtent leur voix aux passions contemporaines.",
+    "selection": [],
+    "references": [
+      "Les Charités d’Alcippe",
+      "Feux",
+      "Les Dieux ne sont pas morts"
+    ]
+  },
+  {
+    "id": "claude-roy",
+    "name": "Claude Roy",
+    "birth": 1915,
+    "death": 1997,
+    "movement": "Poésie contemporaine",
+    "bio": "Poète, romancier et grand lecteur de poésie chinoise, Claude Roy écrit pour les adultes et les enfants. Les animaux et les objets familiers lui offrent un terrain de jeu pour la langue.",
+    "selection": [],
+    "references": [
+      "Enfantasques",
+      "L’Enfant qui battait la campagne",
+      "La Maison qui s’envole (conte)"
+    ]
+  },
+  {
+    "id": "aime-cesaire",
+    "name": "Aimé Césaire",
+    "birth": 1913,
+    "death": 2008,
+    "movement": "Négritude",
+    "bio": "Né en Martinique, Césaire élabore avec Senghor et Damas la notion de négritude. Dans Cahier d’un retour au pays natal, la voix qui revient au pays devient progressivement collective.",
+    "selection": [],
+    "references": [
+      "Cahier d’un retour au pays natal",
+      "Les Armes miraculeuses",
+      "Soleil cou coupé"
+    ]
+  },
+  {
+    "id": "leopold-sedar-senghor",
+    "name": "Léopold Sédar Senghor",
+    "birth": 1906,
+    "death": 2001,
+    "movement": "Négritude",
+    "bio": "Poète sénégalais et premier président du Sénégal indépendant, Senghor donne au rythme et à la voix une place centrale. Il précise parfois les instruments qui pourraient accompagner la récitation.",
+    "selection": [],
+    "references": [
+      "Femme noire",
+      "Prière aux masques",
+      "Joal"
+    ]
+  }
+]

@@ -27,22 +27,29 @@ def extract(p, folder, corpus):
         return [lines[int(start)-1:int(end)]]
 
     if "French Poetry Corpus" in p["edition"]:
-        author = p["author"].removeprefix("Guillaume ")
+        author = p["author"].removeprefix("Guillaume ").replace("Éluard", "Eluard")
         book, title = p["edition"].split(" · ")[-2:]
         versions = corpus[author][book]["poems"]
         matches = [v for k, v in versions.items() if k.strip() == title]
         check(len(matches) == 1, p["id"])
         raw = matches[0].strip()
+        if "excerptLines" in p:
+            first, last = p["excerptLines"]
+            raw = "\n".join(raw.splitlines()[first - 1:last])
     else:
         number = p["source"].split("/")[-1]
-        encoding = "latin1" if number in ("12246", "17941", "8591", "15112") else "utf8"
+        encoding = "latin1" if number in ("12246", "17941", "8591", "15112", "18061") else "utf8"
         path = next(folder.glob(number + "-*.txt"))
         lines = path.read_text(encoding=encoding).splitlines(keepends=True)
         if number == "12246":
             raw = "".join(lines[1823:1849]+["\n"]+lines[1852:1856])
         else:
             start, end = map(int, p["edition"].split("lignes ")[1].split("–"))
-            raw = "".join(l for l in lines[start - 1 if number in ("8591", "15112") else start:end] if "[Illustration]" not in l)
+            # Les premières éditions indexées incluent le titre à la première ligne.
+            offset = start if number in ("55554", "68327", "17941") else start - 1
+            raw = "".join(l for l in lines[offset:end] if "[Illustration]" not in l)
+            if number == "18061":
+                raw = re.sub(r"[ ]{2,}\d+$", "", raw, flags=re.MULTILINE)
         raw = textwrap.dedent(raw).strip("\n").replace("_", "")
     blocks = re.split(r"\n[ \t]*\n(?:[ \t]*\n)*", raw)
     stanzas = [[v.rstrip() for v in b.splitlines()] for b in blocks]

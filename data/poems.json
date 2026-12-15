@@ -1295,6 +1295,422 @@
     "difficulty": "Facile"
   },
   {
+    "id": "christine-de-pizan-seulete-suy-et-seulete-vueil-estre",
+    "author": "Christine de Pizan",
+    "birth": 1364,
+    "death": 1430,
+    "century": 14,
+    "movement": "Poésie médiévale",
+    "title": "Seulete suy et seulete vueil estre",
+    "book": "Cent Ballades · XI",
+    "year": null,
+    "themes": [
+      "Mélancolie",
+      "Amour"
+    ],
+    "intro": "La répétition de « Seulete » accompagne une veuve d’une pièce à l’autre, puis gagne le monde entier. La graphie suit l’édition de Maurice Roy.",
+    "source": "https://www.gutenberg.org/ebooks/18061",
+    "edition": "Œuvres poétiques, éd. Maurice Roy, t. I, 1886 · Projet Gutenberg n° 18061 · lignes 1578–1605",
+    "rights": "Domaine public en France · CPI L123-1 · décès en 1430, délai de 70 ans révolu.",
+    "approxBirth": true,
+    "approxDeath": true,
+    "stanzas": [
+      [
+        "Seulete suy et seulete vueil estre,",
+        "Seulete m'a mon doulz ami laissiée,",
+        "Seulete suy, sanz compaignon ne maistre,",
+        "Seulete suy, dolente et courrouciée,",
+        "Seulete suy en languour mesaisiée,",
+        "Seulete suy plus que nulle esgarée,",
+        "Seulete suy sanz ami demourée."
+      ],
+      [
+        "Seulete suy a huis ou a fenestre,",
+        "Seulete suy en un anglet muciée,",
+        "Seulete suy pour moy de plours repaistre,",
+        "Seulete suy, dolente ou apaisiée,",
+        "Seulete suy, riens n'est qui tant me siée,",
+        "Seulete suy en ma chambre enserrée,",
+        "Seulete suy sanz ami demourée."
+      ],
+      [
+        "Seulete suy partout et en tout estre.",
+        "Seulete suy, ou je voise ou je siée,",
+        "Seulete suy plus qu'autre riens terrestre,",
+        "Seulete suy de chascun delaissiée,",
+        "Seulete suy durement abaissiée,",
+        "Seulete suy souvent toute esplourée,",
+        "Seulete suy sanz ami demourée."
+      ],
+      [
+        "Princes, or est ma doulour commenciée:",
+        "Seulete suy de tout dueil menaciée,",
+        "Seulete suy plus tainte que morée,",
+        "Seulete suy sanz ami demourée."
+      ]
+    ],
+    "lines": 25,
+    "words": 146,
+    "difficulty": "Intermédiaire"
+  },
+  {
+    "id": "francois-de-malherbe-consolation-a-monsieur-du-perier",
+    "author": "François de Malherbe",
+    "birth": 1555,
+    "death": 1628,
+    "century": 17,
+    "movement": "Classicisme",
+    "title": "Consolation à Monsieur du Périer",
+    "book": "Poésies",
+    "year": null,
+    "themes": [
+      "Mélancolie",
+      "Temps"
+    ],
+    "intro": "À un père qui pleure sa fille, Malherbe adresse une suite de quatrains où chaque alexandrin trouve un écho plus bref. La rose d’un matin y figure la vie écourtée.",
+    "source": "https://www.gutenberg.org/ebooks/8591",
+    "edition": "French Lyrics, éd. A. G. Canfield · Projet Gutenberg n° 8591 · lignes 1495–1598",
+    "rights": "Domaine public en France · CPI L123-1 · décès en 1628, délai de 70 ans révolu.",
+    "stanzas": [
+      [
+        "Ta douleur, du Périer, sera donc éternelle,",
+        "     Et les tristes discours",
+        "Que te met en l'esprit l'amitié paternelle",
+        "     L'augmenteront toujours?"
+      ],
+      [
+        "Le malheur de ta fille, au tombeau descendue",
+        "     Par un commun trépas,",
+        "Est-ce quelque dédale où ta raison perdue",
+        "     Ne se retrouve pas?"
+      ],
+      [
+        "Je sais de quels appas son enfance était pleine,",
+        "     Et n'ai pas entrepris,",
+        "Injurieux ami, de soulager ta peine",
+        "     Avecque son mépris."
+      ],
+      [
+        "Mais elle était du monde, où les plus belles choses",
+        "     Ont le pire destin;",
+        "Et, rose, elle a vécu ce que vivent les roses,",
+        "     L'espace d'un matin."
+      ],
+      [
+        "Puis quand ainsi serait que, selon ta prière,",
+        "     Elle aurait obtenu",
+        "D'avoir en cheveux blancs terminé sa carrière,",
+        "     Qu'en fût-il advenu?"
+      ],
+      [
+        "Penses-tu que, plus vieille, en la maison céleste",
+        "     Elle eût eu plus d'accueil,",
+        "Ou qu'elle eût moins senti la poussière funeste",
+        "     Et les vers du cercueil?"
+      ],
+      [
+        "Non, non, mon du Périer; aussitôt que la Parque",
+        "     Ote l'âme du corps,",
+        "L'âge s'évanouit au deçà de la barque,",
+        "     Et ne suit pas les morts."
+      ],
+      [
+        "Tithon n'a plus les ans qui le firent cigale,",
+        "     Et Pluton aujourd'hui,",
+        "Sans égard du passé, les mérites égale",
+        "     D'Archémore et de lui."
+      ],
+      [
+        "Ne te lasse donc plus d'inutiles complaintes;",
+        "     Mais, sage à l'avenir,",
+        "Aime une ombre comme ombre, et des cendres éteintes",
+        "     Éteins le souvenir."
+      ],
+      [
+        "C'est bien, je le confesse, une juste coutume,",
+        "     Que le coeur affligé,",
+        "Par le canal des yeux vidant son amertume,",
+        "      Cherche d'être allégé."
+      ],
+      [
+        "Même quand il advient que la tombe sépare",
+        "     Ce que nature a joint,",
+        "Celui qui ne s'émeut a l'âme d'un barbare,",
+        "     Ou n'en a du tout point."
+      ],
+      [
+        "Mais d'être inconsolable, et dedans sa mémoire",
+        "     Enfermer un ennui,",
+        "N'est-ce pas se haïr pour acquérir la gloire",
+        "     De bien aimer autrui?"
+      ],
+      [
+        "Priam, qui vit ses fils abattus par Achille,",
+        "     Dénué de support",
+        "Et hors de tout espoir du salut de sa ville,",
+        "     Reçut du réconfort."
+      ],
+      [
+        "François, quand la Castille, inégale à ses armes,",
+        "     Lui vola son Dauphin,",
+        "Sembla d'un si grand coup devoir jeter des larmes",
+        "     Qui n'eussent point de fin."
+      ],
+      [
+        "Il les sécha pourtant, et comme un autre Alcide",
+        "     Contre fortune instruit,",
+        "Fit qu'à ses ennemis d'un acte si perfide",
+        "     La honte fut le fruit."
+      ],
+      [
+        "Leur camp, qui la Durance avoit presque tarie",
+        "     De bataillons épais,",
+        "Entendant sa constance eut peur de sa furie,",
+        "     Et demanda la paix."
+      ],
+      [
+        "De moi, déjà deux fois d'une pareille foudre",
+        "     Je me suis vu perclus,",
+        "Et deux fois la raison m'a si bien fait résoudre",
+        "     Qu'il ne m'en souvient plus."
+      ],
+      [
+        "Non qu'il ne me soit grief que la terre possède",
+        "     Ce qui me fut si cher;",
+        "Mais en un accident qui n'a point de remède,",
+        "     Il n'en faut point chercher."
+      ],
+      [
+        "La mort a des rigueurs à nulle autre pareilles;",
+        "     On a beau la prier,",
+        "La cruelle qu'elle est se bouche les oreilles,",
+        "     Et nous laisse crier."
+      ],
+      [
+        "Le pauvre en sa cabane, où le chaume le couvre,",
+        "     Est sujet à ses lois;",
+        "Et la garde qui veille aux barrières du Louvre",
+        "     N'en défend point nos Rois."
+      ],
+      [
+        "De murmurer contre elle et perdre patience",
+        "       Il est mal à propos;",
+        "Vouloir ce que Dieu veut est la seule science",
+        "       Qui nous met en repos."
+      ]
+    ],
+    "lines": 84,
+    "words": 520,
+    "difficulty": "Exigeant"
+  },
+  {
+    "id": "nicolas-boileau-lart-poetique-chant-i-extrait",
+    "author": "Nicolas Boileau",
+    "birth": 1636,
+    "death": 1711,
+    "century": 17,
+    "movement": "Classicisme",
+    "title": "L’Art poétique — chant I (extrait)",
+    "book": "L’Art poétique",
+    "year": 1674,
+    "themes": [
+      "Poésie"
+    ],
+    "intro": "De la clarté d’une idée à la patience de la réécriture, cet extrait expose les exigences de Boileau pour le travail du vers.",
+    "source": "https://github.com/MarionFech/French-Poetry-Corpus/blob/a0bd09abbc87f1471bd02a5151f0cca04b8530f3/French_poetry_corpus.json",
+    "edition": "French Poetry Corpus · L'art poétique · chant i",
+    "rights": "Domaine public en France · CPI L123-1 · décès en 1711, délai de 70 ans révolu.",
+    "excerptLines": [
+      150,
+      174
+    ],
+    "stanzas": [
+      [
+        "Avant donc que d'écrire, apprenez à penser.",
+        "Selon que notre idée est plus ou moins obscure,",
+        "L'expression la suit, ou moins nette, ou plus pure.",
+        "Ce que l'on conçoit bien s'énonce clairement,",
+        "Et les mots pour le dire arrivent aisément.",
+        "Surtout qu'en vos écrits la langue révérée",
+        "Dans vos plus grands excès vous soit toujours sacrée.",
+        "En vain, vous me frappez d'un son mélodieux,",
+        "Si le terme est impropre ou le tour vicieux :",
+        "Mon esprit n'admet point un pompeux barbarisme,",
+        "Ni d'un vers ampoulé l'orgueilleux solécisme.",
+        "Sans la langue, en un mot, l'auteur le plus divin",
+        "Est toujours, quoi qu'il fasse, un méchant écrivain.",
+        "Travaillez à loisir, quelque ordre qui vous presse,",
+        "Et ne vous piquez point d'une folle vitesse",
+        "Un style si rapide, et qui court en rimant,",
+        "Marque moins trop d'esprit que peu de jugement.",
+        "J'aime mieux un ruisseau qui, sur la molle arène,",
+        "Dans un pré plein de fleurs lentement se promène,",
+        "Qu'un torrent débordé qui, d'un cours orageux,",
+        "Roule, plein de gravier, sur un terrain fangeux.",
+        "Hâtez-vous lentement, et, sans perdre courage,",
+        "Vingt fois sur le métier remettez votre ouvrage",
+        "Polissez-le sans cesse et le repolissez;",
+        "Ajoutez quelquefois, et souvent effacez."
+      ]
+    ],
+    "lines": 25,
+    "words": 195,
+    "difficulty": "Intermédiaire"
+  },
+  {
+    "id": "paul-eluard-liberte",
+    "author": "Paul Éluard",
+    "birth": 1895,
+    "death": 1952,
+    "century": 20,
+    "movement": "Surréalisme",
+    "title": "Liberté",
+    "book": "Poésie et Vérité 1942",
+    "year": 1942,
+    "themes": [
+      "Liberté",
+      "Résistance"
+    ],
+    "intro": "Le même geste d’écriture passe des cahiers d’école aux refuges détruits. Le dernier mot révèle enfin le nom que le refrain gardait en suspens.",
+    "source": "https://github.com/MarionFech/French-Poetry-Corpus/blob/a0bd09abbc87f1471bd02a5151f0cca04b8530f3/French_poetry_corpus.json",
+    "edition": "French Poetry Corpus · Poesies et vérités · liberté",
+    "rights": "Domaine public en France · CPI L123-1 · décès en 1952, délai de 70 ans révolu.",
+    "stanzas": [
+      [
+        "Sur mes cahiers d'écolier",
+        "Sur mon pupitre et les arbres",
+        "Sur le sable sur la neige",
+        "J'écris ton nom"
+      ],
+      [
+        "Sur toutes les pages lues",
+        "Sur toutes les pages blanches",
+        "Pierre sang papier ou cendre",
+        "J'écris ton nom"
+      ],
+      [
+        "Sur les images dorées",
+        "Sur les armes des guerriers",
+        "Sur la couronne des rois",
+        "J'écris ton nom"
+      ],
+      [
+        "Sur la jungle et le désert",
+        "Sur les nids sur les genêts",
+        "Sur l'écho de mon enfance",
+        "J'écris ton nom"
+      ],
+      [
+        "Sur les merveilles des nuits",
+        "Sur le pain blanc des journées",
+        "Sur les saisons fiancées",
+        "J'écris ton nom"
+      ],
+      [
+        "Sur tous mes chiffons d'azur",
+        "Sur l'étang soleil moisi",
+        "Sur le lac lune vivante",
+        "J'écris ton nom"
+      ],
+      [
+        "Sur les champs sur l'horizon",
+        "Sur les ailes des oiseaux",
+        "Et sur le moulin des ombres",
+        "J'écris ton nom"
+      ],
+      [
+        "Sur chaque bouffée d'aurore",
+        "Sur la mer sur les bateaux",
+        "Sur la montagne démente",
+        "J'écris ton nom"
+      ],
+      [
+        "Sur la mousse des nuages",
+        "Sur les sueurs de l'orage",
+        "Sur la pluie épaisse et fade",
+        "J'écris ton nom"
+      ],
+      [
+        "Sur les formes scintillantes",
+        "Sur les cloches des couleurs",
+        "Sur la vérité physique",
+        "J'écris ton nom"
+      ],
+      [
+        "Sur les sentiers éveillés",
+        "Sur les routes déployées",
+        "Sur les places qui débordent",
+        "J'écris ton nom"
+      ],
+      [
+        "Sur la lampe qui s'allume",
+        "Sur la lampe qui s'éteint",
+        "Sur mes maisons réunies",
+        "J'écris ton nom"
+      ],
+      [
+        "Sur le fruit coupé en deux",
+        "Du miroir et de ma chambre",
+        "Sur mon lit coquille vide",
+        "J'écris ton nom"
+      ],
+      [
+        "Sur mon chien gourmand et tendre",
+        "Sur ses oreilles dressées",
+        "Sur sa patte maladroite",
+        "J'écris ton nom"
+      ],
+      [
+        "Sur le tremplin de ma porte",
+        "Sur les objets familiers",
+        "Sur le flot du feu béni",
+        "J'écris ton nom"
+      ],
+      [
+        "Sur toute chair accordée",
+        "Sur le front de mes amis",
+        "Sur chaque main qui se tend",
+        "J'écris ton nom"
+      ],
+      [
+        "Sur la vitre des surprises",
+        "Sur les lèvres attentives",
+        "Bien au-dessus du silence",
+        "J'écris ton nom"
+      ],
+      [
+        "Sur mes refuges détruits",
+        "Sur mes phares écroulés",
+        "Sur les murs de mon ennui",
+        "J'écris ton nom"
+      ],
+      [
+        "Sur l'absence sans désirs",
+        "Sur la solitude nue",
+        "Sur les marches de la mort",
+        "J'écris ton nom"
+      ],
+      [
+        "Sur la santé revenue",
+        "Sur le risque disparu",
+        "Sur l'espoir sans souvenir",
+        "J'écris ton nom"
+      ],
+      [
+        "Et par le pouvoir d'un mot",
+        "Je recommence ma vie",
+        "Je suis né pour te connaître",
+        "Pour te nommer"
+      ],
+      [
+        "Liberté."
+      ]
+    ],
+    "lines": 85,
+    "words": 373,
+    "difficulty": "Exigeant"
+  },
+  {
     "id": "charles-baudelaire-lalbatros",
     "title": "L’albatros",
     "author": "Charles Baudelaire",
@@ -5832,6 +6248,731 @@
     ],
     "lines": 42,
     "words": 163,
+    "difficulty": "Exigeant"
+  },
+  {
+    "id": "christine-de-pizan-quelque-chiere-que-je-face",
+    "author": "Christine de Pizan",
+    "birth": 1364,
+    "death": 1430,
+    "century": 14,
+    "movement": "Poésie médiévale",
+    "title": "Quelque chiere que je face",
+    "book": "Rondeaux · V",
+    "year": null,
+    "themes": [
+      "Mélancolie"
+    ],
+    "intro": "« Chiere » désigne ici le visage. À chaque retour du refrain, le sourire dissimule un peu moins bien la peine.",
+    "source": "https://www.gutenberg.org/ebooks/18061",
+    "edition": "Œuvres poétiques, éd. Maurice Roy, t. I, 1886 · Projet Gutenberg n° 18061 · lignes 6070–6083",
+    "rights": "Domaine public en France · CPI L123-1 · décès en 1430, délai de 70 ans révolu.",
+    "approxBirth": true,
+    "approxDeath": true,
+    "stanzas": [
+      [
+        "Quelque chiere que je face",
+        "Et comment que souvent rie,",
+        "Si n'y a il plus marrie,",
+        "Je croy, de moy en la place."
+      ],
+      [
+        "A tort seroie en ma grace,",
+        "Car joye est en moy tarie,",
+        "Quelque chiere que je face."
+      ],
+      [
+        "Mais pas n'appert a ma face",
+        "La doulour qui me tarie,",
+        "Qui nulle heure n'est garie;",
+        "Mais grief dueil ma joye efface,",
+        "Quelque chiere que je face."
+      ]
+    ],
+    "lines": 12,
+    "words": 67,
+    "difficulty": "Facile"
+  },
+  {
+    "id": "christine-de-pizan-en-esperant-de-mieulx-avoir",
+    "author": "Christine de Pizan",
+    "birth": 1364,
+    "death": 1430,
+    "century": 14,
+    "movement": "Poésie médiévale",
+    "title": "En esperant de mieulx avoir",
+    "book": "Rondeaux · VI",
+    "year": null,
+    "themes": [
+      "Espérance"
+    ],
+    "intro": "La voix accepte les habits noirs que lui impose la Fortune. Le refrain laisse pourtant la dernière parole à l’espoir.",
+    "source": "https://www.gutenberg.org/ebooks/18061",
+    "edition": "Œuvres poétiques, éd. Maurice Roy, t. I, 1886 · Projet Gutenberg n° 18061 · lignes 6090–6103",
+    "rights": "Domaine public en France · CPI L123-1 · décès en 1430, délai de 70 ans révolu.",
+    "approxBirth": true,
+    "approxDeath": true,
+    "stanzas": [
+      [
+        "En esperant de mieulx avoir,",
+        "Me fault le temps dissimuler,",
+        "Combien que voye reculer",
+        "Toutes choses a mon vouloir."
+      ],
+      [
+        "Pour tant s'il me fault vestir noir",
+        "Et simplement moy affuler,",
+        "En esperant de mieulx avoir,"
+      ],
+      [
+        "Se Fortune me fait douloir,",
+        "Il le me convient endurer,",
+        "Et selon le temps moy riuler",
+        "Et en bon gré tout recevoir,",
+        "En esperant de mieulx avoir."
+      ]
+    ],
+    "lines": 12,
+    "words": 62,
+    "difficulty": "Facile"
+  },
+  {
+    "id": "nicolas-boileau-enigme",
+    "author": "Nicolas Boileau",
+    "birth": 1636,
+    "death": 1711,
+    "century": 17,
+    "movement": "Classicisme",
+    "title": "Énigme",
+    "book": "Poésies",
+    "year": null,
+    "themes": [
+      "Jeu"
+    ],
+    "intro": "Une minuscule créature parle à la première personne. Chacun des quatre vers donne un indice sur son identité.",
+    "source": "https://github.com/MarionFech/French-Poetry-Corpus/blob/a0bd09abbc87f1471bd02a5151f0cca04b8530f3/French_poetry_corpus.json",
+    "edition": "French Poetry Corpus · Poésies · énigme",
+    "rights": "Domaine public en France · CPI L123-1 · décès en 1711, délai de 70 ans révolu.",
+    "stanzas": [
+      [
+        "Du repos des humains implacable ennemie,",
+        "J'ai rendu mille amants envieux de mon sort.",
+        "Je me repais de sang, et je trouve ma vie",
+        "Dans les bras de celui qui recherche ma mort."
+      ]
+    ],
+    "lines": 4,
+    "words": 33,
+    "difficulty": "Facile"
+  },
+  {
+    "id": "nicolas-boileau-lamateur-dhorloges",
+    "author": "Nicolas Boileau",
+    "birth": 1636,
+    "death": 1711,
+    "century": 17,
+    "movement": "Classicisme",
+    "title": "L’Amateur d’horloges",
+    "book": "Poésies",
+    "year": null,
+    "themes": [
+      "Temps",
+      "Satire"
+    ],
+    "intro": "Après un inventaire de montres et de pendules, une question prépare la chute de cette épigramme.",
+    "source": "https://github.com/MarionFech/French-Poetry-Corpus/blob/a0bd09abbc87f1471bd02a5151f0cca04b8530f3/French_poetry_corpus.json",
+    "edition": "French Poetry Corpus · Poésies · l'amateur d'horloges",
+    "rights": "Domaine public en France · CPI L123-1 · décès en 1711, délai de 70 ans révolu.",
+    "stanzas": [
+      [
+        "Sans cesse autour de six pendules,",
+        "De deux montres, de trois cadrans,",
+        "Lutin, depuis trente et quatre ans,",
+        "Occupe ses soins ridicules."
+      ],
+      [
+        "Mais à ce métier, s'il vous plaît,",
+        "A-t-il acquis quelque science?",
+        "Sans doute; et c'est l'homme de France",
+        "Qui sait le mieux l'heure qu'il est!"
+      ]
+    ],
+    "lines": 8,
+    "words": 47,
+    "difficulty": "Facile"
+  },
+  {
+    "id": "paul-eluard-lamoureuse",
+    "author": "Paul Éluard",
+    "birth": 1895,
+    "death": 1952,
+    "century": 20,
+    "movement": "Surréalisme",
+    "title": "L’Amoureuse",
+    "book": "Mourir de ne pas mourir",
+    "year": 1924,
+    "themes": [
+      "Amour",
+      "Rêve"
+    ],
+    "intro": "Deux sizains font de l’aimée une présence qui habite les gestes du poète et veille jusque dans son sommeil.",
+    "source": "https://www.gutenberg.org/ebooks/68297",
+    "edition": "Capitale de la douleur, 1926 · Projet Gutenberg n° 68297 · lignes 978–990",
+    "rights": "Domaine public en France · CPI L123-1 · décès en 1952, délai de 70 ans révolu.",
+    "stanzas": [
+      [
+        "Elle est debout sur mes paupières",
+        "Et ses cheveux sont dans les miens,",
+        "Elle a la forme de mes mains,",
+        "Elle a la couleur de mes yeux,",
+        "Elle s'engloutit dans mon ombre",
+        "Comme une pierre sur le ciel."
+      ],
+      [
+        "Elle a toujours les yeux ouverts",
+        "Et ne me laisse pas dormir.",
+        "Ses rêves en pleine lumière",
+        "Font s'évaporer les soleils,",
+        "Me font rire, pleurer et rire,",
+        "Parler sans avoir rien à dire."
+      ]
+    ],
+    "lines": 12,
+    "words": 71,
+    "difficulty": "Facile"
+  },
+  {
+    "id": "paul-eluard-la-courbe-de-tes-yeux",
+    "author": "Paul Éluard",
+    "birth": 1895,
+    "death": 1952,
+    "century": 20,
+    "movement": "Surréalisme",
+    "title": "La Courbe de tes yeux",
+    "book": "Capitale de la douleur",
+    "year": 1926,
+    "themes": [
+      "Amour",
+      "Nature"
+    ],
+    "intro": "Un cercle tracé autour du cœur s’élargit aux feuilles, aux oiseaux et à la mer avant de revenir au regard aimé.",
+    "source": "https://www.gutenberg.org/ebooks/68297",
+    "edition": "Capitale de la douleur, 1926 · Projet Gutenberg n° 68297 · lignes 2476–2492",
+    "rights": "Domaine public en France · CPI L123-1 · décès en 1952, délai de 70 ans révolu.",
+    "stanzas": [
+      [
+        "La courbe de tes yeux fait le tour de mon cœur,",
+        "Un rond de danse et de douceur,",
+        "Auréole du temps, berceau nocturne et sûr,",
+        "Et si je ne sais plus tout ce que j'ai vécu",
+        "C'est que tes yeux ne m'ont pas toujours vu."
+      ],
+      [
+        "Feuilles de jour et mousse de rosée,",
+        "Roseaux du vent, sourires parfumés,",
+        "Ailes couvrant le monde de lumière,",
+        "Bateaux chargés du ciel et de la mer,",
+        "Chasseurs des bruits et sources des couleurs"
+      ],
+      [
+        "Parfums éclos d'une couvée d'aurores",
+        "Qui gît toujours sur la paille des astres,",
+        "Comme le jour dépend de l'innocence",
+        "Le monde entier dépend de tes yeux purs",
+        "Et tout mon sang coule dans leurs regards."
+      ]
+    ],
+    "lines": 15,
+    "words": 113,
+    "difficulty": "Intermédiaire"
+  },
+  {
+    "id": "pierre-de-ronsard-a-un-aubespin",
+    "author": "Pierre de Ronsard",
+    "birth": 1524,
+    "death": 1585,
+    "century": 16,
+    "movement": "La Pléiade",
+    "title": "À un aubespin",
+    "book": "Les Odes",
+    "year": null,
+    "themes": [
+      "Nature"
+    ],
+    "intro": "Fourmis, abeilles et rossignol habitent une aubépine. Les petits vers qui coupent chaque sizain font entendre le mouvement des branches.",
+    "source": "https://www.gutenberg.org/ebooks/8591",
+    "edition": "French Lyrics, éd. A. G. Canfield · Projet Gutenberg n° 8591 · lignes 1138–1171",
+    "rights": "Domaine public en France · CPI L123-1 · décès en 1585, délai de 70 ans révolu.",
+    "stanzas": [
+      [
+        "Bel aubespin verdissant,",
+        "     Fleurissant",
+        "Le long de ce beau rivage,",
+        "Tu es vestu jusqu'au bas",
+        "     Des longs bras",
+        "D'une lambrunche sauvage."
+      ],
+      [
+        "Deux camps de rouges fourmis",
+        "     Se sont mis",
+        "En garnison sous ta souche:",
+        "Dans les pertuis de ton tronc",
+        "     Tout du long",
+        "Les avettes ont leur couche."
+      ],
+      [
+        "Le chantre rossignolet",
+        "     Nouvelet",
+        "Courtisant sa bien aimée,",
+        "Pour ses amours alleger",
+        "     Vient loger",
+        "Tous les ans en ta ramée."
+      ],
+      [
+        "Sur ta cyme il fait son ny",
+        "     Tout uny",
+        "De mousse et de fine soye",
+        "Où ses petits esclorront,",
+        "     Qui seront",
+        "De mes mains la douce proye."
+      ],
+      [
+        "Or vy, gentil aubespin,",
+        "     Vy sans fin,",
+        "Vy sans que jamais tonnerre",
+        "Ou la cognée ou les vents",
+        "     Ou les temps",
+        "Te puissent ruer par terre."
+      ]
+    ],
+    "lines": 30,
+    "words": 121,
+    "difficulty": "Exigeant"
+  },
+  {
+    "id": "pierre-de-ronsard-chanson-pour-boire-dessus-lherbe-tendre",
+    "author": "Pierre de Ronsard",
+    "birth": 1524,
+    "death": 1585,
+    "century": 16,
+    "movement": "La Pléiade",
+    "title": "Chanson — Pour boire dessus l’herbe tendre",
+    "book": "Poésies",
+    "year": null,
+    "themes": [
+      "Temps",
+      "Nature"
+    ],
+    "intro": "Un festin sous le laurier fournit au poète une réponse joyeuse à la fuite des jours.",
+    "source": "https://www.gutenberg.org/ebooks/8591",
+    "edition": "French Lyrics, éd. A. G. Canfield · Projet Gutenberg n° 8591 · lignes 1015–1041",
+    "rights": "Domaine public en France · CPI L123-1 · décès en 1585, délai de 70 ans révolu.",
+    "stanzas": [
+      [
+        "Pour boire dessus l'herbe tendre",
+        "Je veux sous un laurier m'estendre.",
+        "Et veux qu'Amour d'un petit brin",
+        "Ou de lin ou de cheneviere",
+        "Trousse au flanc sa robe légère",
+        "Et my-nud me verse du vin."
+      ],
+      [
+        "L'incertaine vie de l'homme",
+        "De jour en jour se roule comme",
+        "Aux rives se roulent les flots:",
+        "Puis apres notre heure dernière",
+        "Rien de nous ne reste en la bière",
+        "Qu'une vieille carcasse d'os."
+      ],
+      [
+        "Je ne veux, selon la coustume,",
+        "Que d'encens ma tombe on parfume,",
+        "Ny qu'on y verse des odeurs :",
+        "Mais tandis que je suis en vie,",
+        "J'ai de me parfumer envie,",
+        "Et de me couronner de fleurs."
+      ],
+      [
+        "De moy-mesme je me veux faire",
+        "L'heritier pour me satisfaire :",
+        "Je ne veux vivre pour autruy.",
+        "Fol le pelican qui se blesse",
+        "Pour les siens, et fol qui se laisse",
+        "Pour les siens travailler d'ennuy."
+      ]
+    ],
+    "lines": 24,
+    "words": 140,
+    "difficulty": "Intermédiaire"
+  },
+  {
+    "id": "joachim-du-bellay-si-nostre-vie-est-moins-quune-journee",
+    "author": "Joachim du Bellay",
+    "birth": 1522,
+    "death": 1560,
+    "century": 16,
+    "movement": "La Pléiade",
+    "title": "Si nostre vie est moins qu’une journée…",
+    "book": "L’Olive",
+    "year": 1550,
+    "themes": [
+      "Temps",
+      "Amour"
+    ],
+    "intro": "Le sonnet prête des ailes à l’âme. Dans les tercets, la répétition de « Là » désigne le lieu d’une beauté parfaite.",
+    "source": "https://www.gutenberg.org/ebooks/8591",
+    "edition": "French Lyrics, éd. A. G. Canfield · Projet Gutenberg n° 8591 · lignes 1242–1258",
+    "rights": "Domaine public en France · CPI L123-1 · décès en 1560, délai de 70 ans révolu.",
+    "approxBirth": true,
+    "stanzas": [
+      [
+        "Si nostre vie est moins qu'une journée",
+        "En l'éternel, si l'an qui fait le tour",
+        "Chasse nos jours sans espoir de retour,",
+        "Si perissable est toute chose née,"
+      ],
+      [
+        "Que songes-tu, mon âme emprisonnée?",
+        "Pourquoy te plaist l'obscur de nostre jour,",
+        "Si pour voler en un plus clair séjour,",
+        "Tu as au dos l'aile bien empennée?"
+      ],
+      [
+        "Là est le bien que tout esprit désire,",
+        "Là le repos où tout le monde aspire,",
+        "Là est l'amour, là le plaisir encore."
+      ],
+      [
+        "Là, ô mon ame, au plus haut ciel guidée.",
+        "Tu y pourras recognoistre l'idée",
+        "De la beauté qu'en ce monde j'adore."
+      ]
+    ],
+    "lines": 14,
+    "words": 99,
+    "difficulty": "Intermédiaire"
+  },
+  {
+    "id": "alfred-de-musset-au-lecteur",
+    "author": "Alfred de Musset",
+    "birth": 1810,
+    "death": 1857,
+    "century": 19,
+    "movement": "Romantisme",
+    "title": "Au lecteur",
+    "book": "Premières Poésies",
+    "year": null,
+    "themes": [
+      "Poésie",
+      "Temps"
+    ],
+    "intro": "Le jeune auteur laisse partir son livre sans le corriger. Il demande au lecteur de suivre, d’un poème à l’autre, les âges de sa jeunesse.",
+    "source": "https://www.gutenberg.org/ebooks/8591",
+    "edition": "French Lyrics, éd. A. G. Canfield · Projet Gutenberg n° 8591 · lignes 6047–6063",
+    "rights": "Domaine public en France · CPI L123-1 · décès en 1857, délai de 70 ans révolu.",
+    "stanzas": [
+      [
+        "Ce livre est toute ma jeunesse;",
+        "Je l'ai fait sans presque y songer.",
+        "Il y paraît, je le confesse,",
+        "Et j'aurais pu le corriger."
+      ],
+      [
+        "Mais quand l'homme change sans cesse,",
+        "Au passé pourquoi rien changer?",
+        "Va-t'en, pauvre oiseau passager;",
+        "Que Dieu te mène à ton adresse!"
+      ],
+      [
+        "Qui que tu sois, qui me liras,",
+        "Lis-en le plus que tu pourras,",
+        "Et ne me condamne qu'en somme."
+      ],
+      [
+        "Mes premiers vers sont d'un enfant,",
+        "Les seconds d'un adolescent,",
+        "Les derniers à peine d'un homme."
+      ]
+    ],
+    "lines": 14,
+    "words": 81,
+    "difficulty": "Intermédiaire"
+  },
+  {
+    "id": "alfred-de-musset-chanson-de-fortunio",
+    "author": "Alfred de Musset",
+    "birth": 1810,
+    "death": 1857,
+    "century": 19,
+    "movement": "Romantisme",
+    "title": "Chanson de Fortunio",
+    "book": "Le Chandelier",
+    "year": 1835,
+    "themes": [
+      "Amour"
+    ],
+    "intro": "Fortunio jure de taire un nom. L’alternance des vers longs et courts rythme ses aveux devant ceux qui l’écoutent.",
+    "source": "https://www.gutenberg.org/ebooks/8591",
+    "edition": "French Lyrics, éd. A. G. Canfield · Projet Gutenberg n° 8591 · lignes 6826–6849",
+    "rights": "Domaine public en France · CPI L123-1 · décès en 1857, délai de 70 ans révolu.",
+    "stanzas": [
+      [
+        "Si vous croyez que je vais dire",
+        "     Qui j'ose aimer,",
+        "Je ne saurais, pour un empire,",
+        "     Vous la nommer."
+      ],
+      [
+        "Nous allons chanter à la ronde,",
+        "     Si vous voulez,",
+        "Que je l'adore et qu'elle est blonde",
+        "     Comme les blés."
+      ],
+      [
+        "Je fais ce que sa fantaisie",
+        "     Veut m'ordonner,",
+        "Et je puis, s'il lui faut ma vie,",
+        "     La lui donner."
+      ],
+      [
+        "Du mal qu'une amour ignorée",
+        "     Nous fait souffrir,",
+        "J'en porte l'âme déchirée",
+        "     Jusqu'à mourir."
+      ],
+      [
+        "Mais j'aime trop pour que je die",
+        "     Qui j'ose aimer,",
+        "Et je veux mourir pour ma mie",
+        "     Sans la nommer."
+      ]
+    ],
+    "lines": 20,
+    "words": 91,
+    "difficulty": "Intermédiaire"
+  },
+  {
+    "id": "louise-labe-ne-reprenez-dames-si-jai-ayme",
+    "author": "Louise Labé",
+    "birth": 1524,
+    "death": 1566,
+    "century": 16,
+    "movement": "Renaissance",
+    "title": "Ne reprenez, Dames, si j’ai aymé…",
+    "book": "Œuvres · Sonnets",
+    "year": 1555,
+    "themes": [
+      "Amour"
+    ],
+    "intro": "Pour clore ses sonnets, Labé se tourne vers ses lectrices. Qui peut juger une passion sans risquer de la connaître à son tour ?",
+    "source": "https://github.com/NerdOctopus/labeTexts/blob/016554345eb206c27847ddf0a7206d898025b47e/originalTexts/labeSonnets.txt#L331-L344",
+    "edition": "labeTexts · sonnet XXIV · graphie ancienne",
+    "rights": "Domaine public en France · CPI L123-1 · décès en 1566, délai de 70 ans révolu.",
+    "approxBirth": true,
+    "stanzas": [
+      [
+        "Ne reprenez, Dames, si j’ai aymé:",
+        "Si j’ay senti mile torches ardentes,",
+        "Mile travaus, mile douleurs mordentes:",
+        "Si en pleurant, j’ay mon tems consumé,",
+        "Las que mon nom n’en soit par vous blamé.",
+        "Si j’ay failli, les peines sont presentes,",
+        "N’aigrissez point leurs pointes violentes:",
+        "Mais estimez qu’Amour, à point nommé,",
+        "Sans votre ardeur d’un Vulcan excuser,",
+        "Sans la beauté d’Adonis acuser,",
+        "Pourra, s’il veut, plus vous rendre amoureuses:",
+        "En ayant moins que moy d’ocasion,",
+        "Et plus d’estrange et forte passion.",
+        "Et gardez vous d’estre plus malheureuses."
+      ]
+    ],
+    "lines": 14,
+    "words": 87,
+    "difficulty": "Intermédiaire"
+  },
+  {
+    "id": "cecile-sauvage-je-me-souviens-de-mon-enfance",
+    "author": "Cécile Sauvage",
+    "birth": 1883,
+    "death": 1927,
+    "century": 20,
+    "movement": "Lyrisme",
+    "title": "Je me souviens de mon enfance…",
+    "book": "Poésies",
+    "year": null,
+    "themes": [
+      "Enfance",
+      "Mélancolie"
+    ],
+    "intro": "Deux quatrains se répondent. La femme qui se souvient rejoint la petite fille silencieuse qu’elle a été.",
+    "source": "https://github.com/MarionFech/French-Poetry-Corpus/blob/a0bd09abbc87f1471bd02a5151f0cca04b8530f3/French_poetry_corpus.json",
+    "edition": "French Poetry Corpus · Poésies · je me souviens",
+    "rights": "Domaine public en France · CPI L123-1 · décès en 1927, délai de 70 ans révolu.",
+    "stanzas": [
+      [
+        "Je me souviens de mon enfance",
+        "Et du silence où j'avais froid;",
+        "J'ai tant senti peser sur moi",
+        "Le regard de l'indifférence."
+      ],
+      [
+        "Ô jeunesse, je te revois",
+        "Toute petite et repliée,",
+        "Assise et recueillant les voix",
+        "De ton âme presque oubliée."
+      ]
+    ],
+    "lines": 8,
+    "words": 41,
+    "difficulty": "Facile"
+  },
+  {
+    "id": "anna-de-noailles-je-dormais-je-meveille",
+    "author": "Anna de Noailles",
+    "birth": 1876,
+    "death": 1933,
+    "century": 20,
+    "movement": "Lyrisme",
+    "title": "Je dormais, je m’éveille…",
+    "book": "Les Vivants et les Morts",
+    "year": 1913,
+    "themes": [
+      "Mélancolie"
+    ],
+    "intro": "Un réveil brutal précipite les questions. La disparition d’un seul être ébranle jusqu’aux contours de la chambre.",
+    "source": "https://github.com/MarionFech/French-Poetry-Corpus/blob/a0bd09abbc87f1471bd02a5151f0cca04b8530f3/French_poetry_corpus.json",
+    "edition": "French Poetry Corpus · Les vivants et les morts · je dormais je m'eveille",
+    "rights": "Domaine public en France · CPI L123-1 · décès en 1933, délai de 70 ans révolu.",
+    "stanzas": [
+      [
+        "Je dormais, je m'éveille, et je sens mon malheur.",
+        "-Comme un coup de canon qu'on tire dans le coeur,",
+        "Vous éclatez en moi, douleur retentissante!",
+        "Un instant de sommeil est un faible rempart",
+        "Contre la Destinée, assurée et puissante.",
+        "Ne verrai-je jamais vos fraternels regards,",
+        "N'entendrai-je jamais votre voix rassurante?",
+        "Quoi! Même avant la mort, il est de tels départs?",
+        "Qui parle en moi? Mon corps, mes pensers sont épars.",
+        "Je ne distingue plus ma chambre familière;",
+        "Peut-être ma raison a perdu sa lumière?",
+        "Un aussi grand chagrin n'est pas net aussitôt;",
+        "J'essaierai, mais pourrai-je accepter ce fardeau?",
+        "Que seront mes repos, que seront mes voyages",
+        "Si je ne vois jamais l'air de votre visage?",
+        "Mon esprit, comme une âpre et morne éternité,",
+        "Embrasse un monde mort, des astres dévastés.",
+        "Je ne peux plus savoir, tant ma vie est exsangue,",
+        "Si c'est vous, ou si c'est l'univers qui me manque.",
+        "Et même en songe, dans la pensive clarté,",
+        "Je me débats encor pour ne pas vous quitter..."
+      ]
+    ],
+    "lines": 21,
+    "words": 167,
+    "difficulty": "Intermédiaire"
+  },
+  {
+    "id": "anna-de-noailles-jespere-de-mourir",
+    "author": "Anna de Noailles",
+    "birth": 1876,
+    "death": 1933,
+    "century": 20,
+    "movement": "Lyrisme",
+    "title": "J’espère de mourir…",
+    "book": "Les Vivants et les Morts",
+    "year": 1913,
+    "themes": [
+      "Temps",
+      "Nature"
+    ],
+    "intro": "La poétesse imagine ses derniers instants et demande le temps de faire ses adieux au monde sensible.",
+    "source": "https://github.com/MarionFech/French-Poetry-Corpus/blob/a0bd09abbc87f1471bd02a5151f0cca04b8530f3/French_poetry_corpus.json",
+    "edition": "French Poetry Corpus · Les vivants et les morts · j'espère de mourir",
+    "rights": "Domaine public en France · CPI L123-1 · décès en 1933, délai de 70 ans révolu.",
+    "stanzas": [
+      [
+        "J'espère de mourir d'une mort lente et forte,",
+        "Que mon esprit verra doucement approcher",
+        "Comme on voit une soeur entrebâiller la porte,",
+        "Qui sourit simplement et qui vient vous chercher."
+      ],
+      [
+        "Je lui dirai: Venez, chère mort, je vous aime,",
+        "Après mes longs travaux, voici vos nobles jeux.",
+        "J'ai longtemps refusé votre secours suprême,",
+        "Car si le corps est las, l'esprit est courageux."
+      ],
+      [
+        "Mais venez, délivrez un courage qui s'use,",
+        "Abrégez le combat, rendez à l'univers",
+        "L'immense poésie embuée et confuse",
+        "Dont mon âme et mon corps ont si longtemps souffert!"
+      ],
+      [
+        "Les torrents des rochers, le sable blond des rives,",
+        "Les vaisseaux balancés, l'Automne dans les bois,",
+        "Les bêtes des forêts, surprises et captives,",
+        "Méditaient dans mon coeur et gémissaient en moi!"
+      ],
+      [
+        "O mort, laissez-les fuir vers la forêt puissante,",
+        "Ces fauves compagnons de mon silence ardent!",
+        "Que leur native ardeur, féroce et caressante,",
+        "Peuple la chaude nuit d'un murmure obsédant."
+      ],
+      [
+        "Ce n'était pas mon droit de garder dans mon être",
+        "Un aspect plus divin de la création;",
+        "De savoir tout aimer, de pouvoir tout connaître",
+        "Par les secrets chemins de l'inspiration!"
+      ],
+      [
+        "Ce n'était pas mon droit, aussi la destinée,",
+        "Comme un guerrier sournois, chaque jour, chaque nuit,",
+        "Attaquait de sa main habile et forcenée",
+        "Le sublime butin qui me comble et me nuit."
+      ],
+      [
+        "Mais venez, chère mort; mon âme vous appelle,",
+        "Asseyez-vous ici et donnez-moi la main.",
+        "Que votre bras soutienne un front longtemps rebelle,",
+        "Et recueille la voix du plus las des humains:"
+      ],
+      [
+        "-Prenez ces yeux, emplis de vastes paysages,",
+        "Qui n'ont jamais bien vu l'exact et le réel,",
+        "Et qui, toujours troublés par de changeants visages,",
+        "Ont versé plus de pleurs que la mer n'a de sel."
+      ],
+      [
+        "Prenez ce coeur puissant qu'un faible corps opprime,",
+        "Et qui, heurtant sans fin ses étroites parois,",
+        "Eut l'attrait du divin et le pouvoir des cimes,",
+        "Et s'élevait aux cieux comme la pierre choit."
+      ],
+      [
+        "Ah! vraiment le tombeau qui dévore et qui ronge,",
+        "Le sol, tout composé d'étranges corrosifs,",
+        "L'ombre fade et mouillée où les racines plongent,",
+        "Le nid de la corneille au noir sommet des ifs,"
+      ],
+      [
+        "Pourront-ils m'accorder cette paix sans seconde,",
+        "Sommeil que mon labeur tenace a mérité,",
+        "Et saurai-je, en mourant, restituer au monde",
+        "Ce grand abus d'amour, de rêve et de clarté?"
+      ],
+      [
+        "Hélas! je voudrais bien ne plus être orgueilleuse,",
+        "Mais ce que j'ai souffert m'arrache un cri vainqueur.",
+        "Pour élancer encor ma voix tempétueuse",
+        "Il faudrait une foule, et qui n'aurait qu'un coeur!"
+      ]
+    ],
+    "lines": 52,
+    "words": 406,
     "difficulty": "Exigeant"
   }
 ]

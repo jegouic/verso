@@ -78,12 +78,36 @@ def validate(poems, collections, update=False):
               and set(refs) <= ids, title)
 
 
+def validate_authors(authors, poems):
+    check(isinstance(authors, list) and authors, "fiches d’auteurs")
+    ids, names = set(), set()
+    index = {p["id"]: p for p in poems}
+    for a in authors:
+        check(isinstance(a, dict) and all(string(a.get(k)) for k in
+              ("id", "name", "movement", "bio")), "fiche incomplète")
+        name, key = a["name"], a["id"]
+        check(re.fullmatch(r"[a-z0-9-]+", key) and key not in ids and name not in names, name)
+        ids.add(key)
+        names.add(name)
+        check(type(a.get("birth")) is int and type(a.get("death")) is int
+              and a["birth"] < a["death"], name)
+        for field in ("selection", "references"):
+            items = a.get(field)
+            check(items == [] or array(items) and len(items) == len(set(items)), name)
+        check(a["selection"] or a["references"], name)
+        for ref in a["selection"]:
+            check(ref in index and index[ref]["author"] == name, f"{name} / {ref}")
+            check(all(a[k] == index[ref][k] for k in ("birth", "death", "movement")), name)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--update", action="store_true")
     args = parser.parse_args()
     poems, collections = read("poems"), read("collections")
     validate(poems, collections, args.update)
+    authors = read("authors")
+    validate_authors(authors, poems)
     if args.update:
         (root / "poems.json").write_text(json.dumps(poems, ensure_ascii=False, indent=2)+"\n", encoding="utf8")
-    print(len(poems), "poèmes,", len(collections), "collections")
+    print(len(poems), "poèmes,", len(collections), "collections,", len(authors), "fiches")

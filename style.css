@@ -536,6 +536,53 @@ article .poem {
     width: fit-content;
   }
 }
-@media(max-width:759px) {
-  #catalog .search label {flex-basis:100%}
+@media (max-width: 759px) {
+  #catalog .search label {
+    flex-basis: 100%;
+  }
+}
+.directoryLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-right: 12px;
+  font-size: 15px;
+  text-underline-offset: 4px;
+}
+#authorSearch {
+  margin-top: 8px;
+  max-width: 640px;
+}
+#authorList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 0 32px;
+}
+#authorList a,
+article a.authorWork {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-top: 1px solid var(--line);
+  padding: 18px 4px;
+  text-decoration: none;
+  gap: 4px;
+}
+#authorList h2,
+article .authorWork strong {
+  margin: 0;
+  font: normal 24px/1.3 var(--serif);
+}
+#authorList small,
+.authorWork small {
+  color: var(--muted);
+  font: 14px/1.5 system-ui;
+}
+#authorList a:hover,
+article .authorWork:hover {
+  background: #eeecdf;
+}
+#authorMatches {
+  display: flex;
+  flex-wrap: wrap;
 }

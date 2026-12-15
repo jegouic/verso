@@ -14,7 +14,10 @@
 ## Voix et découverte
 
 - [ ] **Reconnaissance vocale** — proposer la récitation orale avec consentement explicite et conserver la saisie manuelle.
-- [x] **Anthologie et répertoire** — 108 poèmes, neuf collections, filtres, fiches, favoris, lecture et apprentissage hors ligne.
+- [x] **Anthologie et répertoire** — 127 textes, neuf collections, filtres, fiches, favoris, lecture et apprentissage hors ligne.
 - [ ] **Éditions** — comparer les transcriptions aux fac-similés de Wikisource ou de Gallica et ajouter les références de pages. Documenter les variantes avant toute correction.
 - [ ] **Diversité** — chercher une édition vérifiable des poèmes de Catherine Pozzi et une transcription complète du Pont Mirabeau dans l’édition imprimée de 1913. Le manuscrit est déjà consultable.
 - [ ] **Appareils physiques** — vérifier la navigation, l’installation et la restauration en mode avion sur iOS et Android.
+
+- [x] **30 voix de la poésie** — recherche par auteur, œuvre ou mouvement et parcours de lecture par ordre de naissance.
+- [ ] **Élisa Mercœur et François de Malherbe** — trouver des éditions fiables des poèmes de Mercœur et deux autres œuvres complètes de Malherbe. Écarter les éditions tronquées.

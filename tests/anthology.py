@@ -21,6 +21,30 @@ with sync_playwright() as pw:
         page.wait_for_function("!!navigator.serviceWorker.controller")
         fits()
         before = data()
+        page.click('a[href="#auteurs"]')
+        page.wait_for_selector("#authorList a")
+        assert page.locator("#authorList a").count() == 30
+        fits()
+        page.fill("#authorSearch", "negritude")
+        assert page.locator("#authorList a").count() == 2
+        page.click('a[href="#auteur/aime-cesaire"]')
+        page.wait_for_selector("article li")
+        assert page.locator(".authorWork, #begin, #enroll").count() == 0
+        fits()
+        page.click('article a[href="#auteurs"]')
+        page.fill("#authorSearch", "eluard")
+        page.click("#authorList a")
+        page.wait_for_selector(".authorWork")
+        assert page.locator(".authorWork").count() == 3
+        page.click('a[href="#poeme/paul-eluard-liberte"]')
+        page.wait_for_selector("#begin")
+        assert page.locator("article .poem span").count() == 85
+        page.click('article a[href="#anthologie"]')
+        page.fill("#query", "Prevert")
+        page.click("#authorMatches a")
+        page.wait_for_selector("article li")
+        page.click('#spaces a[href="#anthologie"]')
+        page.click("#clear")
         for poem in before["poems"]:
             page.click(f'#cards a[href="#poeme/{poem["id"]}"]')
             page.wait_for_selector("#openCopy")
@@ -63,6 +87,10 @@ with sync_playwright() as pw:
         page.click('a[href="#anthologie"]')
         page.click("#cards a")
         assert "Reprendre" in page.inner_text("#begin")
+        page.goto("http://127.0.0.1:3000/verso/#auteur/christine-de-pizan")
+        page.reload()
+        page.wait_for_selector(".authorWork")
+        assert page.locator(".authorWork").count() == 3
         assert not errors, errors
         ctx.close()
     browser.close()

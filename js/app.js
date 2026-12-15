@@ -547,7 +547,7 @@ let filters = {},
 function description(p) {
   return esc(p.lines + " vers · " + p.difficulty + " · " + statusOf(member(p)));
 }
-function results({ poems, collections }) {
+function results({ poems, collections, authors }) {
   const words = normalize(query).split(" ");
   const list = poems.filter((p) => {
     if (onlyFavorites && !favorite(p)) return false;
@@ -563,6 +563,24 @@ function results({ poems, collections }) {
     );
     return words.every((w) => index.includes(w));
   });
+  $("authorMatches").innerHTML = "";
+  if (
+    normalize(query) &&
+    !onlyFavorites &&
+    !collection &&
+    !Object.values(filters).some(Boolean)
+  ) {
+    $("authorMatches").innerHTML = authors
+      .filter((a) => {
+        const index = normalize([a.name, ...a.references].join(" "));
+        return words.every((w) => index.includes(w));
+      })
+      .map(
+        (a) =>
+          `<a class="directoryLink" href="#auteur/${esc(a.id)}">Fiche · ${esc(a.name)} →</a>`,
+      )
+      .join("");
+  }
   $("count").textContent = list.length
     ? list.length + " poème" + (list.length > 1 ? "s" : "")
     : "Aucun poème. Essaie d’élargir ta recherche.";
@@ -573,6 +591,91 @@ function results({ poems, collections }) {
     )
     .join("");
 }
+let authorSearch = "";
+function authorDates(a) {
+  return (
+    (a.approxBirth ? "vers " : "") +
+    a.birth +
+    "–" +
+    (a.approxDeath ? "vers " : "") +
+    (a.death ?? "après " + a.deathAfter)
+  );
+}
+
+function directory({ authors, poems }) {
+  $("catalog").innerHTML =
+    `<a class="directoryLink" href="#anthologie">← L’anthologie</a>
+    <div class="opening"><div class="eyebrow">Parcours littéraire</div><h1>${authors.length} voix de la poésie</h1></div>
+    <label>Rechercher un auteur, un mouvement ou une œuvre
+      <input id="authorSearch" class="field" type="search" value="${esc(authorSearch)}" placeholder="Éluard, négritude, Liberté…">
+    </label><p class="small" role="status" id="authorCount"></p>
+    <div id="authorList"></div>`;
+  function show() {
+    const words = normalize(authorSearch).split(" ");
+    const matches = authors.filter((a) => {
+      const titles = poems
+        .filter((p) => p.author === a.name)
+        .map((p) => p.title);
+      const index = normalize(
+        [a.name, a.movement, ...a.references, ...titles].join(" "),
+      );
+      return words.every((w) => index.includes(w));
+    });
+    $("authorCount").textContent = matches.length
+      ? matches.length +
+        (matches.length === 1 ? " fiche" : " fiches") +
+        " · Par année de naissance"
+      : "Aucune fiche trouvée.";
+    $("authorList").innerHTML = matches
+      .sort((a, b) => a.birth - b.birth)
+      .map(
+        (a) =>
+          `<a href="#auteur/${esc(a.id)}"><span class="by">${esc(authorDates(a))}</span>
+      <h2>${esc(a.name)}</h2><span>${esc(a.movement)}</span>
+      <small>${a.selection.length ? a.selection.length + (a.selection.length === 1 ? " texte à lire" : " textes à lire") : "Repères bibliographiques"}</small></a>`,
+      )
+      .join("");
+  }
+  $("authorSearch").oninput = (e) => {
+    authorSearch = e.target.value;
+    show();
+  };
+  show();
+}
+
+function authorPage(a, poems) {
+  const available = poems.filter((p) => p.author === a.name);
+  const selected = a.selection.map((id) => available.find((p) => p.id === id));
+  $("catalog").innerHTML = `<article>
+    <a href="#auteurs">← Toutes les fiches</a>
+    <div class="heading"><div class="eyebrow">${esc(authorDates(a))} · ${esc(a.movement)}</div>
+      <h1>${esc(a.name)}</h1></div>
+    <p class="lead">${esc(a.bio)}</p>
+    ${
+      selected.length
+        ? `<h2>À lire dans Verso</h2>
+      ${selected.map((p) => `<a class="authorWork" href="#poeme/${esc(p.id)}"><strong>${esc(p.title)}</strong><small>${description(p)}</small></a>`).join("")}`
+        : ""
+    }
+    ${available.length > selected.length ? `<button class="btn" id="moreFromAuthor">Voir les ${available.length} textes</button>` : ""}
+    ${
+      a.references.length
+        ? `<h2>En bibliothèque</h2><p class="small">${esc(a.note || "Ces références ne sont pas proposées à l’apprentissage.")}</p>
+      <ul>${a.references.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+      <a target="_blank" rel="noopener" href="https://catalogue.bnf.fr/rechercher.do?motRecherche=${encodeURIComponent(a.name)}&amp;critereRecherche=0&amp;depart=0">Rechercher dans le catalogue de la BnF ↗</a>`
+        : ""
+    }
+    </article>`;
+  if ($("moreFromAuthor")) $("moreFromAuthor").onclick = () => byAuthor(a.name);
+}
+
+function byAuthor(name) {
+  filters = { author: name };
+  query = collection = "";
+  onlyFavorites = false;
+  location.hash = "anthologie";
+}
+
 function browse(data) {
   const { poems, collections } = data;
   const select = (k) => {
@@ -588,13 +691,13 @@ function browse(data) {
       .join("")}</select></label>`;
   };
   $("catalog").innerHTML =
-    `<div class="opening"><div class="eyebrow">Verso · Collections</div><h1>L’anthologie</h1></div>
+    `<div class="opening"><div class="eyebrow">Verso · Collections</div><h1>L’anthologie</h1><a class="directoryLink" href="#auteurs">Explorer les ${data.authors.length} fiches d’auteurs →</a></div>
  <label id="collectionPicker">Collection<select class="field" id="collectionChoice">${["", ...Object.keys(collections)].map((c) => `<option value="${esc(c)}" ${collection === c ? "selected" : ""}>${esc(c || "Tout parcourir")}</option>`).join("")}</select></label>
  <div id="collections">${["", ...Object.keys(collections)].map((c) => `<button data-name="${esc(c)}" aria-pressed="${collection === c}">${esc(c || "Tout parcourir")}</button>`).join("")}</div>
  <div class="search"><label>Rechercher<input class="field" id="query" type="search" placeholder="Titre, auteur, vers…" value="${esc(query)}"></label>${select("author")}
  <button class="btn" aria-pressed="${onlyFavorites}" id="favorites">♡ Mes favoris</button></div>
  <details ${Object.keys(filters).some((k) => k !== "author" && filters[k]) ? "open" : ""}><summary>Plus de filtres</summary><div class="search">${Object.keys(facets).slice(1).map(select).join("")}</div></details>
- <div class="actions"><strong id="count" role="status"></strong><button id="clear">Tout effacer</button></div><div id="cards"></div>`;
+ <div class="actions"><strong id="count" role="status"></strong><button id="clear">Tout effacer</button></div><div id="authorMatches"></div><div id="cards"></div>`;
   $("collections").onclick = (e) => {
     if (e.target.matches("button")) chooseCollection(e.target.dataset.name);
   };
@@ -629,13 +732,15 @@ function browse(data) {
   };
   results(data);
 }
-function poemPage(p) {
+function poemPage(p, authors) {
+  const profile = authors.find((a) => a.name === p.author);
   const copy = member(p);
   const text = p.stanzas.map((s) => s.join("\n")).join("\n\n");
   const started = copy && lines(copy).some((_, i) => info(copy, i).attempts);
   $("catalog").innerHTML = `<article><a href="#anthologie">← L’anthologie</a>
  <div class="heading"><div class="eyebrow">${esc(p.book)}${p.year ? " · " + p.year : ""}</div><h1>${esc(p.title)}</h1>
- <button class="by" id="writer">${esc(p.author)} (${p.approxBirth ? "vers " : ""}${p.birth}–${p.death ?? "après " + p.deathAfter})</button></div>
+ <button class="by" id="writer">${esc(p.author)} (${esc(authorDates(p))})</button>
+ ${profile ? `<a class="directoryLink" href="#auteur/${esc(profile.id)}">Fiche de l’auteur →</a>` : ""}</div>
  <p class="lead">${esc(p.intro)}</p><p class="small">${description(p)} · ${p.words} mots<br>${esc([p.movement, ...p.themes].join(" · "))}</p>
  <div class="actions"><button id="begin" class="btn primary">${started ? "Reprendre" : "Commencer"} l’apprentissage</button>
  ${copy ? '<button class="btn" id="openCopy">Voir dans mon répertoire</button>' : '<button class="btn" id="enroll">Ajouter à mon répertoire</button>'}
@@ -664,18 +769,13 @@ function poemPage(p) {
     render();
     if (learn) $("learn").click();
   }
-  $("writer").onclick = () => {
-    filters = { author: p.author };
-    query = collection = "";
-    onlyFavorites = false;
-    location.hash = "anthologie";
-  };
+  $("writer").onclick = () => byAuthor(p.author);
   $("begin").onclick = () => openCopy(true);
   if (copy) $("openCopy").onclick = () => openCopy(false);
   else
     $("enroll").onclick = () => {
       enroll();
-      poemPage(p);
+      poemPage(p, authors);
       $("openCopy").focus();
     };
   $("heart").onclick = () => {
@@ -683,13 +783,17 @@ function poemPage(p) {
       ? db.favorites.filter((id) => id !== p.id)
       : [...(db.favorites || []), p.id];
     save();
-    poemPage(p);
+    poemPage(p, authors);
     $("heart").focus();
   };
 }
 async function route() {
   const hash = location.hash;
-  const active = hash === "#anthologie" || hash.startsWith("#poeme/");
+  const active =
+    hash === "#auteurs" ||
+    hash.startsWith("#auteur/") ||
+    hash === "#anthologie" ||
+    hash.startsWith("#poeme/");
   $("personal").hidden = active;
   $("catalog").hidden = !active;
   for (const a of $("spaces").children)
@@ -717,7 +821,10 @@ async function route() {
     return;
   }
   const p = data.poems.find((x) => hash === "#poeme/" + x.id);
-  if (p) poemPage(p);
+  const author = data.authors.find((a) => hash === "#auteur/" + a.id);
+  if (author) authorPage(author, data.poems);
+  else if (hash === "#auteurs") directory(data);
+  else if (p) poemPage(p, data.authors);
   else browse(data);
   const title = $("catalog").querySelector("h1");
   title.tabIndex = -1;

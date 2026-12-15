@@ -41,7 +41,9 @@ GitHub Pages peut servir directement la racine du dépôt. Actualiser la liste e
 
 ## Découvrir et sélectionner
 
-[Parcourir les 108 poèmes sur GitHub Pages](https://jegouic.github.io/verso/#anthologie). La première série de 23 fiches présente une œuvre de chaque auteur. [Le Pont Mirabeau](https://jegouic.github.io/verso/#poeme/guillaume-apollinaire-le-pont-mirabeau) suit le manuscrit autographe, avec ses quatre refrains.
+[Parcourir les 127 textes sur GitHub Pages](https://jegouic.github.io/verso/#anthologie). Les 27 premiers textes présentent chacun un auteur différent. [Le Pont Mirabeau](https://jegouic.github.io/verso/#poeme/guillaume-apollinaire-le-pont-mirabeau) suit le manuscrit autographe, avec ses quatre refrains.
+
+[30 voix de la poésie](https://jegouic.github.io/verso/#auteurs) propose un parcours chronologique. Recherche un nom, un mouvement ou un titre. Les fiches donnent accès à une sélection de textes et, le cas échéant, au reste du catalogue de l’auteur. Les ouvrages indiqués sous « En bibliothèque » ne sont pas disponibles pour les exercices. Les notices sont consultables hors connexion, les recherches à la BnF nécessitent Internet.
 
 Ouvre **L’anthologie** (`#anthologie`). Choisis une collection ou un auteur, puis combine les filtres et la recherche dans les titres, les recueils, les noms et les vers. Les accents sont facultatifs. Chaque fiche (`#poeme/<id>`) propose un lien vers son auteur et une source. Les favoris sont accessibles depuis l’anthologie.
 

@@ -41,6 +41,8 @@ GitHub Pages peut servir directement la racine du dépôt. Actualiser la liste e
 
 ## Découvrir et sélectionner
 
+[Parcourir les 108 poèmes sur GitHub Pages](https://jegouic.github.io/verso/#anthologie). La première série de 23 fiches présente une œuvre de chaque auteur. [Le Pont Mirabeau](https://jegouic.github.io/verso/#poeme/guillaume-apollinaire-le-pont-mirabeau) suit le manuscrit autographe, avec ses quatre refrains.
+
 Ouvre **L’anthologie** (`#anthologie`). Choisis une collection ou un auteur, puis combine les filtres et la recherche dans les titres, les recueils, les noms et les vers. Les accents sont facultatifs. Chaque fiche (`#poeme/<id>`) propose un lien vers son auteur et une source. Les favoris sont accessibles depuis l’anthologie.
 
 La lecture est libre. L’ajout copie le texte dans **Mon répertoire**. Commencer l’apprentissage effectue aussi cette copie si nécessaire. Une réponse notée marque le premier vers étudié. La reprise donne priorité aux vers encore inconnus. La séance en cours n’est pas enregistrée après fermeture.

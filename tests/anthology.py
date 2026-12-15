@@ -21,6 +21,16 @@ with sync_playwright() as pw:
         page.wait_for_function("!!navigator.serviceWorker.controller")
         fits()
         before = data()
+        for poem in before["poems"]:
+            page.click(f'#cards a[href="#poeme/{poem["id"]}"]')
+            page.wait_for_selector("#openCopy")
+            assert page.locator("article .poem span").all_text_contents() == [
+                line for line in poem["text"].splitlines() if line
+            ]
+            assert page.locator("#enroll").count() == 0
+            page.click('article a[href="#anthologie"]')
+            page.wait_for_selector("#cards a")
+        assert data() == before
         if width == 320:
             page.select_option("#collectionChoice", label="Les incontournables")
         else:

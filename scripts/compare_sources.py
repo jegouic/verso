@@ -2,14 +2,30 @@
 import json
 import re
 import sys
+import xml.etree.ElementTree as ET
 import textwrap
 from pathlib import Path
 from validate import check, read
 
-folder = Path(sys.argv[1])
-corpus = json.loads((folder / "French_poetry_corpus.json").read_text(encoding="utf8"))
-poems = read("poems")
-for p in poems:
+def manuscript(path):
+    # Le premier texte du groupe est le manuscrit du Pont Mirabeau.
+    group = ET.parse(path).find(".//{*}group/{*}text/{*}body")
+    for parent in group.iter():
+        for child in list(parent):
+            if child.tag.endswith("}del"):
+                child.text = ""
+    return [[" ".join("".join(line.itertext()).split()) for line in stanza.findall("{*}l")]
+            for stanza in group.findall(".//{*}lg")]
+
+
+def extract(p, folder, corpus):
+    if p["id"] == "guillaume-apollinaire-le-pont-mirabeau":
+        return manuscript(folder / "recueilpoetique_alcools.xml")
+    if p["author"] == "Louise Labé":
+        lines = (folder / "labeSonnets.txt").read_text(encoding="utf8").splitlines()
+        start, end = p["source"].split("#L")[1].split("-L")
+        return [lines[int(start)-1:int(end)]]
+
     if "French Poetry Corpus" in p["edition"]:
         author = p["author"].removeprefix("Guillaume ")
         book, title = p["edition"].split(" · ")[-2:]
@@ -19,16 +35,29 @@ for p in poems:
         raw = matches[0].strip()
     else:
         number = p["source"].split("/")[-1]
-        encoding = "latin1" if number in ("12246", "17941") else "utf8"
+        encoding = "latin1" if number in ("12246", "17941", "8591", "15112") else "utf8"
         path = next(folder.glob(number + "-*.txt"))
         lines = path.read_text(encoding=encoding).splitlines(keepends=True)
         if number == "12246":
             raw = "".join(lines[1823:1849]+["\n"]+lines[1852:1856])
         else:
             start, end = map(int, p["edition"].split("lignes ")[1].split("–"))
-            raw = "".join(l for l in lines[start:end] if "[Illustration]" not in l)
+            raw = "".join(l for l in lines[start - 1 if number in ("8591", "15112") else start:end] if "[Illustration]" not in l)
         raw = textwrap.dedent(raw).strip("\n").replace("_", "")
     blocks = re.split(r"\n[ \t]*\n(?:[ \t]*\n)*", raw)
     stanzas = [[v.rstrip() for v in b.splitlines()] for b in blocks]
-    check(stanzas == p["stanzas"], p["id"])
-print(len(poems), "textes conformes aux transcriptions de référence")
+    return stanzas
+
+
+if __name__ == "__main__":
+    folder = Path(sys.argv[1])
+    corpus = json.loads((folder / "French_poetry_corpus.json").read_text(encoding="utf8"))
+    poems = read("poems")
+    initial = {p["id"]: p["text"] for p in read("initial")}
+    for p in poems:
+        if p["id"] in initial:
+            reference = [s.splitlines() for s in initial[p["id"]].split("\n\n")]
+        else:
+            reference = extract(p, folder, corpus)
+        check(reference == p["stanzas"], p["id"])
+    print(len(poems) - len(initial), "transcriptions conformes et", len(initial), "textes historiques identiques")

@@ -29,6 +29,12 @@ with sync_playwright() as pw:
     page.click('[data-grade="0"]')
     page.reload()
     assert page.evaluate("JSON.parse(localStorage['verso-v2']).data.progress['hugo:0'].attempts") == 1
+    page.click('a[href="#anthologie"]')
+    page.click('a[href="#poeme/hugo"]')
+    assert "Reprendre" in page.inner_text("#begin")
+    page.click("#openCopy")
+    assert page.evaluate("JSON.parse(localStorage['verso-v2']).data.poems.length") == 3
+    assert "1/12" in page.inner_text("#main")
     page.evaluate("""data => {
         localStorage.clear()
         localStorage.setItem('verso-v1', JSON.stringify(data))

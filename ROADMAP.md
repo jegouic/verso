@@ -14,7 +14,7 @@
 ## Voix et découverte
 
 - [ ] **Reconnaissance vocale** — proposer la récitation orale avec consentement explicite et conserver la saisie manuelle.
-- [x] **Anthologie et répertoire** — 104 poèmes, neuf collections, filtres, fiches, favoris, lecture et apprentissage hors ligne.
+- [x] **Anthologie et répertoire** — 108 poèmes, neuf collections, filtres, fiches, favoris, lecture et apprentissage hors ligne.
 - [ ] **Éditions** — comparer les transcriptions aux fac-similés de Wikisource ou de Gallica et ajouter les références de pages. Documenter les variantes avant toute correction.
-- [ ] **Diversité** — chercher des éditions fiables de Louise Labé, Pierre de Ronsard, Joachim du Bellay, Charles d’Orléans et Catherine Pozzi. Diversifier les voix féminines au-delà des trois poétesses présentes.
+- [ ] **Diversité** — chercher une édition vérifiable des poèmes de Catherine Pozzi et une transcription complète du Pont Mirabeau dans l’édition imprimée de 1913. Le manuscrit est déjà consultable.
 - [ ] **Appareils physiques** — vérifier la navigation, l’installation et la restauration en mode avion sur iOS et Android.

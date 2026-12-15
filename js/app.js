@@ -635,7 +635,7 @@ function poemPage(p) {
   const started = copy && lines(copy).some((_, i) => info(copy, i).attempts);
   $("catalog").innerHTML = `<article><a href="#anthologie">← L’anthologie</a>
  <div class="heading"><div class="eyebrow">${esc(p.book)}${p.year ? " · " + p.year : ""}</div><h1>${esc(p.title)}</h1>
- <button class="by" id="writer">${esc(p.author)} (${p.birth}–${p.death ?? "après " + p.deathAfter})</button></div>
+ <button class="by" id="writer">${esc(p.author)} (${p.approxBirth ? "vers " : ""}${p.birth}–${p.death ?? "après " + p.deathAfter})</button></div>
  <p class="lead">${esc(p.intro)}</p><p class="small">${description(p)} · ${p.words} mots<br>${esc([p.movement, ...p.themes].join(" · "))}</p>
  <div class="actions"><button id="begin" class="btn primary">${started ? "Reprendre" : "Commencer"} l’apprentissage</button>
  ${copy ? '<button class="btn" id="openCopy">Voir dans mon répertoire</button>' : '<button class="btn" id="enroll">Ajouter à mon répertoire</button>'}

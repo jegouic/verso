@@ -14,7 +14,7 @@ Verso aide à retenir des poèmes par rappel actif. Privilégier la lecture, le 
 
 ## Anthologie
 
-- Garder les trois entrées historiques de `data/initial.json` séparées de `data/poems.json`. Les identifiants sont immuables, y compris si le titre change. Réserver le préfixe `custom-` aux textes privés.
-- Lire [les critères éditoriaux](SOURCES.md) avant tout ajout. Conserver la transcription, sa provenance, son édition et la justification des droits en France. Écarter les lectures douteuses. Ne jamais compléter des vers de mémoire.
+- Conserver les trois textes de `data/initial.json` à l’identique dans `data/poems.json` avec leurs identifiants historiques. Le validateur compare les deux fichiers. Les identifiants sont immuables, y compris si le titre change. Réserver le préfixe `custom-` aux textes privés.
+- Privilégier la variété des voix, des formes et des périodes. Ne pas ajouter de textes pour atteindre un quota. Lire [les critères éditoriaux](SOURCES.md) avant tout ajout. Conserver la transcription, sa provenance, son édition et la justification des droits en France. Écarter les lectures douteuses. Ne jamais compléter des vers de mémoire.
 - Référencer uniquement les identifiants dans `data/collections.json`. Exécuter `python3 scripts/validate.py --update`, vérifier les différences, puis lancer la validation et les deux parcours du README. Adapter le contrôle de transcription si une nouvelle édition est utilisée.
 - La consultation et les favoris ne modifient jamais la progression. Ne pas remplacer un texte du répertoire lors d’une mise à jour du catalogue. Ne pas mettre les données personnelles dans le cache PWA.

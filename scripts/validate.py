@@ -29,14 +29,14 @@ def read(name):
 def validate(poems, collections, update=False):
     check(isinstance(poems, list) and poems, "poèmes")
     ids, titles, texts = set(), set(), set()
-    reserved = {p["id"] for p in read("initial")}
+    initial = {p["id"]: p for p in read("initial")}
     for i, p in enumerate(poems):
         check(isinstance(p, dict), i)
         for k in "id title author book movement intro source edition rights".split():
             check(string(p.get(k)), f"{i} / {k}")
         key = p["id"]
         check(re.fullmatch(r"[a-z0-9-]+", key) and not key.startswith("custom-")
-              and key not in reserved | ids, f"identifiant {key}")
+              and key not in ids, f"identifiant {key}")
         ids.add(key)
         url = urlsplit(p["source"])
         check(url.scheme in ("https", "http") and url.hostname, key)
@@ -53,6 +53,11 @@ def validate(poems, collections, update=False):
         check(isinstance(p.get("stanzas"), list) and p["stanzas"] and all(map(array,p["stanzas"])), key)
         lines = [v for stanza in p["stanzas"] for v in stanza]
         check(all(len(v.splitlines()) == 1 and "\n" not in v and "\r" not in v for v in lines), key)
+        if key in initial:
+            original = initial[key]
+            check(all(p[k] == original[k] for k in ("title", "author", "source"))
+                  and "\n\n".join("\n".join(s) for s in p["stanzas"]) == original["text"],
+                  f"modification du texte historique {key}")
         title = (p["author"].strip().casefold(), p["title"].strip().casefold())
         text = re.sub(r"[\W_]", "", " ".join(lines).casefold())
         check(text and text not in texts and title not in titles, f"doublon {key}")
@@ -66,6 +71,7 @@ def validate(poems, collections, update=False):
             if update:
                 p[field] = value
             check(p.get(field) == value, f"{key} / {field}")
+    check(initial.keys() <= ids, "texte historique absent")
     check(isinstance(collections, dict) and collections, "collections")
     for title, refs in collections.items():
         check(string(title) and array(refs) and len(set(refs)) == len(refs)

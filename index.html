@@ -1,61 +1,97 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Verso — La poésie en mémoire</title><style>
-:root{--bg:#f7f5ef;--paper:#fffefa;--ink:#252d27;--muted:#6d766b;--green:#365e49;--pale:#e6eee6;--line:#dedfd5;--red:#a84b42;--gold:#ab753c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid #799a83;outline-offset:3px}button:disabled{opacity:.45;cursor:default}header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1200px)/2));background:var(--paper)}.brand{font:italic 36px Georgia,serif;letter-spacing:-2px;color:var(--green)}.brand small{font:10px system-ui;letter-spacing:2px;text-transform:uppercase;display:block;margin-top:-3px;color:var(--muted)}.shell{max-width:1200px;margin:auto;padding:30px 24px;display:grid;grid-template-columns:280px minmax(0,1fr);gap:30px}.sidebar{display:flex;flex-direction:column;gap:12px}.eyebrow{font-size:11px;letter-spacing:1.9px;text-transform:uppercase;color:var(--muted);font-weight:700}.sideitem{background:transparent;text-align:left;border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--ink);width:100%}.sideitem.active{background:var(--paper);border-color:#799a83;box-shadow:0 2px 8px #1f38200a}.sideitem strong{font:20px Georgia,serif;display:block}.small{font-size:12px;color:var(--muted)}.bar{height:5px;border-radius:20px;background:#e6e7de;overflow:hidden;margin:12px 0 4px}.bar i{display:block;height:100%;background:#73927b;border-radius:20px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,48px);min-height:520px;box-shadow:0 8px 26px #343c2c06}.topline,.actions,.stats,.tabs{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.topline{justify-content:space-between}.stats{gap:12px;margin:20px 0}.stat{flex:1;min-width:100px;border-top:1px solid var(--line);padding-top:10px}.stat b{font:28px Georgia,serif;display:block}.tabs{border-bottom:1px solid var(--line);margin:0 0 28px}.tab{border:0;background:none;color:var(--muted);padding:10px 12px;border-bottom:2px solid transparent}.tab.active{color:var(--green);border-bottom-color:var(--green);font-weight:650}h1{font:normal clamp(30px,5vw,47px)/1.1 Georgia,serif;letter-spacing:-1.6px;margin:12px 0}h2{font:normal 27px Georgia,serif;margin:12px 0}p{margin:8px 0 16px}.btn{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:10px 14px;color:var(--ink);font-weight:600}.primary{background:var(--green);border-color:var(--green);color:white}.quiet{background:transparent}.danger{color:var(--red)}.tag{background:var(--pale);color:var(--green);font-size:12px;border-radius:20px;padding:5px 10px}.poem{font:21px/1.7 Georgia,serif;white-space:pre-wrap;margin:24px 0}.context{font:19px/1.6 Georgia,serif;color:var(--muted);margin:18px 0 8px;white-space:pre-wrap}.target{border-left:3px solid #9bb19b;padding:12px 16px;background:#f2f5ee;border-radius:0 8px 8px 0;font:23px/1.5 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}.hint{font:19px Georgia,serif;color:var(--green);min-height:26px;margin:10px 0;overflow-wrap:anywhere}.answer{width:100%;border:1px solid #b9c5b7;border-radius:9px;padding:14px;background:#fffefa;color:var(--ink);resize:vertical;min-height:85px}.feedback{margin:12px 0;color:var(--green);font-weight:600}.feedback.bad{color:var(--red)}.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.grade button{min-width:0;padding:10px 4px}.grade small{display:block;font-weight:400;color:var(--muted)}.linecard{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}.linecard span:nth-child(2){flex:1;font:17px Georgia,serif}.formlabel{display:block;margin-top:14px;font-weight:600}.field{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}dialog{border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);padding:24px;width:min(550px,94vw)}dialog::backdrop{background:#1b2b2266}footer{max-width:1200px;margin:0 auto 30px;padding:0 24px;color:var(--muted);font-size:12px}.notice{font-size:12px;color:var(--gold)}a{color:var(--green)}@media(max-width:750px){header{height:65px;padding:0 16px}.shell{grid-template-columns:1fr;padding:16px;gap:16px}.sidebar{display:grid;grid-template-columns:1fr 1fr}.sidebar>.eyebrow{grid-column:1/-1}.panel{padding:20px}.poem{font-size:18px}.grade{grid-template-columns:1fr 1fr}.sideitem strong{font-size:17px}}
-</style></head><body><header><div class="brand">verso.<small>La poésie en mémoire</small></div><button class="btn primary" id="daily">Réviser aujourd’hui <span id="dueCount"></span></button></header><main class="shell"><aside class="sidebar" id="library"></aside><section class="panel" id="main" aria-live="polite"></section></main><footer>Version prototype · Les progrès sont enregistrés dans ce navigateur lorsque le stockage local est disponible. <span id="storageNotice"></span></footer><dialog id="addDialog"><form id="addForm"><h2>Ajouter un poème</h2><label class="formlabel" for="newTitle">Titre</label><input id="newTitle" class="field" required maxlength="150"><label class="formlabel" for="newAuthor">Auteur ou autrice</label><input id="newAuthor" class="field" maxlength="150"><label class="formlabel" for="newText">Texte — un vers par ligne, ligne vide entre les strophes</label><textarea id="newText" class="field" rows="9" required></textarea><p class="small">Ajoute les textes dont tu disposes et que tu peux utiliser.</p><div class="actions"><button class="btn primary" type="submit">Ajouter à ma bibliothèque</button><button type="button" class="btn" id="closeDialog">Annuler</button></div></form></dialog><script>
-const initial=[{id:'hugo',title:'Demain, dès l’aube…',author:'Victor Hugo',source:'https://lapoesiefrancaise.com/poemes/demain-aube/',text:`Demain, dès l’aube, à l’heure où blanchit la campagne,
-Je partirai. Vois-tu, je sais que tu m’attends.
-J’irai par la forêt, j’irai par la montagne.
-Je ne puis demeurer loin de toi plus longtemps.
-
-Je marcherai les yeux fixés sur mes pensées,
-Sans rien voir au dehors, sans entendre aucun bruit,
-Seul, inconnu, le dos courbé, les mains croisées,
-Triste, et le jour pour moi sera comme la nuit.
-
-Je ne regarderai ni l’or du soir qui tombe,
-Ni les voiles au loin descendant vers Harfleur,
-Et quand j’arriverai, je mettrai sur ta tombe
-Un bouquet de houx vert et de bruyère en fleur.`},{id:'verlaine',title:'Chanson d’automne',author:'Paul Verlaine',source:'https://fr.wikisource.org/wiki/Chanson_d%E2%80%99automne_%28Verlaine%29',text:`Les sanglots longs
-Des violons
-De l’automne
-Blessent mon cœur
-D’une langueur
-Monotone.
-
-Tout suffocant
-Et blême, quand
-Sonne l’heure,
-Je me souviens
-Des jours anciens
-Et je pleure ;
-
-Et je m’en vais
-Au vent mauvais
-Qui m’emporte
-Deçà, delà,
-Pareil à la
-Feuille morte.`},{id:'rimbaud',title:'Le Dormeur du val',author:'Arthur Rimbaud',source:'https://fr.wikisource.org/wiki/%C5%92uvres_%28Rimbaud%29/Po%C3%A9sies/Le_Dormeur_du_Val',text:`C’est un trou de verdure où chante une rivière,
-Accrochant follement aux herbes des haillons
-D’argent ; où le soleil, de la montagne fière,
-Luit : c’est un petit val qui mousse de rayons.
-
-Un soldat jeune, bouche ouverte, tête nue,
-Et la nuque baignant dans le frais cresson bleu,
-Dort ; il est étendu dans l’herbe, sous la nue,
-Pâle dans son lit vert où la lumière pleut.
-
-Les pieds dans les glaïeuls, il dort. Souriant comme
-Sourirait un enfant malade, il fait un somme :
-Nature, berce-le chaudement : il a froid.
-
-Les parfums ne font pas frissonner sa narine ;
-Il dort dans le soleil, la main sur sa poitrine,
-Tranquille. Il a deux trous rouges au côté droit.`}];
-let db={poems:initial,progress:{},selected:'hugo'}, storage=true;try{const raw=localStorage.getItem('verso-v1');if(raw){const v=JSON.parse(raw);if(Array.isArray(v.poems)&&v.progress)db=v}}catch(e){storage=false}function save(){try{localStorage.setItem('verso-v1',JSON.stringify(db))}catch(e){storage=false}document.getElementById('storageNotice').textContent=storage?'':'Stockage indisponible : la progression reste limitée à cette session.'}const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const lines=p=>p.text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);const key=(p,i)=>p.id+':'+i;const info=(p,i)=>db.progress[key(p,i)]||{level:0,due:0,errors:0,attempts:0};const normalize=s=>s.toLowerCase().replace(/œ/g,'oe').replace(/æ/g,'ae').normalize('NFD').replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();const intervals=[1,3,7,14,30,60,120];let mode='read',session=null,step=0,hints=0,checked=false,shown=false,correct=false;function selected(){return db.poems.find(p=>p.id===db.selected)||db.poems[0]}function due(){return db.poems.flatMap(p=>lines(p).map((_,i)=>({p,i})).filter(c=>{const x=info(c.p,c.i);return x.attempts>0&&x.due<=Date.now()}))}function mastered(p){return lines(p).filter((_,i)=>info(p,i).level>=3).length}function renderSide(){ $('dueCount').textContent='· '+due().length; $('library').innerHTML='<div class="eyebrow">Ma bibliothèque</div>'+db.poems.map(p=>{const n=lines(p).length,m=mastered(p),seen=lines(p).filter((_,i)=>info(p,i).attempts>0).length;return `<button class="sideitem ${p.id===db.selected?'active':''}" data-poem="${esc(p.id)}"><strong>${esc(p.title)}</strong><span class="small">${esc(p.author||'Auteur inconnu')}</span><div class="bar"><i style="width:${100*m/n}%"></i></div><span class="small">${seen}/${n} étudiés · ${m} consolidés</span></button>`}).join('')+'<button class="btn quiet" id="add">＋ Ajouter un poème</button>';document.querySelectorAll('[data-poem]').forEach(b=>b.onclick=()=>{db.selected=b.dataset.poem;mode='read';session=null;save();render()});$('add').onclick=()=>$('addDialog').showModal()}
-function render(){renderSide();if(session){renderSession();return}const p=selected(),ls=lines(p),m=mastered(p),seen=ls.filter((_,i)=>info(p,i).attempts>0).length,d=due().filter(c=>c.p.id===p.id).length;let content='';if(mode==='read'){content=`<div class="actions"><button class="btn primary" id="learn">Apprendre les vers</button><button class="btn" id="recite">Réciter le poème</button></div><div class="poem">${esc(p.text)}</div>${p.source?`<a class="small" href="${esc(p.source)}" target="_blank" rel="noopener">Source du texte</a>`:''}`}else{content=`<p class="small">Un vers devient consolidé après avoir atteint trois niveaux de rappel. Ce statut ne garantit pas une mémorisation définitive.</p>`+ls.map((l,i)=>{const a=info(p,i);return `<div class="linecard"><span class="small">${i+1}</span><span>${esc(l)}</span><span class="small">${a.attempts===0?'Nouveau':a.level>=3?'Consolidé':a.level===0?'À reprendre':'Niveau '+a.level}${a.errors?' · '+a.errors+' erreur(s)':''}</span></div>`}).join('')} $('main').innerHTML=`<div class="eyebrow">Bibliothèque / Poésie</div><h1>${esc(p.title)}</h1><p>${esc(p.author)}</p><div class="stats"><div class="stat"><b>${seen}/${ls.length}</b><span class="small">Vers étudiés</span></div><div class="stat"><b>${Math.round(m/ls.length*100)} %</b><span class="small">Consolidés</span></div><div class="stat"><b>${d}</b><span class="small">À réviser</span></div></div><nav class="tabs"><button class="tab ${mode==='read'?'active':''}" id="tabRead">Le poème</button><button class="tab ${mode==='stats'?'active':''}" id="tabStats">Vers & progression</button></nav>${content}`;$('tabRead').onclick=()=>{mode='read';render()};$('tabStats').onclick=()=>{mode='stats';render()};if($('learn'))$('learn').onclick=()=>start(ls.map((_,i)=>({p,i})).filter(c=>info(c.p,c.i).attempts===0).concat(ls.map((_,i)=>({p,i})).filter(c=>info(c.p,c.i).attempts>0)).slice(0,6).sort((a,b)=>a.i-b.i),'learn');if($('recite'))$('recite').onclick=()=>start(ls.map((_,i)=>({p,i})),'recite')}
-function start(cards,type){if(!cards.length){$('main').innerHTML='<div class="eyebrow">Révisions</div><h1>Tout est à jour.</h1><p>Les vers déjà étudiés reviendront à leur échéance. En attendant, tu peux apprendre un nouveau poème.</p><button id="back" class="btn primary">Retour à la bibliothèque</button>';$('back').onclick=render;return}session={cards,type,index:0,done:0,success:0,seenAgain:new Set()};resetCard();render()}
-function resetCard(){step=session.type==='learn'?0:1;hints=0;checked=false;shown=false;correct=false}
-function renderSession(){if(session.index>=session.cards.length){$('main').innerHTML=`<div class="eyebrow">Séance terminée</div><h1>Encore quelques vers en mémoire.</h1><div class="stats"><div class="stat"><b>${session.done}</b><span class="small">Tentatives évaluées</span></div><div class="stat"><b>${session.success}</b><span class="small">Rappels corrects sans indice</span></div></div><p>Les échéances ont été mises à jour selon tes réponses.</p><button class="btn primary" id="finish">Retour à la bibliothèque</button>`;$('finish').onclick=()=>{session=null;render()};return}const {p,i}=session.cards[session.index],ls=lines(p),target=ls[i],prev=ls.slice(Math.max(0,i-2),i).join('\n');const name={learn:'Apprentissage',recite:'Récitation',review:'Révision espacée'}[session.type];$('main').innerHTML=`<div class="topline"><span class="eyebrow">${name} · ${session.index+1}/${session.cards.length}</span><button class="btn quiet" id="exit">Quitter</button></div><div class="bar"><i style="width:${100*session.index/session.cards.length}%"></i></div><h2>${esc(p.title)}</h2><p class="small">${esc(p.author)} · Vers ${i+1}/${ls.length}</p>${prev?`<div class="context">${esc(prev)}</div>`:'<div class="context">Premier vers du poème</div>'}${step===0?`<div class="target">${esc(target)}</div><p>Lis ce vers à voix haute, puis essaie de le restituer de mémoire.</p><button class="btn primary" id="hide">Masquer et réciter</button>`:`<div id="cue" class="target">${session.type==='recite'?'Récite le vers suivant…':'À toi de retrouver le vers…'}</div><div id="hint" class="hint"></div><textarea class="answer" id="answer" aria-label="Ton vers" placeholder="Écris le vers de mémoire…" rows="3"></textarea><div id="feedback" class="feedback" role="status"></div><div class="actions" id="checkActions"><button class="btn primary" id="check">Vérifier</button><button class="btn" id="hintBtn">Indice</button><button class="btn quiet" id="show">Afficher la réponse</button></div><div id="rating"></div><p class="small">Entrée pour vérifier · accents, majuscules et ponctuation non pénalisés.</p>`}`;$('exit').onclick=()=>{session=null;render()};if(step===0){$('hide').onclick=()=>{step=1;renderSession()};return}const answer=$('answer');answer.focus();$('hintBtn').onclick=()=>{hints++;$('hint').textContent=hints===1?target.split(/\s+/).slice(0,1).join(' ')+'…':target.split(/\s+/).map(w=>w.charAt(0)+'…').join(' ');if(hints>=2)$('hintBtn').disabled=true};$('check').onclick=()=>{if(!answer.value.trim()){ $('feedback').textContent='Écris une réponse ou affiche le vers.';return}correct=normalize(answer.value)===normalize(target);finishCard(target)};$('show').onclick=()=>{shown=true;finishCard(target)};answer.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(!checked)$('check').click()}}}
-function finishCard(target){checked=true;$('cue').textContent=target;$('answer').readOnly=true;$('checkActions').hidden=true;$('checkActions').style.display='none';$('feedback').textContent=shown?'Réponse affichée.':correct?(hints?'Correct, avec indice.':'Exact !'):'Le vers n’est pas tout à fait exact. Compare avec le texte.';$('feedback').className='feedback'+(!correct?' bad':'');const grades=[['À revoir','10 min'],['Difficile','1 jour'],['Bien','progressif'],['Facile','plus espacé']];$('rating').innerHTML='<p class="small">Comment as-tu retrouvé ce vers ?</p><div class="grade">'+grades.map((g,i)=>`<button class="btn ${i===2?'primary':''}" data-grade="${i}" ${((!correct||shown)&&i>1)||(hints&&i===3)?'disabled':''}>${g[0]}<small ${i===2?'style="color:#e1eadf"':''}>${g[1]}</small></button>`).join('')+'</div>';document.querySelectorAll('[data-grade]').forEach(b=>b.onclick=()=>rate(+b.dataset.grade))}
-function rate(g){const {p,i}=session.cards[session.index],k=key(p,i),old=info(p,i);let level=old.level,minutes=10;if(g===0){level=Math.max(0,level-1)}else if(g===1){minutes=1440}else{level=Math.min(intervals.length,level+(g===3?2:1));minutes=intervals[Math.max(0,level-1)]*1440}db.progress[k]={level,due:Date.now()+minutes*60000,errors:old.errors+(!correct||shown?1:0),attempts:old.attempts+1};session.done++;if(correct&&!hints&&!shown)session.success++;if(g===0&&!session.seenAgain.has(k)){session.seenAgain.add(k);session.cards.push({p,i})}session.index++;save();resetCard();render()}
-$('daily').onclick=()=>start(due().sort((a,b)=>info(a.p,a.i).due-info(b.p,b.i).due),'review');$('closeDialog').onclick=()=>$('addDialog').close();$('addForm').onsubmit=e=>{e.preventDefault();const title=$('newTitle').value.trim(),text=$('newText').value.trim();if(!title||!text)return;const id='custom-'+Date.now();db.poems.push({id,title,author:$('newAuthor').value.trim(),text});db.selected=id;mode='read';session=null;save();$('addDialog').close();$('addForm').reset();render()};save();render();
-</script></body></html>
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Verso — La poésie en mémoire</title>
+    <meta name="theme-color" content="#f7f4eb" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/180.png" />
+    <link rel="icon" href="./icons/192.png" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./js/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        verso<span>.</span><small>La poésie en mémoire</small>
+      </div>
+      <button class="btn primary" id="daily">
+        Réviser aujourd’hui <span id="dueCount"></span>
+      </button>
+      <button id="settings" aria-label="Sauvegarde et installation">•••</button>
+    </header>
+    <div id="storageNotice" role="alert"></div>
+    <nav id="spaces" aria-label="Espaces">
+      <a href="#anthologie">L’anthologie</a
+      ><a href="#repertoire">Mon répertoire</a>
+    </nav>
+    <main id="catalog" hidden></main>
+    <div id="personal">
+      <button id="toggle" aria-expanded="false" aria-controls="shelf">
+        ☰　Mon répertoire
+      </button>
+      <main class="shell">
+        <aside id="shelf">
+          <div id="library"></div>
+          <button class="btn" id="add">＋ Ajouter un poème</button>
+        </aside>
+        <section id="main" aria-live="polite"></section>
+      </main>
+    </div>
+    <footer>
+      <button id="backup">Sauvegarde et installation</button> ·
+      <span id="offline">Données sur cet appareil</span>
+    </footer>
+    <dialog id="options">
+      <form method="dialog">
+        <button class="close" aria-label="Fermer">×</button>
+      </form>
+      <h2>Sauvegarde</h2>
+      <p>
+        Les poèmes et leur progression restent dans ce navigateur. Exporte une
+        copie avant d’effacer tes données ou de changer d’appareil.
+      </p>
+      <div class="actions">
+        <button id="export" class="btn primary">Exporter en JSON</button
+        ><button id="import" class="btn">Importer un fichier</button>
+      </div>
+      <input type="file" id="file" accept=".json,application/json" hidden />
+      <p role="status" id="result"></p>
+      <h2>Installer Verso</h2>
+      <p>
+        Sur iPhone ou iPad, dans Safari, choisis Partager puis « Sur l’écran
+        d’accueil ». Sur Android, ouvre le menu de Chrome puis « Installer
+        l’application » ou « Ajouter à l’écran d’accueil ».
+      </p>
+      <p class="small">
+        Si ta bibliothèque est vide après installation, importe la copie
+        exportée depuis le navigateur.
+      </p>
+    </dialog>
+    <dialog id="addDialog">
+      <form id="addForm">
+        <h2>Ajouter un poème</h2>
+        <label class="formlabel" for="newTitle">Titre</label
+        ><input id="newTitle" class="field" required maxlength="150" /><label
+          class="formlabel"
+          for="newAuthor"
+          >Auteur ou autrice</label
+        ><input id="newAuthor" class="field" maxlength="150" /><label
+          class="formlabel"
+          for="newText"
+          >Texte — un vers par ligne, ligne vide entre les strophes</label
+        ><textarea id="newText" class="field" rows="9" required></textarea>
+        <p class="small">
+          Ajoute les textes dont tu disposes et que tu peux utiliser.
+        </p>
+        <div class="actions">
+          <button class="btn primary" type="submit">
+            Ajouter à mon répertoire</button
+          ><button type="button" class="btn" id="closeDialog">Annuler</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

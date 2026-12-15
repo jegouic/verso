@@ -1,0 +1,9 @@
+async function read(name) {
+  const response = await fetch("./data/" + name + ".json");
+  if (!response.ok) throw new Error(name);
+  return response.json();
+}
+export const initial = await read("initial");
+export const catalogue = Promise.all([read("poems"), read("collections")])
+  .then(([poems, collections]) => ({ poems, collections }))
+  .catch(() => null);

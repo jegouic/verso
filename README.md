@@ -1,2 +1,56 @@
-# verso
-Application d'apprentissage de la poésie par répétition espacée.
+# Verso
+
+Application personnelle de mémorisation de poésie, utilisable hors connexion. Aucun compte, serveur applicatif ou outil de compilation requis.
+
+## Mon répertoire
+
+Le prototype monolithique est séparé en HTML, CSS et modules JavaScript. Sur téléphone, le bouton **☰ Mon répertoire** déplie les poèmes et la commande d’ajout. Sur ordinateur, ils restent visibles à gauche.
+
+**Apprendre** présente jusqu’à six vers en donnant priorité aux nouveaux. **Réciter** parcourt le texte vers par vers. Deux indices et l’affichage de la réponse restent disponibles. **Réviser aujourd’hui** rassemble les vers arrivés à échéance. Le calcul du prototype est conservé, avec un premier rappel à dix minutes pour « À revoir » et des intervalles progressifs allant jusqu’à 120 jours. L’onglet **Vers & progression** détaille les résultats.
+
+## Installation et utilisation hors ligne
+
+Ouvrir la page GitHub Pages en HTTPS avec une connexion et attendre « Disponible hors connexion » en bas de page.
+
+- Sur iOS, ouvrir Safari, puis Partager et « Sur l’écran d’accueil ».
+- Sur Android, utiliser le menu de Chrome puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».
+
+Ouvrir une première fois l’application installée en ligne. Les liens externes vers les sources nécessitent Internet. Après une publication, fermer les onglets et fenêtres Verso puis rouvrir l’application pour activer le nouveau cache.
+
+## Sauvegarde et récupération
+
+Dans **••• → Sauvegarde**, exporter régulièrement le fichier JSON. Il contient en clair les textes, le poème sélectionné et les résultats des réponses notées. L’import valide le fichier et demande confirmation avant de remplacer la bibliothèque entière. Il ne fusionne pas deux bibliothèques. Exporter d’abord la bibliothèque de destination.
+
+Le stockage dépend du navigateur, du profil et de l’origine. Une application installée peut utiliser un espace distinct. Transférer alors la sauvegarde par export et import. Effacer les données du site ou manquer d’espace peut entraîner une perte de données. Une sauvegarde téléchargée reste la meilleure protection.
+
+Au premier lancement sur la même origine, Verso reprend `verso-v1` sans le supprimer. Le format `verso-v2` enveloppe les données dans `{version: 2, data: …}`. Les clés de progression combinent l’identifiant du poème et l’index du vers hors lignes vides, à partir de zéro. Les échéances sont en millisecondes Unix. Une copie de l’état précédent est conservée dans `verso-v2-backup`. Si le contenu est illisible, l’application tente de récupérer une copie et suspend les écritures automatiques. Exporter la copie, la vérifier puis la réimporter. En cas de conflit entre onglets, exporter avant de recharger.
+
+## Développement et tests
+
+Depuis le dossier parent du dépôt nommé `verso`, lancer un serveur local dans un répertoire de travail sans fichiers sensibles.
+
+```sh
+python3 -m http.server 3000 --bind 127.0.0.1
+```
+
+Ouvrir le chemin `/verso/` sur le port 3000 de localhost. Dans un second terminal à la racine du dépôt, exécuter `python3 tests/smoke.py` avec Playwright pour Python et Chromium dans `/usr/bin/chromium`. Ces outils servent uniquement aux tests.
+
+Le test couvre les largeurs de 320 à 1280 px, la migration, les séances, le rechargement hors ligne, l’import valide et invalide, la récupération après corruption, le conflit entre onglets et les critères d’installation de Chromium. Avant publication, vérifier aussi sur appareils physiques l’installation, le téléchargement JSON et la réouverture en mode avion.
+
+GitHub Pages peut servir directement la racine du dépôt. Actualiser la liste et la version du cache dans `sw.js` à chaque modification publiée. Voir [les conventions](AGENTS.md) et [la feuille de route](ROADMAP.md).
+
+## Découvrir et sélectionner
+
+Ouvre **L’anthologie** (`#anthologie`). Choisis une collection ou un auteur, puis combine les filtres et la recherche dans les titres, les recueils, les noms et les vers. Les accents sont facultatifs. Chaque fiche (`#poeme/<id>`) propose un lien vers son auteur et une source. Les favoris sont accessibles depuis l’anthologie.
+
+La lecture est libre. L’ajout copie le texte dans **Mon répertoire**. Commencer l’apprentissage effectue aussi cette copie si nécessaire. Une réponse notée marque le premier vers étudié. La reprise donne priorité aux vers encore inconnus. La séance en cours n’est pas enregistrée après fermeture.
+
+Le statut passe de « À apprendre » à « En cours d’apprentissage » dès le premier vers noté, puis à « En révision » quand tous ont été étudiés. « Maîtrisé » suppose que chaque vers a atteint le niveau 3. Les révisions restent dues selon le calendrier habituel.
+
+Les trois textes initiaux restent dans le répertoire par défaut. Les textes personnels et les copies du catalogue ne sont jamais publiés. Le champ facultatif `favorites` des sauvegardes v2 contient les identifiants favoris. Les anciennes sauvegardes sans ce champ restent lisibles. Un changement du catalogue laisse les copies intactes. Pour une future synchronisation Supabase, les relations par compte pourront réutiliser ces identifiants et les index de vers de la copie privée. Aucune connexion distante ni résolution de conflits entre appareils n’est active.
+
+## Vérifier l’anthologie
+
+Depuis la racine du dépôt, exécuter `python3 scripts/validate.py`. Avec le serveur de développement actif, exécuter aussi `python3 tests/anthology.py` et `python3 tests/smoke.py`. Le premier parcours filtre le catalogue sur deux largeurs, contrôle l’absence de progression en lecture, puis teste favoris, ajout et apprentissage hors connexion.
+
+Voir [Sources et méthode](SOURCES.md) pour reproduire le contrôle des transcriptions. Le chargement des JSON requiert HTTP ou HTTPS. Le cache PWA contient les fichiers publics, y compris le catalogue complet.

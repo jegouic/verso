@@ -63,6 +63,7 @@ header {
   padding: 13px 0;
 }
 .brand {
+  white-space: nowrap;
   font: italic bold clamp(35px, 6vw, 52px) / 1 var(--serif);
   letter-spacing: -0.06em;
   margin-right: auto;
@@ -102,6 +103,7 @@ button:hover:enabled {
   padding: 8px 10px;
 }
 #settings {
+  min-width: 44px;
   letter-spacing: 2px;
 }
 #toggle {
@@ -585,4 +587,9 @@ article .authorWork:hover {
 #authorMatches {
   display: flex;
   flex-wrap: wrap;
+}
+@media (max-width: 370px) {
+  #daily .today {
+    display: none;
+  }
 }

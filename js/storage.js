@@ -80,7 +80,7 @@ export function load(defaults) {
     if (snapshot !== null) return decode(snapshot);
     const raw = localStorage.getItem(backup) ?? localStorage.getItem(legacy);
     if (raw !== null) defaults = decode(raw);
-    persist(defaults);
+    if (defaults) persist(defaults);
   } catch {
     blocked = true;
     notice.textContent =

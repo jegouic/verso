@@ -1,7 +1,20 @@
 import { initial, catalogue } from "./poems.js";
 import { schedule } from "./scheduler.js";
 import { load, persist, decode, encode, lines } from "./storage.js";
-let db = load({ poems: initial, progress: {}, selected: "hugo" });
+let db = load(initial && { poems: initial, progress: {}, selected: "hugo" });
+if (!db) {
+  document.querySelector("#personal").innerHTML =
+    '<p role="alert">Poèmes indisponibles. Vérifie ta connexion puis <a href="./">réessaie</a>.</p>';
+  for (const id of ["daily", "settings", "backup"]) document.getElementById(id).disabled = true;
+}
+
+function initialize() {
+  render();
+  bindControls();
+  bindBackup();
+  window.addEventListener("hashchange", route);
+  route();
+}
 function save() {
   try {
     persist(db);
@@ -151,14 +164,14 @@ function render() {
   }
   $("main").innerHTML = /* HTML */ `<div class="heading">
       <div class="eyebrow">
-        Poème · ${String(db.poems.indexOf(p) + 1).padStart(2, "0")}
+        Poème · ${String(db.poems.indexOf(p) + 1).padStart(2, "0")} · ${statusOf(p)}
       </div>
       <h1>${esc(p.title)}</h1>
       <p>${esc(p.author || "Auteur inconnu")}</p>
     </div>
     <div class="stats">
       <div class="stat">
-        <b>${statusOf(p)} · ${seen}/${ls.length}</b
+        <b>${seen}/${ls.length}</b
         ><span class="small">Vers étudiés</span>
       </div>
       <div class="stat">
@@ -347,7 +360,10 @@ function renderSession() {
       $("feedback").textContent = "Écris une réponse ou affiche le vers.";
       return;
     }
-    correct = normalize(answer.value) === normalize(target);
+    // Accepter aussi les élisions et mots composés saisis sans ponctuation.
+    const joined = (s) => normalize(s.replace(/[’‘ʼ'‐‑-]/gu, ""));
+    correct = normalize(answer.value) === normalize(target) ||
+      joined(answer.value) === joined(target);
     finishCard(target);
   };
   $("show").onclick = () => {
@@ -422,85 +438,88 @@ function rate(g) {
   resetCard();
   render();
 }
-$("daily").onclick = () =>
-  start(
-    due().sort((a, b) => info(a.p, a.i).due - info(b.p, b.i).due),
-    "review",
-  );
-$("closeDialog").onclick = () => $("addDialog").close();
-$("addForm").onsubmit = (e) => {
-  e.preventDefault();
-  const title = $("newTitle").value.trim(),
-    text = $("newText").value.trim();
-  if (!title || !text) return;
-  const id = "custom-" + Date.now();
-  db.poems.push({ id, title, author: $("newAuthor").value.trim(), text });
-  db.selected = id;
-  mode = "read";
-  session = null;
-  save();
-  $("addDialog").close();
-  $("addForm").reset();
-  render();
-};
-render();
+function bindControls() {
+  $("daily").onclick = () =>
+    start(
+      due().sort((a, b) => info(a.p, a.i).due - info(b.p, b.i).due),
+      "review",
+    );
+  $("closeDialog").onclick = () => $("addDialog").close();
+  $("addForm").onsubmit = (e) => {
+    e.preventDefault();
+    const title = $("newTitle").value.trim(),
+      text = $("newText").value.trim();
+    if (!title || !text) return;
+    const id = "custom-" + Date.now();
+    db.poems.push({ id, title, author: $("newAuthor").value.trim(), text });
+    db.selected = id;
+    mode = "read";
+    session = null;
+    save();
+    $("addDialog").close();
+    $("addForm").reset();
+    render();
+  };
+}
 function closeLibrary() {
   $("toggle").setAttribute("aria-expanded", "false");
   $("shelf").classList.remove("open");
 }
-$("toggle").onclick = () =>
-  $("toggle").setAttribute(
-    "aria-expanded",
-    String($("shelf").classList.toggle("open")),
-  );
-$("backup").onclick = $("settings").onclick = () => {
-  $("result").textContent = "";
-  $("options").showModal();
-};
-$("export").onclick = () => {
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(
-    new Blob([encode(db)], { type: "application/json" }),
-  );
-  link.download = "verso-" + new Date().toISOString().slice(0, 10) + ".json";
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 60000);
-};
-$("import").onclick = () => $("file").click();
-$("file").onchange = async (e) => {
-  const file = e.target.files[0];
-  if (!file) return;
-  e.target.value = "";
-  let next;
-  try {
-    next = decode(await file.text());
-  } catch {
-    $("result").textContent =
-      "Fichier illisible, invalide ou incompatible. Aucune modification.";
-    return;
-  }
-  if (
-    !confirm(
-      "Remplacer toute ta bibliothèque et ta progression par cette sauvegarde de " +
-        next.poems.length +
-        " poème(s) et quitter la séance en cours ?",
+function bindBackup() {
+  $("toggle").onclick = () =>
+    $("toggle").setAttribute(
+      "aria-expanded",
+      String($("shelf").classList.toggle("open")),
+    );
+  $("backup").onclick = $("settings").onclick = () => {
+    $("result").textContent = "";
+    $("options").showModal();
+  };
+  $("export").onclick = () => {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(
+      new Blob([encode(db)], { type: "application/json" }),
+    );
+    link.download = "verso-" + new Date().toISOString().slice(0, 10) + ".json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+  };
+  $("import").onclick = () => $("file").click();
+  $("file").onchange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    e.target.value = "";
+    let next;
+    try {
+      next = decode(await file.text());
+    } catch {
+      $("result").textContent =
+        "Fichier illisible, invalide ou incompatible. Aucune modification.";
+      return;
+    }
+    if (
+      !confirm(
+        "Remplacer toute ta bibliothèque et ta progression par cette sauvegarde de " +
+          next.poems.length +
+          " poème(s) et quitter la séance en cours ?",
+      )
     )
-  )
-    return;
-  try {
-    persist(next, true);
-  } catch (err) {
-    $("result").textContent = err.message;
-    return;
-  }
-  db = next;
-  session = null;
-  mode = "read";
-  $("storageNotice").textContent = "";
-  $("result").textContent = "Bibliothèque et progression restaurées.";
-  render();
-  route();
-};
+      return;
+    try {
+      persist(next, true);
+    } catch (err) {
+      $("result").textContent = err.message;
+      return;
+    }
+    db = next;
+    session = null;
+    mode = "read";
+    $("storageNotice").textContent = "";
+    $("result").textContent = "Bibliothèque et progression restaurées.";
+    render();
+    route();
+  };
+}
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker
     .register("./sw.js")
@@ -830,5 +849,4 @@ async function route() {
   title.tabIndex = -1;
   title.focus({ preventScroll: true });
 }
-window.addEventListener("hashchange", route);
-route();
+if (db) initialize();

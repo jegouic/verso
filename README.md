@@ -58,3 +58,5 @@ Les trois poèmes initiaux figurent à la fois dans l’anthologie et dans le r�
 Depuis la racine du dépôt, exécuter `python3 scripts/validate.py`. Avec le serveur de développement actif, exécuter aussi `python3 tests/anthology.py` et `python3 tests/smoke.py`. Le premier parcours filtre le catalogue sur deux largeurs, contrôle l’absence de progression en lecture, puis teste favoris, ajout et apprentissage hors connexion.
 
 Voir [Sources et méthode](SOURCES.md) pour reproduire le contrôle des transcriptions. Le chargement des JSON requiert HTTP ou HTTPS. Le cache PWA contient les fichiers publics, y compris le catalogue complet.
+
+Voir la [recette technique du Setup](RECETTE.md) pour les tests de panne, de mise à jour et les contrôles sur téléphone.

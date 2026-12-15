@@ -3,7 +3,7 @@ async function read(name) {
   if (!response.ok) throw new Error(name);
   return response.json();
 }
-export const initial = await read("initial");
+export const initial = await read("initial").catch(() => null);
 export const catalogue = Promise.all([
   read("poems"),
   read("collections"),

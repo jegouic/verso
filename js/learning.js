@@ -1,5 +1,5 @@
 import { lines } from "./storage.js";
-import { schedule } from "./scheduler.js";
+import { schedule, evaluate } from "./scheduler.js";
 import { compare } from "./correction.js";
 
 export const rules = {
@@ -153,6 +153,7 @@ export function units(p) {
     unit.last = event;
     if (event.schedule) {
       unit.schedule = event.schedule;
+      unit.scheduledAt = event.at;
       unit.type = event.type === "test" ? "stanza" : event.type;
     }
     result.set(event.id, unit);
@@ -160,10 +161,21 @@ export function units(p) {
   return [...result.values()];
 }
 
+// Shared by guided and quick sessions. A later control supersedes a guide date.
+export function rangeSchedule(p, a, b, guided) {
+  const last = p.controls?.findLast((e) => e.range === a + "-" + b);
+  return last && last.at >= (guided?.scheduledAt ?? 0)
+    ? last.schedule
+    : guided?.schedule;
+}
 function dueTasks(p, progress, now) {
   const reviews = [];
   for (const u of units(p)) {
-    if (u.a < u.b && u.schedule?.due <= now && u.type !== "full")
+    if (
+      u.a < u.b &&
+      rangeSchedule(p, u.a, u.b, u)?.due <= now &&
+      u.type !== "full"
+    )
       reviews.push(task(u.type, u.a, u.b, { review: true }));
   }
   lines(p).forEach((_, i) => {
@@ -208,7 +220,7 @@ export function startGuide(p, choice, minutes, progress, now = Date.now()) {
   }
   return s;
 }
-export function assess(p, progress, oral, now = Date.now()) {
+export function assess(p, progress, oral, now = Date.now(), retention = 90) {
   const s = p.guide,
     t = s.queue[0],
     summary = s.summary;
@@ -238,7 +250,10 @@ export function assess(p, progress, oral, now = Date.now()) {
     oral: oral !== undefined,
   };
   if (!assisted.includes(t.type)) {
-    const old = previous?.schedule || {
+    const old = rangeSchedule(p, t.a, t.b, {
+      scheduledAt: previous?.at,
+      schedule: previous?.schedule,
+    }) || {
       level: 0,
       errors: 0,
       attempts: 0,
@@ -250,10 +265,21 @@ export function assess(p, progress, oral, now = Date.now()) {
         : schedule(old, success ? 2 : 0, !success, now);
   }
   s.history.push(event);
+  const context = {
+    type: t.type,
+    range: id,
+    mode: event.oral ? "oral" : "écrit",
+    hints: s.hint,
+    incorrect: !ok,
+  };
   s.result = { ok, diff, success };
   const remember = (arr, x) => {
     if (!arr.includes(x)) arr.push(x);
   };
+  const missed =
+    !ok && !assisted.includes(t.type) && diff.length
+      ? difficultLine(p, t, diff)
+      : null;
   for (let i = t.a; i <= t.b; i++) {
     const key = p.id + ":" + i,
       old = progress[key] || { attempts: 0, errors: 0, level: 0, due: 0 };
@@ -263,10 +289,14 @@ export function assess(p, progress, oral, now = Date.now()) {
     )
       remember(summary.fresh, i);
     if (success && (!old.attempts || old.due <= now)) {
-      progress[key] = schedule(old, 2, false, now);
+      progress[key] = evaluate(old, key, 3, now, context, retention);
       if (old.attempts && old.level > 0) remember(summary.reviews, i);
-    } else if (!assisted.includes(t.type) && !success && t.a === t.b) {
-      progress[key] = schedule(old, 0, true, now);
+    } else if (
+      !assisted.includes(t.type) &&
+      !success &&
+      (t.a === t.b || i === missed)
+    ) {
+      progress[key] = evaluate(old, key, 1, now, context, retention);
     }
   }
   if (success) {

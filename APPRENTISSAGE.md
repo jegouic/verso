@@ -25,13 +25,13 @@ Les cinq indices donnent la première lettre, le premier mot, les initiales, une
 
 ## Données et rétention
 
-La sauvegarde v2 accepte dans chaque copie les champs facultatifs `declared` et `guide` (version interne 1). Les anciennes copies sans ces champs restent valides. Le premier lancement guidé initialise uniquement les données manquantes. Les anciens niveaux, échéances et identifiants sont réutilisés. Aucun historique fictif n’est créé.
+La sauvegarde v3 accepte dans chaque copie les champs facultatifs `declared` et `guide` (version interne 1). Les anciennes copies sans ces champs restent valides. Le premier lancement guidé initialise uniquement les données manquantes. Les anciens niveaux, échéances et identifiants sont réutilisés. Aucun historique fictif n’est créé.
 
-Chaque événement noté du guide conserve le passage `idPoème:début-fin` (indices inclusifs depuis zéro), le type, la date en millisecondes, le résultat, le niveau d’indice, le mode oral ou écrit et l’autonomie. Les compteurs et la dernière tentative se déduisent des événements. Les plages identiques partagent un suivi. Une lecture seule n’est pas notée. Les réponses libres classiques restent dans les compteurs historiques de vers.
+Chaque événement noté du guide conserve le passage `idPoème:début-fin` (indices inclusifs depuis zéro), le type, la date en millisecondes, le résultat, le niveau d’indice, le mode oral ou écrit et l’autonomie. Les compteurs et la dernière tentative se déduisent des événements. Les plages identiques partagent un suivi. Une lecture seule n’est pas notée. Les évaluations libres complètent le journal de chaque vers.
 
-Le calendrier de `js/scheduler.js` reste distinct du choix des exercices. Le premier rappel autonome réussi fixe une échéance à un jour. Une réussite anticipée ne multiplie pas les niveaux. Un échec de rappel programme une reprise à dix minutes. Les rappels suivants peuvent atteindre 120 jours. Le niveau 3 indique une consolidation à plusieurs échéances. Le bilan distingue les passages rappelés pendant la séance des vers consolidés dans la durée.
+Les échéances des vers suivent [FSRS](MEMOIRE.md). Les plages de plusieurs vers conservent le calendrier pédagogique progressif. Les niveaux mesurent la progression pédagogique.
 
-Les exports contiennent les brouillons et l’historique privés. Le cache PWA ne contient que les ressources publiques. Le stockage local est limité par le navigateur et l’historique grandit avec l’usage. En cas d’alerte, exporte une copie avant de quitter. Une future synchronisation devra associer les identifiants au compte, dédupliquer les événements et traiter les conflits. Aucun service distant, FSRS ou système de reconnaissance vocale n’est actif.
+Les exports contiennent les brouillons et l’historique privés. Le cache PWA ne contient que les ressources publiques. Le stockage local est limité par le navigateur et l’historique grandit avec l’usage. En cas d’alerte, exporte une copie avant de quitter. Une future synchronisation devra associer les identifiants au compte, dédupliquer les événements et traiter les conflits. Aucun service distant ou système de reconnaissance vocale n’est actif.
 
 ## Vérification
 

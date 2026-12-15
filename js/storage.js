@@ -8,7 +8,7 @@ export const lines = (p) =>
     .split(/\r?\n/)
     .map((x) => x.trim())
     .filter(Boolean);
-export const encode = (db) => JSON.stringify({ version: 2, data: db });
+export const encode = (db) => JSON.stringify({ version: 3, data: db });
 
 function requireValid(value) {
   if (!value)
@@ -106,9 +106,10 @@ function validateGuide(s, p) {
 export function decode(raw) {
   const parsed = JSON.parse(raw);
   requireValid(
-    record(parsed) && (parsed.version === undefined || parsed.version === 2),
+    record(parsed) &&
+      (parsed.version === undefined || [2, 3].includes(parsed.version)),
   );
-  const db = parsed.version === 2 ? parsed.data : parsed;
+  const db = parsed.version ? parsed.data : parsed;
   requireValid(
     record(db) &&
       Array.isArray(db.poems) &&
@@ -123,6 +124,32 @@ export function decode(raw) {
         ) &&
         new Set(db.favorites).size === db.favorites.length,
     );
+  if (db.preferences !== undefined) {
+    const x = db.preferences;
+    requireValid(
+      record(x) &&
+        [5, 10, 15, 20].includes(x.minutes) &&
+        Number.isSafeInteger(x.limit) &&
+        x.limit >= 0 &&
+        Number.isInteger(x.retention) &&
+        x.retention >= 85 &&
+        x.retention <= 95 &&
+        ["oral", "mental", "écrit"].includes(x.mode),
+    );
+  }
+  const events = new Set();
+  function unique(e) {
+    requireValid(
+      record(e) &&
+        typeof e.id === "string" &&
+        e.id &&
+        !events.has(e.id) &&
+        Number.isSafeInteger(e.at) &&
+        [1, 2, 3, 4].includes(e.rating) &&
+        record(e.context),
+    );
+    events.add(e.id);
+  }
   const ids = new Map();
   for (const p of db.poems) {
     requireValid(
@@ -144,6 +171,20 @@ export function decode(raw) {
     if (p.declared !== undefined)
       requireValid(["new", "known", "partial"].includes(p.declared));
     if (p.guide !== undefined) validateGuide(p.guide, p);
+    if (p.controls !== undefined) {
+      requireValid(Array.isArray(p.controls));
+      for (const e of p.controls) {
+        unique(e);
+        requireValid(
+          /^\d+-\d+$/.test(e.range) &&
+            e.unit === p.id + ":" + e.range &&
+            record(e.schedule) &&
+            ["due", "level", "attempts", "errors"].every((k) =>
+              Number.isSafeInteger(e.schedule[k]),
+            ),
+        );
+      }
+    }
     ids.set(p.id, lines(p).length);
   }
   requireValid(ids.has(db.selected));
@@ -159,6 +200,38 @@ export function decode(raw) {
     );
     for (const field of ["level", "due", "errors", "attempts"])
       requireValid(Number.isSafeInteger(state[field]) && state[field] >= 0);
+    if (state.card !== undefined || state.events !== undefined) {
+      const c = state.card;
+      requireValid(
+        record(c) &&
+          Array.isArray(state.events) &&
+          state.events.length === c.reps &&
+          c.reps > 0 &&
+          [1, 2, 3].includes(c.state) &&
+          Date.parse(c.due) === state.due &&
+          Date.parse(c.last_review) === state.events.at(-1)?.at &&
+          [
+            "stability",
+            "difficulty",
+            "elapsed_days",
+            "scheduled_days",
+            "learning_steps",
+            "lapses",
+          ].every((k) => Number.isFinite(c[k]) && c[k] >= 0),
+      );
+      for (const e of state.events) {
+        unique(e);
+        requireValid(
+          e.unit === key &&
+            record(e.log) &&
+            e.log.rating === e.rating &&
+            typeof e.algorithm === "string" &&
+            Number.isInteger(e.retention) &&
+            e.retention >= 85 &&
+            e.retention <= 95,
+        );
+      }
+    }
     requireValid(state.level <= 7 && state.errors <= state.attempts);
   }
   return db;
@@ -167,7 +240,21 @@ export function load(defaults) {
   const notice = document.querySelector("#storageNotice");
   try {
     snapshot = localStorage.getItem(current);
-    if (snapshot !== null) return decode(snapshot);
+    if (snapshot !== null) {
+      const db = decode(snapshot);
+      if (JSON.parse(snapshot).version !== 3) {
+        try {
+          if (localStorage.getItem("verso-before-fsrs") === null)
+            localStorage.setItem("verso-before-fsrs", snapshot);
+          persist(db);
+        } catch (e) {
+          blocked = true;
+          notice.textContent =
+            "Migration suspendue. Exporte ta bibliothèque avant de quitter.";
+        }
+      }
+      return db;
+    }
     const raw = localStorage.getItem(backup) ?? localStorage.getItem(legacy);
     if (raw !== null) defaults = decode(raw);
     if (defaults) persist(defaults);

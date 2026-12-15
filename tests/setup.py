@@ -43,7 +43,9 @@ def check_browser(browser):
     page.fill("#answer", "Je partirai. Vois-tu, je sais que tu m’attends.")
     page.click("#check")
     assert page.is_disabled('[data-grade="3"]')
-    page.click('[data-grade="2"]')
+    assert page.is_disabled('[data-grade="2"]')
+    assert page.is_disabled('[data-grade="1"]')
+    page.click('[data-grade="0"]')
     page.click("#exit")
     saved = state(page)
     assert json.loads(saved)["data"]["progress"]["hugo:0"]["level"] == 2

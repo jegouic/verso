@@ -1,5 +1,6 @@
 import {
   units,
+  rangeSchedule,
   rules,
   titles,
   blocks,
@@ -11,7 +12,8 @@ import {
   advance,
 } from "./learning.js";
 import { initial, catalogue } from "./poems.js";
-import { schedule } from "./scheduler.js";
+import { defaults, plan } from "./reviews.js";
+import { schedule, preview, evaluate, probability } from "./scheduler.js";
 import { load, persist, decode, encode, lines } from "./storage.js";
 let db = load(initial && { poems: initial, progress: {}, selected: "hugo" });
 if (!db) {
@@ -91,7 +93,7 @@ function mastered(p) {
   return lines(p).filter((_, i) => info(p, i).level >= 3).length;
 }
 function renderSide() {
-  const count = due().length;
+  const count = plan(db, Date.now()).due.length;
   $("dueCount").textContent = count ? " · " + count : "";
   const archived = db.poems.filter((p) => p.archived);
   const active = selected();
@@ -109,7 +111,9 @@ function renderSide() {
           >
             <strong>${esc(p.title)}</strong
             ><span class="small">${esc(p.author || "Auteur inconnu")}</span>
-            ${seen ? `<span class="reading">${seen}/${n} vers étudiés</span>` : ""}
+            ${seen
+              ? `<span class="reading">${seen}/${n} vers étudiés</span>`
+              : ""}
           </button>
           <button
             class="archive-action"
@@ -181,8 +185,10 @@ function guideStats(p) {
   if (!p.guide) return "";
   const rows = units(p).map((u) => {
     const e = u.last;
-    const due = u.schedule
-      ? new Date(u.schedule.due).toLocaleDateString("fr-FR")
+    const scheduleState =
+      u.a === u.b ? db.progress[key(p, u.a)] : rangeSchedule(p, u.a, u.b, u);
+    const due = scheduleState
+      ? new Date(scheduleState.due).toLocaleDateString("fr-FR")
       : "à définir";
     return `<p>Vers ${u.a + 1}${u.b === u.a ? "" : " à " + (u.b + 1)} · ${u.correct} réussite(s) dont ${u.independent} sans aide · ${u.errors} erreur(s)<br>
  Dernier essai le ${new Date(e.at).toLocaleDateString("fr-FR")} · ${e.hint ? "indice " + e.hint + "/5" : e.autonomous ? "sans aide" : "exercice guidé"} · Révision ${due}</p>`;
@@ -224,6 +230,21 @@ document.addEventListener("visibilitychange", tick);
 window.addEventListener("pagehide", tick);
 setInterval(() => {
   if ($("pause") && !document.hidden) tick();
+  const panel = $("preferences")?.closest(".memory");
+  if (
+    document.hidden ||
+    !panel ||
+    $("personal").hidden ||
+    panel.querySelector("details[open], :focus")
+  )
+    return;
+  const count = plan(db, Date.now()).due.length;
+  const label = count ? " · " + count : "";
+  if ($("dueCount").textContent !== label) {
+    $("dueCount").textContent = label;
+    panel.outerHTML = dashboard();
+    bindDashboard(selected());
+  }
 }, 10000);
 
 const verseMarkup = (text) =>
@@ -295,7 +316,7 @@ function showGuide(p) {
     renderSide();
   }
   function grade(oral) {
-    assess(p, db.progress, oral);
+    assess(p, db.progress, oral, Date.now(), db.preferences?.retention);
     refresh();
   }
   if (t.type === "read") {
@@ -356,10 +377,121 @@ function showGuide(p) {
   window.scrollTo(0, 0);
 }
 
+function bindDashboard(p) {
+  if ($("preferences")) {
+    $("preferences").onsubmit = (e) => {
+      e.preventDefault();
+      const f = Object.fromEntries(new FormData(e.target));
+      if (!Number.isSafeInteger(+f.limit)) return;
+      db.preferences = {
+        minutes: +f.minutes,
+        limit: +f.limit,
+        mode: f.mode,
+        retention: +f.retention,
+      };
+      save();
+      render();
+    };
+    if ($("beginReviews")) $("beginReviews").onclick = () => review("all");
+    $("thisPoem").onclick = () => review(p.id);
+    $("hardOnly").onclick = () => review("hard");
+  }
+}
+function dashboard() {
+  const x = db.preferences ?? defaults;
+  const { due, late, fresh, seconds, forecast, queue } = plan(db, Date.now());
+  const active = db.poems.filter((p) => !p.archived);
+  const maintained = active.filter(
+    (p) =>
+      p.guide?.validated ||
+      p.controls?.some(
+        (e) => e.range === "0-" + (lines(p).length - 1) && e.rating > 1,
+      ),
+  ).length;
+  const learning =
+    active.filter(
+      (p) =>
+        p.guide ||
+        p.controls?.length ||
+        lines(p).some((_, i) => info(p, i).attempts),
+    ).length - maintained;
+  const options = (values, value) =>
+    values
+      .map((v) => `<option ${v === value ? "selected" : ""}>${v}</option>`)
+      .join("");
+  return `<section class="memory">
+    <div class="eyebrow">Ma mémoire · aujourd’hui</div>
+    <h2>${due.length ? due.length + " à réviser aujourd’hui" : "Tout est à jour."}</h2>
+    <p class="small">${late} en retard · ${due.filter((t) => t.rank === -1).length} en réapprentissage · ${due.filter((t) => t.rank === 0).length} en apprentissage court · ${due.filter((t) => t.range).length} récitations cumulatives</p>
+    <p>${fresh.length} nouveaux vers disponibles · séance proposée ≈ ${Math.ceil(seconds / 60)} min</p>
+    ${queue.length ? '<button class="btn primary" id="beginReviews">Commencer mes révisions</button>' : ""}
+    <details><summary>Prévisions et réglages</summary>
+    <p>${learning} poème(s) en cours d’apprentissage · ${maintained} en entretien de mémoire</p>
+    <p>Échéances à venir sur 7 jours · ${forecast(7)}<br>Sur 30 jours · ${forecast(30)}</p>
+    <p class="small">Ces prévisions évolueront avec tes réponses.</p>
+    <form id="preferences">
+    <label>Durée en minutes<select name="minutes">${options(rules.durations, x.minutes)}</select></label>
+    <label>Nouveaux vers par jour au maximum<input type="number" required min="0" name="limit" value="${x.limit}"></label>
+    <label>Mode préféré<select name="mode">${options(["oral", "mental", "écrit"], x.mode)}</select></label>
+    <details><summary>Réglages avancés</summary>
+    <label>Rétention visée en %<select name="retention">${options(
+      Array.from({ length: 11 }, (_, i) => 85 + i),
+      x.retention,
+    )}</select></label>
+    <p class="small">Un objectif plus élevé entraîne généralement plus de révisions. Il ne garantit pas la mémorisation.</p></details>
+    <button class="btn">Enregistrer</button></form></details>
+    <div class="actions"><button id="thisPoem">Réviser ce poème</button><button id="hardOnly">Passages difficiles échus</button></div>
+  </section>`;
+}
+function memoryStats(p) {
+  const all = lines(p).map((_, i) => info(p, i));
+  const events = all
+    .flatMap((x) =>
+      (x.events ?? []).slice(1).map((e, i) => ({
+        ...e,
+        deferred: e.at - x.events[i].at >= 86400000,
+      })),
+    )
+    .filter((e) => !e.context.hints);
+  const pct = (n) => Math.round(100 * n) + " %";
+  const observed = (group) =>
+    group.length < 5
+      ? "historique insuffisant (" + group.length + ")"
+      : pct(group.filter((e) => e.rating > 1).length / group.length) +
+        " (" +
+        group.length +
+        " essais)";
+  const estimates = all
+    .filter((x) => x.card)
+    .map((x) => probability(x, Date.now()));
+  return `<p>Parcouru · ${pct(all.filter((x) => x.attempts).length / all.length)}<br>
+  Validé sans aide depuis la migration · ${pct(all.filter((x) => x.events?.some((e) => e.rating > 1)).length / all.length)}<br>
+  Rappel estimé sur ${estimates.length} passages · ${estimates.length ? pct(estimates.reduce((a, b) => a + b) / estimates.length) : "—"}</p>
+  <p class="small">Réussite observée à court terme · ${observed(events.filter((e) => !e.deferred))}<br>
+  Différée · ${observed(events.filter((e) => e.deferred))}</p>`;
+}
+
 function render() {
   renderSide();
   if (session) {
     renderSession();
+    if (session.support) {
+      const exercise = document.createElement("details");
+      exercise.className = "memory";
+      exercise.innerHTML = `<summary>À consolider · reprends le passage précédent</summary>
+      <p>Essaie avec les initiales, sans nouvelle note.</p>
+      <div class="target">${esc(initialLetters(session.support))}</div>
+      <details><summary>Relire</summary><div class="target">${esc(session.support)}</div></details>`;
+      $("main").prepend(exercise);
+    }
+    if (session.undo) {
+      const undo = document.createElement("button");
+      undo.className = "btn quiet";
+      undo.textContent = "Annuler la dernière évaluation";
+      undo.id = "undo";
+      undo.onclick = session.undo;
+      $("main").prepend(undo);
+    }
     return;
   }
   const p = selected();
@@ -382,53 +514,52 @@ function render() {
     d = due().filter((c) => c.p.id === p.id).length;
   let content = "";
   if (mode === "read") {
-    content = /* HTML */ `${setupGuide(p)}
+    content = /* HTML */ `${dashboard()}${setupGuide(p)}
       <div class="actions">
         <button class="btn" id="learn">Vers par vers</button
         ><button class="btn" id="recite">Réciter</button>
         <button id="tabStats">Progression</button>
       </div>
       <div class="poem">
-        ${
-          isProse(p)
-            ? proseHTML(p.text.split("\n\n").map((x) => x.split("\n")))
-            : p.text
-                .split(/\r?\n/)
-                .map(
-                  (line) => /* HTML */ `<span>${esc(line) || "&#160;"}</span>`,
-                )
-                .join("")
-        }
+        ${isProse(p)
+          ? proseHTML(p.text.split("\n\n").map((x) => x.split("\n")))
+          : p.text
+              .split(/\r?\n/)
+              .map((line) => /* HTML */ `<span>${esc(line) || "&#160;"}</span>`)
+              .join("")}
       </div>
-      ${
-        p.source
-          ? /* HTML */ `<a
-              class="small"
-              href="${esc(p.source)}"
-              target="_blank"
-              rel="noopener"
-              >Source du texte</a
-            >`
-          : ""
-      }`;
+      ${p.source
+        ? /* HTML */ `<a
+            class="small"
+            href="${esc(p.source)}"
+            target="_blank"
+            rel="noopener"
+            >Source du texte</a
+          >`
+        : ""}`;
   } else {
     content =
-      /* HTML */ `<p class="small">Un ${unit(p)} devient consolidé après avoir atteint trois niveaux de rappel. Ce statut ne garantit pas une mémorisation définitive.</p>` +
+      memoryStats(p) +
+      /* HTML */ `<p class="small">
+        Un ${unit(p)} devient consolidé après avoir atteint trois niveaux de
+        rappel. Ce statut ne garantit pas une mémorisation définitive.
+      </p>` +
       ls
         .map((l, i) => {
           const a = info(p, i);
           return /* HTML */ `<div class="linecard">
             <span class="small">${i + 1}</span><span>${esc(l)}</span
             ><span class="small"
-              >${
-                a.attempts === 0
-                  ? "Nouveau"
-                  : a.level >= 3
-                    ? "Consolidé"
-                    : a.level === 0
-                      ? "À reprendre"
-                      : "Niveau " + a.level
-              }${a.errors ? " · " + a.errors + " erreur(s)" : ""}</span
+              >${a.attempts === 0
+                ? "Nouveau"
+                : a.level >= 3
+                  ? "Consolidé"
+                  : a.level === 0
+                    ? "À reprendre"
+                    : "Niveau " + a.level}${a.attempts
+                ? " · Prochaine révision " +
+                  new Date(a.due).toLocaleString("fr-FR")
+                : ""}${a.errors ? " · " + a.errors + " erreur(s)" : ""}</span
             >
           </div>`;
         })
@@ -438,9 +569,8 @@ function render() {
       <h1>${esc(p.title)}</h1>
       <p>${esc(p.author || "Auteur inconnu")}</p>
     </div>
-    ${
-      mode === "stats"
-        ? `<div class="topline">
+    ${mode === "stats"
+      ? `<div class="topline">
       <button id="tabRead">← Le poème</button><span class="small">${statusOf(p)}</span>
     </div>
     <div class="stats">
@@ -455,9 +585,9 @@ function render() {
       <div class="stat"><b>${d}</b><span class="small">À réviser</span></div>
     </div>
     ${guideStats(p)}`
-        : ""
-    }
+      : ""}
     ${content}`;
+  bindDashboard(p);
   const switchView = $("tabStats") || $("tabRead");
   switchView.onclick = () => {
     mode = mode === "read" ? "stats" : "read";
@@ -530,7 +660,6 @@ function start(cards, type) {
     index: 0,
     done: 0,
     success: 0,
-    seenAgain: new Set(),
   };
   resetCard();
   render();
@@ -565,10 +694,14 @@ function renderSession() {
     };
     return;
   }
-  const { p, i } = session.cards[session.index],
+  const { p, i, b, range } = session.cards[session.index],
     ls = lines(p),
-    target = ls[i],
-    prev = ls.slice(Math.max(0, i - 2), i).join("\n");
+    target = ls.slice(i, (b ?? i) + 1).join("\n"),
+    prev = range
+      ? i === 0 && b === ls.length - 1
+        ? "Récite le poème intégralement"
+        : "Récite les vers " + (i + 1) + " à " + (b + 1)
+      : ls[i - 1];
   const name = {
     learn: "Apprentissage",
     recite: "Récitation",
@@ -587,45 +720,55 @@ function renderSession() {
       ${esc(p.author)} · ${isProse(p) ? "Passage" : "Vers"}
       ${i + 1}/${ls.length}
     </p>
-    ${
-      prev
-        ? /* HTML */ `<div class="context">${esc(prev)}</div>`
-        : `<div class="context">Premier ${unit(p)} du poème</div>`
-    }${
-      step === 0
-        ? /* HTML */ `<div class="target">${esc(target)}</div>
-            <p>
-              Lis ce ${unit(p)} à voix haute, puis essaie de le restituer de
-              mémoire.
-            </p>
-            <button class="btn primary" id="hide">Masquer et réciter</button>`
-        : /* HTML */ `<div id="cue" class="target">
-              ${
-                session.type === "recite"
-                  ? `Récite le ${unit(p)} suivant…`
-                  : `À toi de retrouver le ${unit(p)}…`
-              }
-            </div>
-            <div id="hint" class="hint"></div>
-            <textarea
-              class="answer"
-              id="answer"
-              aria-label="Ton ${unit(p)}"
-              placeholder="Écris le ${unit(p)} de mémoire…"
-              rows="3"
-            ></textarea>
-            <div id="feedback" class="feedback" role="status"></div>
-            <div class="actions" id="checkActions">
-              <button class="btn primary" id="check">Vérifier</button
-              ><button class="btn" id="hintBtn">Indice</button
-              ><button class="btn quiet" id="show">Afficher la réponse</button>
-            </div>
-            <div id="rating"></div>
-            <p class="small">
-              Entrée pour vérifier · accents, majuscules et ponctuation non
-              pénalisés.
-            </p>`
-    }`;
+    ${prev
+      ? /* HTML */ `<div class="context">${esc(prev)}</div>`
+      : `<div class="context">Premier ${unit(p)} du poème</div>`}${step === 0
+      ? /* HTML */ `<div class="target">${esc(target)}</div>
+          <p>
+            Lis ce ${unit(p)} à voix haute, puis essaie de le restituer de
+            mémoire.
+          </p>
+          <button class="btn primary" id="hide">Masquer et réciter</button>`
+      : /* HTML */ `<div id="cue" class="target">
+            ${session.type === "recite"
+              ? `Récite le ${unit(p)} suivant…`
+              : range
+                ? "Récite ce passage de mémoire…"
+                : `À toi de retrouver le ${unit(p)}…`}
+          </div>
+          <div id="hint" class="hint"></div>
+          <textarea
+            class="answer"
+            id="answer"
+            aria-label="Ton ${unit(p)}"
+            placeholder="Écris le ${unit(p)} de mémoire…"
+            rows="3"
+          ></textarea>
+          <div id="feedback" class="feedback" role="status"></div>
+          <div class="actions" id="checkActions">
+            <button class="btn primary" id="compareOral">
+              J’ai récité · comparer</button
+            ><button class="btn" id="check">Vérifier</button
+            ><button class="btn" id="hintBtn">Indice</button
+            ><button class="btn quiet" id="show">Afficher la réponse</button>
+          </div>
+          <div id="rating"></div>
+          <p class="small">
+            Entrée pour vérifier · accents, majuscules et ponctuation non
+            pénalisés.
+          </p>`}`;
+  if (session.type === "review") {
+    const task = session.cards[session.index];
+    const label = task.fresh
+      ? "Nouveau"
+      : task.range
+        ? "Récitation cumulative"
+        : task.rank <= 0
+          ? "À consolider"
+          : "Révision";
+    $("main").querySelector(".eyebrow").textContent =
+      label + " · " + (session.index + 1) + "/" + session.cards.length;
+  }
   $("exit").onclick = () => {
     session = null;
     render();
@@ -633,12 +776,26 @@ function renderSession() {
   if (step === 0) {
     $("hide").onclick = () => {
       step = 1;
-      renderSession();
+      render();
     };
     return;
   }
   const answer = $("answer");
-  answer.focus();
+  const preference = (db.preferences ?? defaults).mode;
+  session.responseMode = preference;
+  if (preference === "écrit" || session.type !== "review") answer.focus();
+  if (preference === "écrit") $("checkActions").prepend($("check"));
+  if (preference === "mental")
+    $("compareOral").textContent = "J’ai récité mentalement · comparer";
+  answer.oninput = () => {
+    $("compareOral").disabled = !!answer.value.trim();
+  };
+  $("compareOral").onclick = () => {
+    if (answer.value.trim()) return $("check").click();
+    session.responseMode = preference === "mental" ? "mental" : "oral";
+    correct = true;
+    finishCard(target);
+  };
   $("hintBtn").onclick = () => {
     hints++;
     $("hint").textContent =
@@ -655,9 +812,11 @@ function renderSession() {
       $("feedback").textContent = "Écris une réponse ou affiche la réponse.";
       return;
     }
+    session.responseMode = "écrit";
     // Accepter aussi les élisions et mots composés saisis sans ponctuation.
     const joined = (s) => normalize(s.replace(/[’‘ʼ'‐‑-]/gu, ""));
-    correct = normalize(answer.value) === normalize(target) ||
+    correct =
+      normalize(answer.value) === normalize(target) ||
       joined(answer.value) === joined(target);
     finishCard(target);
   };
@@ -678,67 +837,118 @@ function finishCard(target) {
   $("answer").readOnly = true;
   $("checkActions").hidden = true;
   $("checkActions").style.display = "none";
-  $("feedback").textContent = shown
-    ? "Réponse affichée."
-    : correct
-      ? hints
-        ? "Correct, avec indice."
-        : "Exact !"
-      : "Ta réponse n’est pas tout à fait exacte. Compare avec le texte.";
+  $("feedback").textContent =
+    !shown && session.responseMode !== "écrit"
+      ? "Compare avec ta récitation."
+      : shown
+        ? "Réponse affichée."
+        : correct
+          ? hints
+            ? "Correct, avec indice."
+            : "Exact !"
+          : "Ta réponse n’est pas tout à fait exacte. Compare avec le texte.";
   $("feedback").className = "feedback" + (!correct ? " bad" : "");
-  const grades = [
-    ["À revoir", "10 min"],
-    ["Difficile", "1 jour"],
-    ["Bien", "progressif"],
-    ["Facile", "plus espacé"],
-  ];
+  const task = session.cards[session.index];
+  const old = info(task.p, task.i);
+  const now = Date.now();
+  const results = task.range
+    ? null
+    : preview(old, now, db.preferences?.retention);
+  const names = ["À revoir", "Difficile", "Bien", "Facile"];
   $("rating").innerHTML =
-    '<p class="small">Comment as-tu retrouvé le texte ?</p><div class="grade">' +
-    grades
-      .map(
-        (g, i) =>
-          /* HTML */ `<button
-            class="btn ${i === 2 ? "primary" : ""}"
-            data-grade="${i}"
-            ${
-              ((!correct || shown) && i > 1) || (hints && i === 3)
-                ? "disabled"
-                : ""
-            }
-          >
-            ${g[0]}<small ${i === 2 ? 'style="color:#e1eadf"' : ""}
-              >${g[1]}</small
-            >
-          </button>`,
-      )
+    '<p class="small">Oubli ou aide · À revoir. Sans aide, choisis selon ton aisance.</p><div class="grade">' +
+    names
+      .map((name, i) => {
+        const minutes = results
+          ? Math.round((results[i + 1].card.due - now) / 60000)
+          : 0;
+        const delay =
+          minutes >= 1440
+            ? Math.round(minutes / 1440) + " j"
+            : minutes + " min";
+        return `<button class="btn" data-grade="${i}" ${i && (!correct || shown || hints) ? "disabled" : ""}>${name}<small>${results ? delay : ""}</small></button>`;
+      })
       .join("") +
     "</div>";
-  document
-    .querySelectorAll("[data-grade]")
-    .forEach((b) => (b.onclick = () => rate(+b.dataset.grade)));
+  const attempt = crypto.randomUUID();
+  document.querySelectorAll("[data-grade]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        if (!b.isConnected || !checked || b.disabled) return;
+        rate(+b.dataset.grade + 1, attempt);
+      }),
+  );
 }
-function rate(g) {
-  const { p, i } = session.cards[session.index],
-    k = key(p, i),
-    old = info(p, i);
-  db.progress[k] = schedule(old, hints || shown ? Math.min(g,1) : g, !correct || shown);
-  session.done++;
-  if (correct && !hints && !shown) session.success++;
-  if (g === 0 && !session.seenAgain.has(k)) {
-    session.seenAgain.add(k);
-    session.cards.push({ p, i });
+function rate(rating, id) {
+  const { p, i, range, control } = session.cards[session.index];
+  const k = key(p, i),
+    old = db.progress[k],
+    at = Date.now();
+  const context = {
+    type: session.type,
+    mode: session.responseMode,
+    hints,
+    incorrect: !correct || shown,
+  };
+  if (range) {
+    const scheduleState = schedule(
+      control ?? { level: 0, attempts: 0, errors: 0, due: 0 },
+      rating - 1,
+      rating === 1,
+      at,
+    );
+    (p.controls ??= []).push({
+      unit: p.id + ":" + range,
+      range,
+      id,
+      at,
+      context,
+      rating,
+      schedule: scheduleState,
+    });
+  } else {
+    db.progress[k] = evaluate(
+      old,
+      k,
+      rating,
+      at,
+      context,
+      db.preferences?.retention,
+      id,
+    );
   }
+  session.support = rating === 1 ? $("cue").textContent : null;
+  session.undo = () => {
+    session.support = null;
+    if (range) {
+      p.controls.pop();
+      if (!p.controls.length) delete p.controls;
+    } else if (old) db.progress[k] = old;
+    else delete db.progress[k];
+    session.index--;
+    session.done--;
+    if (rating > 1) session.success--;
+    session.undo = null;
+    save();
+    resetCard();
+    render();
+  };
+  session.done++;
+  if (rating > 1) session.success++;
   session.index++;
   save();
   resetCard();
   render();
 }
+function review(scope) {
+  const { queue } = plan(db, Date.now(), scope);
+  start(queue, "review");
+}
 function bindControls() {
-  $("daily").onclick = () =>
-    start(
-      due().sort((a, b) => info(a.p, a.i).due - info(b.p, b.i).due),
-      "review",
-    );
+  $("daily").onclick = () => {
+    const { due, queue } = plan(db, Date.now());
+    start(due.length ? queue : [], "review");
+  };
   $("closeDialog").onclick = () => $("addDialog").close();
   $("addForm").onsubmit = (e) => {
     e.preventDefault();
@@ -831,7 +1041,7 @@ function statusOf(p) {
   if (!p) return "Hors répertoire";
   if (p.archived) return "Archivé";
   const verses = lines(p);
-  if(p.guide && !p.guide.validated)return "En cours d’apprentissage";
+  if (p.guide && !p.guide.validated) return "En cours d’apprentissage";
   if (mastered(p) === verses.length && p.guide?.validated) return "Maîtrisé";
   const seen = verses.filter((_, i) => info(p, i).attempts);
   return seen.length === 0
@@ -1042,7 +1252,11 @@ function browse(data) {
   };
   $("collectionChoice").onchange = (e) => chooseCollection(e.target.value);
   function chooseCollection(name) {
-    history.replaceState(null, "", name === classics ? "#grands-classiques" : "#anthologie");
+    history.replaceState(
+      null,
+      "",
+      name === classics ? "#grands-classiques" : "#anthologie",
+    );
     collection = name;
     $("collectionChoice").value = name;
     for (const b of $("collections").children)
@@ -1077,15 +1291,16 @@ function poemPage(p, authors) {
   const profile = authors.find((a) => a.name === p.author);
   const copy = member(p);
   const text = p.stanzas.map((s) => s.join("\n")).join("\n\n");
-  const started = copy && (copy.guide || lines(copy).some((_, i) => info(copy, i).attempts));
+  const started =
+    copy && (copy.guide || lines(copy).some((_, i) => info(copy, i).attempts));
   $("catalog").innerHTML = `<article><a href="#anthologie">← L’anthologie</a>
  <div class="heading"><h1>${esc(p.title)}</h1><p>${esc(p.book)}${p.year ? " · " + p.year : ""}</p>
  <button class="by" id="writer">${esc(p.author)} (${esc(authorDates(p))})</button>
  ${profile ? `<a class="directoryLink" href="#auteur/${esc(profile.id)}">Fiche de l’auteur →</a>` : ""}</div>
  <p class="lead">${esc(p.intro)}</p><p class="small">${description(p)} · ${p.words} mots${isProse(p) ? " · " + p.lines + " passages à apprendre" : ""}<br>${esc([p.movement, ...p.themes].join(" · "))}</p>
- ${!copy?placementPicker(p,"catalogPlacement"):""}
+ ${!copy ? placementPicker(p, "catalogPlacement") : ""}
  <div class="actions"><button id="begin" class="btn primary">${copy?.archived ? "Restaurer et apprendre" : started ? "Reprendre l’apprentissage" : "Commencer l’apprentissage"}</button>
- ${copy ? '<button class="btn" id="openCopy">' + (copy.archived ? "Restaurer dans mon répertoire" : "Voir dans mon répertoire") + '</button>' : '<button class="btn" id="enroll">Ajouter à mon répertoire</button>'}
+ ${copy ? '<button class="btn" id="openCopy">' + (copy.archived ? "Restaurer dans mon répertoire" : "Voir dans mon répertoire") + "</button>" : '<button class="btn" id="enroll">Ajouter à mon répertoire</button>'}
  <button id="heart" class="btn" aria-pressed="${!!favorite(p)}">${favorite(p) ? "Retirer des favoris" : "Ajouter aux favoris"}</button></div>
  ${copy && copy.text !== text ? "<p>Ton répertoire conserve une autre version. Tu apprendras cette copie personnelle.</p>" : ""}
  <div class="poem">${isProse(p) ? proseHTML(p.stanzas) : p.stanzas.map((s, i) => `${p.speakers ? `<div class="eyebrow">${esc(p.speakers[i])}</div>` : ""}${p.envoi && i === p.stanzas.length - 1 ? '<div class="eyebrow">Envoi</div>' : ""}<p>${s.map((v) => `<span>${esc(v)}</span>`).join("")}</p>`).join("")}</div>
@@ -1093,7 +1308,15 @@ function poemPage(p, authors) {
   function enroll() {
     if (!member(p)) {
       const { id, title, author, source } = p;
-      db.poems.push({ id, title, author, source, text, form: p.form, declared: $("catalogPlacement").value });
+      db.poems.push({
+        id,
+        title,
+        author,
+        source,
+        text,
+        form: p.form,
+        declared: $("catalogPlacement").value,
+      });
       save();
       renderSide();
     }
@@ -1110,7 +1333,7 @@ function poemPage(p, authors) {
     route();
     closeLibrary();
     render();
-    if (learn) ($("placement")||$("guide")).focus();
+    if (learn) ($("placement") || $("guide")).focus();
   }
   $("writer").onclick = () => byAuthor(p.author);
   $("begin").onclick = () => openCopy(true);
@@ -1131,7 +1354,11 @@ function poemPage(p, authors) {
   };
 }
 async function route() {
-  if(mode==="guide" && $("pause")){tick();mode="read";render()}
+  if (mode === "guide" && $("pause")) {
+    tick();
+    mode = "read";
+    render();
+  }
   const hash = location.hash;
   const active =
     hash === "#auteurs" ||

@@ -1,3 +1,4 @@
+import json
 """Simule la mise à jour du cache PWA sur une origine locale isolée."""
 import shutil
 import subprocess
@@ -84,6 +85,8 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     page.goto(url)
     page.wait_for_selector("#learn")
     assert page.title().startswith("Verso")
-    assert page.evaluate("localStorage['verso-v2']") == saved
+    migrated = page.evaluate("JSON.parse(localStorage['verso-v2'])")
+    assert migrated == dict(version=3, data=json.loads(saved)["data"])
+    assert page.evaluate("localStorage['verso-before-fsrs']") == saved
     context.close()
     print("Mise à jour et redémarrage hors connexion OK")

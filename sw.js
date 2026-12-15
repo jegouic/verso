@@ -1,5 +1,5 @@
 const prefix = "verso:" + self.registration.scope + ":";
-const cacheName = prefix + "9";
+const cacheName = prefix + "10";
 const files = [
   "./",
   "index.html",
@@ -14,6 +14,8 @@ const files = [
   "data/poems.json",
   "data/collections.json",
   "js/scheduler.js",
+  "js/reviews.js",
+  "js/vendor/ts-fsrs-5.2.3.js",
   "js/storage.js",
   "icons/180.png",
   "icons/192.png",

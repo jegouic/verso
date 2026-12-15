@@ -12,7 +12,8 @@
 
 ## Mémoire et continuité
 
-- [ ] **FSRS** — enregistrer un historique daté des réponses, définir la migration des niveaux existants et comparer les échéances sur des cas reproductibles.
+- [x] **FSRS** — [cartes locales, récitations cumulatives, historique et migration v3](MEMOIRE.md).
+- [ ] **Suivi longitudinal** — comparer les estimations aux rappels différés et mesurer la croissance des sauvegardes avant toute personnalisation des poids.
 - [ ] **Synchronisation multi-appareils** — étudier Supabase, les droits par compte et la résolution des conflits après des séances hors ligne. Conserver un usage local autonome et les exports portables.
 
 ## Voix et découverte

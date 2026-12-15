@@ -35,6 +35,8 @@ def validate(poems, collections, update=False):
         for k in "id title author book movement intro source edition rights".split():
             check(string(p.get(k)), f"{i} / {k}")
         key = p["id"]
+        check(p.get("form", "verse") in ("verse", "prose"), key)
+        check("aliases" not in p or array(p["aliases"]), key)
         check(re.fullmatch(r"[a-z0-9-]+", key) and not key.startswith("custom-")
               and key not in ids, f"identifiant {key}")
         ids.add(key)

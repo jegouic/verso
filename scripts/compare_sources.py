@@ -62,6 +62,11 @@ if __name__ == "__main__":
     poems = read("poems")
     initial = {p["id"]: p["text"] for p in read("initial")}
     for p in poems:
+        if p["id"] == "charles-baudelaire-enivrez-vous":
+            source = (folder / "Baudelaire_Enivrez-vous.md").read_text(encoding="utf8").strip()
+            check(p.get("form") == "prose" and
+                  "\n\n".join(" ".join(s) for s in p["stanzas"]) == source, p["id"])
+            continue
         if p["id"] in initial:
             reference = [s.splitlines() for s in initial[p["id"]].split("\n\n")]
         else:

@@ -45,7 +45,7 @@ GitHub Pages peut servir directement la racine du dépôt. Actualiser la liste e
 
 ## Découvrir et sélectionner
 
-[Parcourir les 127 textes sur GitHub Pages](https://jegouic.github.io/verso/#anthologie). Les 27 premiers textes présentent chacun un auteur différent. [Le Pont Mirabeau](https://jegouic.github.io/verso/#poeme/guillaume-apollinaire-le-pont-mirabeau) suit le manuscrit autographe, avec ses quatre refrains.
+[Parcourir les 128 textes sur GitHub Pages](https://jegouic.github.io/verso/#anthologie). Les 27 premiers textes présentent chacun un auteur différent. [Le Pont Mirabeau](https://jegouic.github.io/verso/#poeme/guillaume-apollinaire-le-pont-mirabeau) suit le manuscrit autographe, avec ses quatre refrains.
 
 [30 voix de la poésie](https://jegouic.github.io/verso/#auteurs) propose un parcours chronologique. Recherche un nom, un mouvement ou un titre. Les fiches donnent accès à une sélection de textes et, le cas échéant, au reste du catalogue de l’auteur. Les ouvrages indiqués sous « En bibliothèque » ne sont pas disponibles pour les exercices. Les notices sont consultables hors connexion, les recherches à la BnF nécessitent Internet.
 
@@ -56,6 +56,8 @@ La lecture est libre. L’ajout copie le texte dans **Mon répertoire**. Commenc
 Le parcours guidé passe en révision après une récitation intégrale autonome. « Maîtrisé » suppose aussi que chaque vers a atteint le niveau 3. Les révisions restent dues selon le calendrier habituel.
 
 Les trois poèmes initiaux figurent à la fois dans l’anthologie et dans le répertoire par défaut. Les fiches retrouvent les vers déjà appris grâce aux mêmes identifiants. Si un poème quitte le catalogue, sa copie dans le répertoire reste lisible et révisable. Un favori seul conserve uniquement l’identifiant et disparaît de la liste des favoris visibles en cas de retrait. Les textes personnels et les copies du catalogue ne sont jamais publiés. Le champ facultatif `favorites` des sauvegardes v2 contient les identifiants favoris. Les anciennes sauvegardes sans ce champ restent lisibles. Un changement du catalogue laisse les copies intactes. Pour une future synchronisation Supabase, les relations par compte pourront réutiliser ces identifiants et les index de vers de la copie privée. Aucune connexion distante ni résolution de conflits entre appareils n’est active.
+
+Pour les poèmes en prose comme [Enivrez-vous](https://jegouic.github.io/verso/#poeme/charles-baudelaire-enivrez-vous), la lecture conserve les paragraphes. Chaque entrée de `stanzas` représente un paragraphe, chaque élément un passage à mémoriser. Les passages sont réunis par des espaces à la lecture. Leur ordre détermine les clés de progression, comme pour les vers.
 
 ## Vérifier l’anthologie
 

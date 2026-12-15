@@ -1,18 +1,18 @@
 # Sources et méthode
 
-L’anthologie réunit 127 textes de 27 auteurs, dont 34 textes de 11 poétesses. Les 27 premières fiches présentent chacune une voix différente. Le choix de cinq textes de Renée Vivien couvre la solitude, la strophe saphique, le sonnet, l’hymne et la déclaration amoureuse. Les 25 autres textes ont quitté le catalogue. Leurs identifiants restent réservés. Les copies personnelles et la progression sont conservées.
+L’anthologie réunit 128 textes de 27 auteurs, dont 34 textes de 11 poétesses. Les 27 premières fiches présentent chacune une voix différente. Le choix de cinq textes de Renée Vivien couvre la solitude, la strophe saphique, le sonnet, l’hymne et la déclaration amoureuse. Les 25 autres textes ont quitté le catalogue. Leurs identifiants restent réservés. Les copies personnelles et la progression sont conservées.
 
 Les trois poèmes historiques reprennent exactement les titres, les vers, les sources et les identifiants de `data/initial.json`. Le contrôle compare ces fiches à la version initiale de Verso. Les pages de référence externes n’ont pas pu être revérifiées.
 
 ## Parcours des 30 auteurs
 
-Les notices biographiques et les rapprochements littéraires sont des choix éditoriaux. Chaque fiche oriente vers des poèmes de Verso ou vers des titres à rechercher séparément, dont certains recueils et essais. Les liens BnF ouvrent une recherche par nom. Ils ne constituent pas une vérification des éditions. Les références seules ne comptent pas dans les 127 textes.
+Les notices biographiques et les rapprochements littéraires sont des choix éditoriaux. Chaque fiche oriente vers des poèmes de Verso ou vers des titres à rechercher séparément, dont certains recueils et essais. Les liens BnF ouvrent une recherche par nom. Ils ne constituent pas une vérification des éditions. Les références seules ne comptent pas dans les 128 textes.
 
 Sur les 30 auteurs, 17 ont trois à cinq textes sélectionnés et Malherbe en a un. Les deux autres textes de Malherbe repérés dans *French Lyrics* présentent un refrain abrégé ou un vers manifestement tronqué. Élisa Mercœur attend une transcription fiable. Les onze autres fiches sans texte concernent des œuvres protégées ou nécessitant un examen particulier des droits, notamment pour Robert Desnos. Aucun texte de ces auteurs n’est reproduit.
 
 ## Transcriptions
 
-Wikisource et Gallica étaient inaccessibles directement pendant la constitution du catalogue. Les vers proviennent des fichiers suivants. Les liens Gutenberg des fiches désignent les livres. Les fichiers de travail viennent des dépôts GITenberg. Pour reproduire la comparaison, télécharger les onze fichiers dans un même dossier en conservant leurs noms, puis lancer `python3 -B scripts/compare_sources.py chemin/du/dossier`.
+Wikisource et Gallica étaient inaccessibles directement pendant la constitution du catalogue. Les vers proviennent des fichiers suivants. Les liens Gutenberg des fiches désignent les livres. Les fichiers de travail viennent des dépôts GITenberg. Pour reproduire la comparaison, télécharger les douze fichiers dans un même dossier en conservant leurs noms, puis lancer `python3 -B scripts/compare_sources.py chemin/du/dossier`.
 
 - [French Poetry Corpus, Marion Fechino et collaborateurs](https://github.com/MarionFech/French-Poetry-Corpus) — [French_poetry_corpus.json](https://raw.githubusercontent.com/MarionFech/French-Poetry-Corpus/a0bd09abbc87f1471bd02a5151f0cca04b8530f3/French_poetry_corpus.json), 84 textes. La fiche donne le recueil et la clé du poème. Le fichier volumineux peut nécessiter un téléchargement. Les clés des titres ont parfois perdu des signes ou des capitales. Les titres affichés sont éditorialisés.
 - [55554-0.txt](https://raw.githubusercontent.com/GITenberg/Le-reve-et-la-vie-Les-filles-du-feu-La-boheme-galante_55554/master/55554-0.txt) — Nerval, cinq sonnets des *Chimères*.
@@ -27,6 +27,8 @@ Wikisource et Gallica étaient inaccessibles directement pendant la constitution
 
 - [18061-8.txt](https://raw.githubusercontent.com/GITenberg/Oeuvres-po-tiques-Tome-1_18061/master/18061-8.txt) — Christine de Pizan, *Œuvres poétiques*, éd. Maurice Roy, tome I, 1886. Numéros de vers marginaux retirés de la ballade XI et des rondeaux V et VI.
 - [68297-0.txt](https://raw.githubusercontent.com/GITenberg/Capitale-de-la-douleur-Repetitions-Mourir-de-ne-pas-mourir-Les-petits-justes-Nouveaux-poemes_68297/master/68297-0.txt) — Paul Éluard, *Capitale de la douleur*, pour *L’Amoureuse* et *La Courbe de tes yeux*. *Liberté* provient du French Poetry Corpus.
+
+- [Baudelaire_Enivrez-vous.md](https://raw.githubusercontent.com/mbwolff/WVTI/dabd7259fb106f4c9054a39409ea2efd7bc337e4/Baudelaire_Enivrez-vous.md) — *Enivrez-vous*, XXXIII du *Spleen de Paris*. Le contrôle automatique reconstitue les trois paragraphes et les compare à cette transcription, ponctuation comprise. Les mots ont également été comparés à ceux du [texte Bibliopolis, variantes choisies par Henri Lemaitre](https://github.com/AlternativaLTDA/Acervo-Bookle/blob/1f54a0150e2ec4ee51a6d8a70d04ab73ffb437a5/autores/Charles%20Baudelaire/Le%20Spleen%20de%20Paris_%20petits%20po%C3%A8mes%20en%20prose_ID7300.pdf). Cette édition diffère en ponctuation, notamment après « quelle heure il est ».
 
 L’extrait du chant I de *L’Art poétique* est délimité par les lignes 150 à 174 du champ source du French Poetry Corpus. Ces numéros indiquent la position dans le fichier, sans prétendre correspondre à la numérotation d’une édition imprimée.
 

@@ -91,6 +91,24 @@ with sync_playwright() as pw:
         page.reload()
         page.wait_for_selector(".authorWork")
         assert page.locator(".authorWork").count() == 3
+        page.click('#spaces a[href="#anthologie"]')
+        page.click("#clear")
+        page.fill("#query", "ennivrer vous")
+        page.click('#cards a[href="#poeme/charles-baudelaire-enivrez-vous"]')
+        page.wait_for_selector("#begin")
+        paragraphs = page.locator("article .poem p").all_text_contents()
+        assert len(paragraphs) == 3
+        fits()
+        page.click("#begin")
+        page.click("#hide")
+        page.fill("#answer", paragraphs[0].split(".")[0])
+        page.click("#check")
+        assert page.inner_text("#feedback") == "Exact !"
+        page.click('[data-grade="2"]')
+        page.reload()
+        page.wait_for_selector("#recite")
+        assert page.locator("#main .poem p").all_text_contents() == paragraphs
+        assert data()["progress"]["charles-baudelaire-enivrez-vous:0"]["attempts"] == 1
         assert not errors, errors
         ctx.close()
     browser.close()

@@ -38,6 +38,11 @@ let mode = "read",
   checked = false,
   shown = false,
   correct = false;
+const isProse = (p) => p.form === "prose";
+const unit = (p) => (isProse(p) ? "passage" : "vers");
+const proseHTML = (paragraphs) =>
+  paragraphs.map((parts) => `<p>${esc(parts.join(" "))}</p>`).join("");
+
 function selected() {
   return db.poems.find((p) => p.id === db.selected) || db.poems[0];
 }
@@ -110,10 +115,16 @@ function render() {
         ><button class="btn" id="recite">Réciter</button>
       </div>
       <div class="poem">
-        ${p.text
-          .split(/\r?\n/)
-          .map((line) => /* HTML */ `<span>${esc(line) || "&#160;"}</span>`)
-          .join("")}
+        ${
+          isProse(p)
+            ? proseHTML(p.text.split("\n\n").map((x) => x.split("\n")))
+            : p.text
+                .split(/\r?\n/)
+                .map(
+                  (line) => /* HTML */ `<span>${esc(line) || "&#160;"}</span>`,
+                )
+                .join("")
+        }
       </div>
       ${
         p.source
@@ -128,7 +139,7 @@ function render() {
       }`;
   } else {
     content =
-      /* HTML */ `<p class="small">Un vers devient consolidé après avoir atteint trois niveaux de rappel. Ce statut ne garantit pas une mémorisation définitive.</p>` +
+      /* HTML */ `<p class="small">Un ${unit(p)} devient consolidé après avoir atteint trois niveaux de rappel. Ce statut ne garantit pas une mémorisation définitive.</p>` +
       ls
         .map((l, i) => {
           const a = info(p, i);
@@ -159,7 +170,7 @@ function render() {
     <div class="stats">
       <div class="stat">
         <b>${statusOf(p)} · ${seen}/${ls.length}</b
-        ><span class="small">Vers étudiés</span>
+        ><span class="small">${isProse(p) ? "Passages" : "Vers"} étudiés</span>
       </div>
       <div class="stat">
         <b>${Math.round((m / ls.length) * 100)} %</b
@@ -171,7 +182,7 @@ function render() {
       <button class="tab ${mode === "read" ? "active" : ""}" id="tabRead">
         Le poème</button
       ><button class="tab ${mode === "stats" ? "active" : ""}" id="tabStats">
-        Vers & progression
+        ${isProse(p) ? "Passages" : "Vers"} & progression
       </button>
     </nav>
     ${content}`;
@@ -215,7 +226,7 @@ function start(cards, type) {
   window.scrollTo(0, 0);
   if (!cards.length) {
     $("main").innerHTML =
-      '<div class="eyebrow">Révisions</div><h1>Tout est à jour.</h1><p>Les vers déjà étudiés reviendront à leur échéance. En attendant, tu peux apprendre un nouveau poème.</p><button id="back" class="btn primary">Retour à la bibliothèque</button>';
+      '<div class="eyebrow">Révisions</div><h1>Tout est à jour.</h1><p>Les passages déjà étudiés reviendront à leur échéance. En attendant, tu peux apprendre un nouveau poème.</p><button id="back" class="btn primary">Retour à la bibliothèque</button>';
     $("back").onclick = render;
     return;
   }
@@ -241,7 +252,7 @@ function renderSession() {
   window.scrollTo(0, 0);
   if (session.index >= session.cards.length) {
     $("main").innerHTML = /* HTML */ `<div class="eyebrow">Séance terminée</div>
-      <h1>Encore quelques vers en mémoire.</h1>
+      <h1>Encore quelques passages en mémoire.</h1>
       <div class="stats">
         <div class="stat">
           <b>${session.done}</b><span class="small">Tentatives évaluées</span>
@@ -279,31 +290,35 @@ function renderSession() {
       <i style="width:${(100 * session.index) / session.cards.length}%"></i>
     </div>
     <h2>${esc(p.title)}</h2>
-    <p class="small">${esc(p.author)} · Vers ${i + 1}/${ls.length}</p>
+    <p class="small">
+      ${esc(p.author)} · ${isProse(p) ? "Passage" : "Vers"}
+      ${i + 1}/${ls.length}
+    </p>
     ${
       prev
         ? /* HTML */ `<div class="context">${esc(prev)}</div>`
-        : '<div class="context">Premier vers du poème</div>'
+        : `<div class="context">Premier ${unit(p)} du poème</div>`
     }${
       step === 0
         ? /* HTML */ `<div class="target">${esc(target)}</div>
             <p>
-              Lis ce vers à voix haute, puis essaie de le restituer de mémoire.
+              Lis ce ${unit(p)} à voix haute, puis essaie de le restituer de
+              mémoire.
             </p>
             <button class="btn primary" id="hide">Masquer et réciter</button>`
         : /* HTML */ `<div id="cue" class="target">
               ${
                 session.type === "recite"
-                  ? "Récite le vers suivant…"
-                  : "À toi de retrouver le vers…"
+                  ? `Récite le ${unit(p)} suivant…`
+                  : `À toi de retrouver le ${unit(p)}…`
               }
             </div>
             <div id="hint" class="hint"></div>
             <textarea
               class="answer"
               id="answer"
-              aria-label="Ton vers"
-              placeholder="Écris le vers de mémoire…"
+              aria-label="Ton ${unit(p)}"
+              placeholder="Écris le ${unit(p)} de mémoire…"
               rows="3"
             ></textarea>
             <div id="feedback" class="feedback" role="status"></div>
@@ -344,7 +359,7 @@ function renderSession() {
   };
   $("check").onclick = () => {
     if (!answer.value.trim()) {
-      $("feedback").textContent = "Écris une réponse ou affiche le vers.";
+      $("feedback").textContent = "Écris une réponse ou affiche la réponse.";
       return;
     }
     correct = normalize(answer.value) === normalize(target);
@@ -373,7 +388,7 @@ function finishCard(target) {
       ? hints
         ? "Correct, avec indice."
         : "Exact !"
-      : "Le vers n’est pas tout à fait exact. Compare avec le texte.";
+      : "Ta réponse n’est pas tout à fait exacte. Compare avec le texte.";
   $("feedback").className = "feedback" + (!correct ? " bad" : "");
   const grades = [
     ["À revoir", "10 min"],
@@ -382,7 +397,7 @@ function finishCard(target) {
     ["Facile", "plus espacé"],
   ];
   $("rating").innerHTML =
-    '<p class="small">Comment as-tu retrouvé ce vers ?</p><div class="grade">' +
+    '<p class="small">Comment as-tu retrouvé le texte ?</p><div class="grade">' +
     grades
       .map(
         (g, i) =>
@@ -527,11 +542,13 @@ function statusOf(p) {
 const member = (p) => db.poems.find((x) => x.id === p.id);
 const favorite = (p) => db.favorites?.includes(p.id);
 const lengthLabel = (p) =>
-  p.lines <= 12
-    ? "Court (≤ 12 vers)"
-    : p.lines <= 24
-      ? "Moyen (13 à 24 vers)"
-      : "Long (25 vers et plus)";
+  isProse(p)
+    ? "Prose"
+    : p.lines <= 12
+      ? "Court (≤ 12 vers)"
+      : p.lines <= 24
+        ? "Moyen (13 à 24 vers)"
+        : "Long (25 vers et plus)";
 const facets = {
   author: ["Auteur", (p) => p.author],
   century: ["Siècle", (p) => p.century + "ᵉ siècle"],
@@ -545,7 +562,15 @@ let filters = {},
   query = "",
   onlyFavorites = false;
 function description(p) {
-  return esc(p.lines + " vers · " + p.difficulty + " · " + statusOf(member(p)));
+  return esc(
+    (isProse(p)
+      ? "Poème en prose · " + p.stanzas.length + " paragraphes"
+      : p.lines + " vers") +
+      " · " +
+      p.difficulty +
+      " · " +
+      statusOf(member(p)),
+  );
 }
 function results({ poems, collections, authors }) {
   const words = normalize(query).split(" ");
@@ -559,7 +584,14 @@ function results({ poems, collections, authors }) {
     )
       return false;
     const index = normalize(
-      [p.author, p.title, p.book, ...p.themes, ...p.stanzas.flat()].join(" "),
+      [
+        p.author,
+        p.title,
+        ...(p.aliases || []),
+        p.book,
+        ...p.themes,
+        ...p.stanzas.flat(),
+      ].join(" "),
     );
     return words.every((w) => index.includes(w));
   });
@@ -587,7 +619,7 @@ function results({ poems, collections, authors }) {
   $("cards").innerHTML = list
     .map(
       (p) =>
-        `<a href="#poeme/${esc(p.id)}"><span class="by">${esc(p.author)}${favorite(p) ? " · ♥" : ""}</span><h2>${esc(p.title)}</h2><p>${p.stanzas.flat().slice(0, 2).map(esc).join("<br>")}</p><small>${description(p)}</small></a>`,
+        `<a href="#poeme/${esc(p.id)}"><span class="by">${esc(p.author)}${favorite(p) ? " · ♥" : ""}</span><h2>${esc(p.title)}</h2><p>${isProse(p) ? esc(p.stanzas[0].slice(0, 2).join(" ")) : p.stanzas.flat().slice(0, 2).map(esc).join("<br>")}</p><small>${description(p)}</small></a>`,
     )
     .join("");
 }
@@ -741,17 +773,17 @@ function poemPage(p, authors) {
  <div class="heading"><div class="eyebrow">${esc(p.book)}${p.year ? " · " + p.year : ""}</div><h1>${esc(p.title)}</h1>
  <button class="by" id="writer">${esc(p.author)} (${esc(authorDates(p))})</button>
  ${profile ? `<a class="directoryLink" href="#auteur/${esc(profile.id)}">Fiche de l’auteur →</a>` : ""}</div>
- <p class="lead">${esc(p.intro)}</p><p class="small">${description(p)} · ${p.words} mots<br>${esc([p.movement, ...p.themes].join(" · "))}</p>
+ <p class="lead">${esc(p.intro)}</p><p class="small">${description(p)} · ${p.words} mots${isProse(p) ? " · " + p.lines + " passages à apprendre" : ""}<br>${esc([p.movement, ...p.themes].join(" · "))}</p>
  <div class="actions"><button id="begin" class="btn primary">${started ? "Reprendre" : "Commencer"} l’apprentissage</button>
  ${copy ? '<button class="btn" id="openCopy">Voir dans mon répertoire</button>' : '<button class="btn" id="enroll">Ajouter à mon répertoire</button>'}
  <button id="heart" class="btn" aria-pressed="${!!favorite(p)}">${favorite(p) ? "Retirer des favoris" : "Ajouter aux favoris"}</button></div>
  ${copy && copy.text !== text ? "<p>Ton répertoire conserve une autre version. Tu apprendras cette copie personnelle.</p>" : ""}
- <div class="poem">${p.stanzas.map((s, i) => `${p.envoi && i === p.stanzas.length - 1 ? '<div class="eyebrow">Envoi</div>' : ""}<p>${s.map((v) => `<span>${esc(v)}</span>`).join("")}</p>`).join("")}</div>
+ <div class="poem">${isProse(p) ? proseHTML(p.stanzas) : p.stanzas.map((s, i) => `${p.envoi && i === p.stanzas.length - 1 ? '<div class="eyebrow">Envoi</div>' : ""}<p>${s.map((v) => `<span>${esc(v)}</span>`).join("")}</p>`).join("")}</div>
  <a href="${esc(p.source)}" target="_blank" rel="noopener">Source · ${esc(p.edition)}</a><p class="small">${esc(p.rights)}</p></article>`;
   function enroll() {
     if (!member(p)) {
       const { id, title, author, source } = p;
-      db.poems.push({ id, title, author, source, text });
+      db.poems.push({ id, title, author, source, text, form: p.form });
       save();
       renderSide();
     }

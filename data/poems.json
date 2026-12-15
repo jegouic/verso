@@ -1711,6 +1711,61 @@
     "difficulty": "Exigeant"
   },
   {
+    "id": "charles-baudelaire-enivrez-vous",
+    "title": "Enivrez-vous",
+    "aliases": [
+      "Ennivrer vous",
+      "Enivrer vous"
+    ],
+    "author": "Charles Baudelaire",
+    "birth": 1821,
+    "death": 1867,
+    "year": 1869,
+    "book": "Le Spleen de Paris · XXXIII",
+    "century": 19,
+    "movement": "Modernité poétique",
+    "themes": [
+      "Temps",
+      "Poésie",
+      "Liberté"
+    ],
+    "form": "prose",
+    "stanzas": [
+      [
+        "Il faut être toujours ivre.",
+        "Tout est là : c’est l’unique question.",
+        "Pour ne pas sentir l’horrible fardeau du Temps qui brise vos épaules et vous penche vers la terre,",
+        "il faut vous enivrer sans trêve."
+      ],
+      [
+        "Mais de quoi ?",
+        "De vin, de poésie ou de vertu, à votre guise.",
+        "Mais enivrez-vous."
+      ],
+      [
+        "Et si quelquefois, sur les marches d’un palais, sur l’herbe verte d’un fossé,",
+        "dans la solitude morne de votre chambre, vous vous réveillez,",
+        "l’ivresse déjà diminuée ou disparue,",
+        "demandez au vent, à la vague, à l’étoile, à l’oiseau, à l’horloge,",
+        "à tout ce qui fuit, à tout ce qui gémit,",
+        "à tout ce qui roule, à tout ce qui chante, à tout ce qui parle,",
+        "demandez quelle heure il est ;",
+        "et le vent, la vague, l’étoile, l’oiseau, l’horloge,",
+        "vous répondront : « Il est l’heure de s’enivrer !",
+        "Pour n’être pas les esclaves martyrisés du Temps,",
+        "enivrez-vous ; enivrez-vous sans cesse !",
+        "De vin, de poésie ou de vertu, à votre guise. »"
+      ]
+    ],
+    "intro": "À la question « Mais de quoi ? », Baudelaire offre trois réponses. Puis la phrase prend de l’élan et le monde entier se met à donner l’heure.",
+    "source": "https://github.com/mbwolff/WVTI/blob/dabd7259fb106f4c9054a39409ea2efd7bc337e4/Baudelaire_Enivrez-vous.md",
+    "edition": "Petits Poèmes en prose · XXXIII · transcription WVTI, comparée à Bibliopolis",
+    "rights": "Domaine public en France · CPI L123-1 · Charles Baudelaire, mort en 1867. Première publication en 1864, puis en recueil en 1869.",
+    "lines": 19,
+    "words": 157,
+    "difficulty": "Intermédiaire"
+  },
+  {
     "id": "charles-baudelaire-lalbatros",
     "title": "L’albatros",
     "author": "Charles Baudelaire",

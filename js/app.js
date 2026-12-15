@@ -1,3 +1,15 @@
+import {
+  units,
+  rules,
+  titles,
+  blocks,
+  prompt,
+  clue,
+  initialLetters,
+  startGuide,
+  assess,
+  advance,
+} from "./learning.js";
 import { initial, catalogue } from "./poems.js";
 import { schedule } from "./scheduler.js";
 import { load, persist, decode, encode, lines } from "./storage.js";
@@ -5,7 +17,8 @@ let db = load(initial && { poems: initial, progress: {}, selected: "hugo" });
 if (!db) {
   document.querySelector("#personal").innerHTML =
     '<p role="alert">Poèmes indisponibles. Vérifie ta connexion puis <a href="./">réessaie</a>.</p>';
-  for (const id of ["daily", "settings", "backup"]) document.getElementById(id).disabled = true;
+  for (const id of ["daily", "settings", "backup"])
+    document.getElementById(id).disabled = true;
 }
 
 function initialize() {
@@ -52,18 +65,22 @@ let mode = "read",
   shown = false,
   correct = false;
 function selected() {
-  return db.poems.find((p) => !p.archived && p.id === db.selected) ||
-    db.poems.find((p) => !p.archived);
+  return (
+    db.poems.find((p) => !p.archived && p.id === db.selected) ||
+    db.poems.find((p) => !p.archived)
+  );
 }
 function due() {
-  return db.poems.filter((p) => !p.archived).flatMap((p) =>
-    lines(p)
-      .map((_, i) => ({ p, i }))
-      .filter((c) => {
-        const x = info(c.p, c.i);
-        return x.attempts > 0 && x.due <= Date.now();
-      }),
-  );
+  return db.poems
+    .filter((p) => !p.archived)
+    .flatMap((p) =>
+      lines(p)
+        .map((_, i) => ({ p, i }))
+        .filter((c) => {
+          const x = info(c.p, c.i);
+          return x.attempts > 0 && x.due <= Date.now();
+        }),
+    );
 }
 function mastered(p) {
   return lines(p).filter((_, i) => info(p, i).level >= 3).length;
@@ -75,35 +92,56 @@ function renderSide() {
   const active = selected();
   $("library").innerHTML =
     '<div class="eyebrow">Mes poèmes</div>' +
-    db.poems.filter((p) => !p.archived)
+    db.poems
+      .filter((p) => !p.archived)
       .map((p) => {
         const n = lines(p).length,
           seen = lines(p).filter((_, i) => info(p, i).attempts > 0).length;
-        return /* HTML */ `<div class="shelf-row"><button
-          class="sideitem ${p === active ? "active" : ""}"
-          data-poem="${esc(p.id)}"
-        >
-          <strong>${esc(p.title)}</strong
-          ><span class="small">${esc(p.author || "Auteur inconnu")}</span>
-          ${seen ? `<span class="reading">${seen}/${n} vers étudiés</span>` : ""}
-        </button>
-        <button class="archive-action" data-archive="${esc(p.id)}"
-          aria-label="Archiver ${esc(p.title)}">Archiver</button></div>`;
+        return /* HTML */ `<div class="shelf-row">
+          <button
+            class="sideitem ${p === active ? "active" : ""}"
+            data-poem="${esc(p.id)}"
+          >
+            <strong>${esc(p.title)}</strong
+            ><span class="small">${esc(p.author || "Auteur inconnu")}</span>
+            ${seen ? `<span class="reading">${seen}/${n} vers étudiés</span>` : ""}
+          </button>
+          <button
+            class="archive-action"
+            data-archive="${esc(p.id)}"
+            aria-label="Archiver ${esc(p.title)}"
+          >
+            Archiver
+          </button>
+        </div>`;
       })
       .join("") +
-    (archived.length ? `<details id="archives" ${active ? "" : "open"}>
+    (archived.length
+      ? `<details id="archives" ${active ? "" : "open"}>
       <summary>Poèmes archivés (${archived.length})</summary>
-      ${archived.map((p) => `<div class="shelf-row">
+      ${archived
+        .map(
+          (p) => `<div class="shelf-row">
         <div><strong>${esc(p.title)}</strong><br><span class="small">${esc(p.author)}</span></div>
         <button class="archive-action" data-restore="${esc(p.id)}"
-          aria-label="Restaurer ${esc(p.title)}">Restaurer</button></div>`).join("")}
-    </details>` : "");
-  for (const button of $("library").querySelectorAll("[data-archive], [data-restore]")) {
+          aria-label="Restaurer ${esc(p.title)}">Restaurer</button></div>`,
+        )
+        .join("")}
+    </details>`
+      : "");
+  for (const button of $("library").querySelectorAll(
+    "[data-archive], [data-restore]",
+  )) {
     button.onclick = () => {
       const { archive, restore } = button.dataset;
       const poem = db.poems.find((p) => p.id === (archive || restore));
       if (archive) {
-        if (!confirm(`Archiver « ${poem.title} » ? Le poème quittera le répertoire actif et les révisions. Ta progression sera conservée.${session ? " La séance en cours sera interrompue." : ""}`)) return;
+        if (
+          !confirm(
+            `Archiver « ${poem.title} » ? Le poème quittera le répertoire actif et les révisions. Ta progression sera conservée.${session ? " La séance en cours sera interrompue." : ""}`,
+          )
+        )
+          return;
         poem.archived = true;
         // La sauvegarde v2 exige un identifiant valide, même si tout est archivé.
         db.selected = selected()?.id || poem.id;
@@ -134,6 +172,185 @@ function renderSide() {
     $("addDialog").showModal();
   };
 }
+function guideStats(p) {
+  if (!p.guide) return "";
+  const rows = units(p).map((u) => {
+    const e = u.last;
+    const due = u.schedule
+      ? new Date(u.schedule.due).toLocaleDateString("fr-FR")
+      : "à définir";
+    return `<p>Vers ${u.a + 1}${u.b === u.a ? "" : " à " + (u.b + 1)} · ${u.correct} réussite(s) dont ${u.independent} sans aide · ${u.errors} erreur(s)<br>
+ Dernier essai le ${new Date(e.at).toLocaleDateString("fr-FR")} · ${e.hint ? "indice " + e.hint + "/5" : e.autonomous ? "sans aide" : "exercice guidé"} · Révision ${due}</p>`;
+  });
+  return `<details class="small"><summary>Suivi des passages</summary><p>${p.guide.validated ? "Récitation intégrale validée" : "Récitation intégrale à valider"}</p>${rows.join("")}</details>`;
+}
+
+function placementPicker(p, id = "placement") {
+  return `<label for="${id}">Où en es-tu ?</label>
+ <select id="${id}" class="field">
+ <option value="new">Je découvre ce poème</option>
+ <option value="partial" ${p.declared === "partial" ? "selected" : ""}>Je le connais partiellement</option>
+ <option value="known" ${p.declared === "known" ? "selected" : ""}>Je le connais déjà par cœur</option></select>`;
+}
+function setupGuide(p) {
+  const s = p.guide;
+  const resume = s?.queue.length;
+  return `<div class="guideSetup">
+ <p id="context" class="small"></p>
+ ${resume || s?.validated ? "" : placementPicker(p)}
+ ${!resume && !s?.validated ? '<p class="small">Si tu connais déjà le texte, commence par un essai de mémoire. Seules tes réponses comptent.</p>' : ""}
+ <div class="actions">
+ <select class="btn" aria-label="Durée cible" id="minutes">${rules.durations.map((m) => `<option value="${m}" ${m === (s?.minutes || 5) ? "selected" : ""}>${m} min</option>`).join("")}</select>
+ <button class="btn primary" id="guide">${resume ? "Reprendre la séance" : s?.validated ? "Réciter en entier" : "Apprendre"}</button></div>
+ ${s?.validated ? "<p>Récitation intégrale validée sans indice.</p>" : ""}
+ </div>`;
+}
+let lastTick = 0;
+function tick() {
+  const now = Date.now();
+  if (mode === "guide" && !session && !$("personal").hidden && $("pause")) {
+    if (lastTick)
+      selected().guide.summary.elapsed += Math.max(0, now - lastTick);
+    save();
+  }
+  lastTick = document.hidden ? 0 : now;
+}
+document.addEventListener("visibilitychange", tick);
+window.addEventListener("pagehide", tick);
+setInterval(() => {
+  if ($("pause") && !document.hidden) tick();
+}, 10000);
+
+const verseMarkup = (text) =>
+  `<div class="poem">${text
+    .split("\n")
+    .map((v) => `<span>${esc(v) || "&#160;"}</span>`)
+    .join("")}</div>`;
+function showGuide(p) {
+  const s = p.guide,
+    t = s.queue[0],
+    r = s.result;
+  const summary = s.summary,
+    ls = lines(p);
+  const recalled = new Set();
+  for (const e of s.history)
+    if (e.autonomous) for (let i = e.a; i <= e.b; i++) recalled.add(i);
+  const count = recalled.size;
+  const clock = Math.floor(summary.elapsed / 1000);
+  const main = $("main");
+  const button = (id, label, primary = false) =>
+    `<button id="${id}" class="btn ${primary ? "primary" : ""}">${label}</button>`;
+  const leave = () => {
+    tick();
+    mode = "read";
+    render();
+    $("guide").focus();
+  };
+  if (s.finished) {
+    main.innerHTML = `<h1>${s.validated && !s.queue.length ? "Poème récité de mémoire" : "Bilan de séance"}</h1>
+ <p>${esc(p.title)} · ${Math.floor(clock / 60)} min ${clock % 60} s</p>
+ <p>Nouveaux vers travaillés · ${summary.fresh.length}</p>
+ <p>Passages restitués sans indice · ${summary.success.length}</p>
+ <p>Vers rappelés à l’échéance · ${summary.reviews.length}</p>
+ <p>Passages à retravailler · ${summary.missed.length}</p>
+ ${summary.missed.map((id) => `<p class="context">${esc(ls[Number(id.split(":")[1].split("-")[0])])}…</p>`).join("")}
+ <p>${count} / ${ls.length} vers déjà restitués sans indice · ${mastered(p)} consolidés à long terme</p>
+ ${button("return", "Retour au poème", true)}`;
+    $("return").onclick = leave;
+    window.scrollTo(0, 0);
+    return;
+  }
+  const { text, items, mask, answer } = prompt(p, s);
+  const sorting = ["words", "order"].includes(t.type);
+  const part = blocks(p).findIndex((b) => b.a <= t.a && b.b >= t.a) + 1;
+  const heading =
+    t.type === "first" && t.a === 0
+      ? "Retrouve le tout premier vers"
+      : titles[t.type];
+  main.innerHTML = `<div class="practice">
+ <div class="topline"><span class="small">${Math.floor(clock / 60)} / ${s.minutes} min · ${count}/${ls.length} vers rappelés</span>${button("pause", "Pause")}</div>
+ <p class="eyebrow">${t.review ? "Révision" : t.type === "test" || t.placement ? "Évaluation" : t.type === "full" ? "Poème entier" : t.type === "chain" ? "Depuis le début" : "Strophe " + part}${t.tries ? " · Nouvel essai" : ""}</p>
+ <h2 tabindex="-1">${heading}</h2>
+ ${["pair", "chain", "stanza", "test", "initials"].includes(t.type) ? `<p class="small">${t.a === t.b ? "Vers " + (t.a + 1) : "Vers " + (t.a + 1) + " à " + (t.b + 1)}</p>` : ""}
+ ${t.type === "next" ? verseMarkup(ls[t.a - 1]) : ""}
+ ${t.type === "read" ? verseMarkup(text) : t.type === "gap" ? verseMarkup(mask) : t.type === "initials" ? verseMarkup(initialLetters(text)) : ""}
+ ${s.hint ? `<p class="small">Indice ${s.hint} / 5</p>${verseMarkup(clue(answer, s.hint))}` : ""}
+ <div id="exercise"></div></div>`;
+  const area = $("exercise");
+  function refresh() {
+    tick();
+    showGuide(p);
+  }
+  $("pause").onclick = leave;
+  function proceed() {
+    tick();
+    advance(p);
+    save();
+    showGuide(p);
+    renderSide();
+  }
+  function grade(oral) {
+    assess(p, db.progress, oral);
+    refresh();
+  }
+  if (t.type === "read") {
+    area.innerHTML = button("continue", "Je suis prêt", true);
+    $("continue").onclick = proceed;
+  } else if (r) {
+    area.innerHTML = `<p class="feedback ${r.ok ? "" : "bad"}">${r.success ? "Restitué sans indice." : r.ok ? (s.hint ? "Juste avec aide. On y reviendra." : "C’est juste.") : "À reprendre."}</p>
+ ${!r.ok && !s.reveal ? `<p class="small">Ta réponse</p>${verseMarkup(sorting ? s.picked.map((i) => items[i]).join(t.type === "order" ? "\n" : " ") : s.draft)}` : ""}
+ ${r.diff.map((d) => `<p>${esc(d.kind)} · ${esc(d.word)}</p>`).join("")}
+ <p class="small">Texte original</p>${verseMarkup(text)}${button("continue", "Continuer", true)}`;
+    $("continue").onclick = proceed;
+  } else if (s.reveal) {
+    area.innerHTML = `<p>Compare avec ta récitation.</p>${verseMarkup(text)}<div class="actions">${button("miss", "À reprendre")}${button("got", "J’ai tout retrouvé", true)}</div>`;
+    $("miss").onclick = () => grade(false);
+    $("got").onclick = () => grade(true);
+  } else {
+    const tile = (i) =>
+      `<button class="btn" data-index="${i}">${esc(items[i])}</button>`;
+    area.innerHTML = `${
+      sorting
+        ? `<div class="tiles selected">${s.picked.map(tile).join("") || "Sélectionne dans l’ordre"}</div><div class="tiles">${s.order
+            .filter((i) => !s.picked.includes(i))
+            .map(tile)
+            .join("")}</div>`
+        : `<label for="draft">Ta réponse</label><textarea class="field" rows="${Math.min(8, 2 + t.b - t.a)}" id="draft" autocomplete="off" spellcheck="false">${esc(s.draft)}</textarea>`
+    }
+ <div class="actions">${button("checkGuide", "Vérifier", true)}${s.hint < 5 ? button("clue", "Indice") : ""}
+ ${sorting ? "" : button("oral", "J’ai récité · comparer")}</div>`;
+    if (sorting) {
+      for (const b of area.querySelectorAll("[data-index]"))
+        b.onclick = () => {
+          const i = +b.dataset.index;
+          if (s.picked.includes(i)) s.picked.splice(s.picked.indexOf(i), 1);
+          else s.picked.push(i);
+          refresh();
+          area
+            .querySelector(`[data-index="${i}"]`)
+            .focus({ preventScroll: true });
+        };
+    } else {
+      $("draft").oninput = (e) => {
+        s.draft = e.target.value;
+        save();
+      };
+      $("oral").onclick = () => {
+        s.reveal = true;
+        refresh();
+      };
+    }
+    $("checkGuide").onclick = () => grade();
+    if ($("clue"))
+      $("clue").onclick = () => {
+        s.hint++;
+        refresh();
+      };
+  }
+  main.querySelector("h2").focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+
 function render() {
   renderSide();
   if (session) {
@@ -153,14 +370,16 @@ function render() {
     };
     return;
   }
+  if (mode === "guide") return showGuide(p);
   const ls = lines(p),
     m = mastered(p),
     seen = ls.filter((_, i) => info(p, i).attempts > 0).length,
     d = due().filter((c) => c.p.id === p.id).length;
   let content = "";
   if (mode === "read") {
-    content = /* HTML */ `<div class="actions">
-        <button class="btn primary" id="learn">Apprendre</button
+    content = /* HTML */ `${setupGuide(p)}
+      <div class="actions">
+        <button class="btn" id="learn">Vers par vers</button
         ><button class="btn" id="recite">Réciter</button>
         <button id="tabStats">Progression</button>
       </div>
@@ -208,7 +427,9 @@ function render() {
       <h1>${esc(p.title)}</h1>
       <p>${esc(p.author || "Auteur inconnu")}</p>
     </div>
-    ${mode === "stats" ? `<div class="topline">
+    ${
+      mode === "stats"
+        ? `<div class="topline">
       <button id="tabRead">← Le poème</button><span class="small">${statusOf(p)}</span>
     </div>
     <div class="stats">
@@ -222,7 +443,9 @@ function render() {
       </div>
       <div class="stat"><b>${d}</b><span class="small">À réviser</span></div>
     </div>
-    ` : ""}
+    ${guideStats(p)}`
+        : ""
+    }
     ${content}`;
   const switchView = $("tabStats") || $("tabRead");
   switchView.onclick = () => {
@@ -230,6 +453,29 @@ function render() {
     render();
     ($("tabStats") || $("tabRead")).focus({ preventScroll: true });
   };
+  if ($("guide")) {
+    const context = $("context");
+    catalogue.then((data) => {
+      const entry = data?.poems.find((x) => x.id === p.id);
+      if (entry)
+        context.textContent = [entry.book, entry.year, entry.intro]
+          .filter(Boolean)
+          .join(" · ");
+    });
+    $("guide").onclick = () => {
+      closeLibrary();
+      startGuide(
+        p,
+        $("placement")?.value || "new",
+        +$("minutes").value,
+        db.progress,
+      );
+      mode = "guide";
+      lastTick = Date.now();
+      save();
+      render();
+    };
+  }
   if ($("learn"))
     $("learn").onclick = () =>
       start(
@@ -258,6 +504,7 @@ function start(cards, type) {
     route();
   }
   closeLibrary();
+  mode = "read";
   session = null;
   window.scrollTo(0, 0);
   if (!cards.length) {
@@ -459,7 +706,7 @@ function rate(g) {
   const { p, i } = session.cards[session.index],
     k = key(p, i),
     old = info(p, i);
-  db.progress[k] = schedule(old, g, !correct || shown);
+  db.progress[k] = schedule(old, hints || shown ? Math.min(g,1) : g, !correct || shown);
   session.done++;
   if (correct && !hints && !shown) session.success++;
   if (g === 0 && !session.seenAgain.has(k)) {
@@ -569,7 +816,8 @@ function statusOf(p) {
   if (!p) return "Hors répertoire";
   if (p.archived) return "Archivé";
   const verses = lines(p);
-  if (mastered(p) === verses.length) return "Maîtrisé";
+  if(p.guide && !p.guide.validated)return "En cours d’apprentissage";
+  if (mastered(p) === verses.length && p.guide?.validated) return "Maîtrisé";
   const seen = verses.filter((_, i) => info(p, i).attempts);
   return seen.length === 0
     ? "À apprendre"
@@ -789,12 +1037,13 @@ function poemPage(p, authors) {
   const profile = authors.find((a) => a.name === p.author);
   const copy = member(p);
   const text = p.stanzas.map((s) => s.join("\n")).join("\n\n");
-  const started = copy && lines(copy).some((_, i) => info(copy, i).attempts);
+  const started = copy && (copy.guide || lines(copy).some((_, i) => info(copy, i).attempts));
   $("catalog").innerHTML = `<article><a href="#anthologie">← L’anthologie</a>
  <div class="heading"><h1>${esc(p.title)}</h1><p>${esc(p.book)}${p.year ? " · " + p.year : ""}</p>
  <button class="by" id="writer">${esc(p.author)} (${esc(authorDates(p))})</button>
  ${profile ? `<a class="directoryLink" href="#auteur/${esc(profile.id)}">Fiche de l’auteur →</a>` : ""}</div>
  <p class="lead">${esc(p.intro)}</p><p class="small">${description(p)} · ${p.words} mots<br>${esc([p.movement, ...p.themes].join(" · "))}</p>
+ ${!copy?placementPicker(p,"catalogPlacement"):""}
  <div class="actions"><button id="begin" class="btn primary">${copy?.archived ? "Restaurer et apprendre" : started ? "Reprendre l’apprentissage" : "Commencer l’apprentissage"}</button>
  ${copy ? '<button class="btn" id="openCopy">' + (copy.archived ? "Restaurer dans mon répertoire" : "Voir dans mon répertoire") + '</button>' : '<button class="btn" id="enroll">Ajouter à mon répertoire</button>'}
  <button id="heart" class="btn" aria-pressed="${!!favorite(p)}">${favorite(p) ? "Retirer des favoris" : "Ajouter aux favoris"}</button></div>
@@ -804,7 +1053,7 @@ function poemPage(p, authors) {
   function enroll() {
     if (!member(p)) {
       const { id, title, author, source } = p;
-      db.poems.push({ id, title, author, source, text });
+      db.poems.push({ id, title, author, source, text, declared: $("catalogPlacement").value });
       save();
       renderSide();
     }
@@ -821,7 +1070,7 @@ function poemPage(p, authors) {
     route();
     closeLibrary();
     render();
-    if (learn) $("learn").click();
+    if (learn) ($("placement")||$("guide")).focus();
   }
   $("writer").onclick = () => byAuthor(p.author);
   $("begin").onclick = () => openCopy(true);
@@ -842,6 +1091,7 @@ function poemPage(p, authors) {
   };
 }
 async function route() {
+  if(mode==="guide" && $("pause")){tick();mode="read";render()}
   const hash = location.hash;
   const active =
     hash === "#auteurs" ||

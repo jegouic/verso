@@ -655,3 +655,13 @@ article .authorWork:hover {
 #archives .shelf-row {
   padding: 10px 0;
 }
+
+.guideSetup { margin: 1.5rem 0 1rem; }
+.guideSetup .actions, .practice .actions { margin-top: 1rem; }
+.guideSetup select, .practice button { min-height: 44px; max-width: 100%; }
+.practice { overflow-wrap: anywhere; }
+.practice h2 { font: 1.65rem/1.2 var(--serif); }
+.practice .topline { flex-wrap: wrap; }
+.tiles { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1rem 0; }
+.tiles.selected { padding: .8rem 0; border-bottom: 1px solid var(--line); }
+.tiles button { white-space: normal; text-align: left; }

@@ -8,7 +8,9 @@ Le prototype monolithique est séparé en HTML, CSS et modules JavaScript. Sur t
 
 **Archiver** retire le poème de la liste active et des révisions sans effacer son texte ni ses résultats. Ouvre **Poèmes archivés** puis **Restaurer** pour le reprendre. Les échéances passées redeviennent immédiatement dues. L’export JSON inclut les archives, avec le champ facultatif `archived` sur chaque poème.
 
-**Apprendre** présente jusqu’à six vers en donnant priorité aux nouveaux. **Réciter** parcourt le texte vers par vers. Deux indices et l’affichage de la réponse restent disponibles. **Réviser aujourd’hui** rassemble les vers arrivés à échéance. Le calcul du prototype est conservé, avec un premier rappel à dix minutes pour « À revoir » et des intervalles progressifs allant jusqu’à 120 jours. Le bouton **Progression** détaille les résultats.
+**Apprendre** lance un [parcours guidé](APPRENTISSAGE.md) de 5, 10, 15 ou 20 minutes. Lis le texte, choisis ton niveau de départ et suis les exercices. Tu peux écrire ou réciter de mémoire puis comparer. Utilise **Pause** pour retrouver ton brouillon avec **Reprendre la séance**.
+
+**Vers par vers** conserve la séance libre de six vers au plus. **Réciter** parcourt le texte un vers à la fois. **Réviser aujourd’hui** rassemble les vers échus du répertoire actif. Ces commandes restent indépendantes du parcours guidé. **Progression** détaille les niveaux et les passages travaillés.
 
 ## Installation et utilisation hors ligne
 
@@ -49,9 +51,9 @@ GitHub Pages peut servir directement la racine du dépôt. Actualiser la liste e
 
 Ouvre **L’anthologie** (`#anthologie`). Choisis une collection ou un auteur, puis combine les filtres et la recherche dans les titres, les recueils, les noms et les vers. Les accents sont facultatifs. Chaque fiche (`#poeme/<id>`) propose un lien vers son auteur et une source. Les favoris sont accessibles depuis l’anthologie.
 
-La lecture est libre. L’ajout copie le texte dans **Mon répertoire**. Commencer l’apprentissage effectue aussi cette copie si nécessaire. Une réponse notée marque le premier vers étudié. La reprise donne priorité aux vers encore inconnus. La séance en cours n’est pas enregistrée après fermeture.
+La lecture est libre. L’ajout copie le texte dans **Mon répertoire**. Commencer l’apprentissage effectue aussi cette copie si nécessaire. Le parcours guidé conserve la séance, y compris les réponses en cours. Les séances libres conservent uniquement les résultats notés.
 
-Le statut passe de « À apprendre » à « En cours d’apprentissage » dès le premier vers noté, puis à « En révision » quand tous ont été étudiés. « Maîtrisé » suppose que chaque vers a atteint le niveau 3. Les révisions restent dues selon le calendrier habituel.
+Le parcours guidé passe en révision après une récitation intégrale autonome. « Maîtrisé » suppose aussi que chaque vers a atteint le niveau 3. Les révisions restent dues selon le calendrier habituel.
 
 Les trois poèmes initiaux figurent à la fois dans l’anthologie et dans le répertoire par défaut. Les fiches retrouvent les vers déjà appris grâce aux mêmes identifiants. Si un poème quitte le catalogue, sa copie dans le répertoire reste lisible et révisable. Un favori seul conserve uniquement l’identifiant et disparaît de la liste des favoris visibles en cas de retrait. Les textes personnels et les copies du catalogue ne sont jamais publiés. Le champ facultatif `favorites` des sauvegardes v2 contient les identifiants favoris. Les anciennes sauvegardes sans ce champ restent lisibles. Un changement du catalogue laisse les copies intactes. Pour une future synchronisation Supabase, les relations par compte pourront réutiliser ces identifiants et les index de vers de la copie privée. Aucune connexion distante ni résolution de conflits entre appareils n’est active.
 

@@ -17,6 +17,92 @@ function requireValid(value) {
 function record(v) {
   return v && typeof v === "object" && !Array.isArray(v);
 }
+function validateGuide(s, p) {
+  const length = lines(p).length;
+  const nat = (x) => Number.isSafeInteger(x) && x >= 0;
+  const index = (x) => nat(x) && x < length;
+  const unit = (id) =>
+    typeof id === "string" &&
+    id.startsWith(p.id + ":") &&
+    /^\d+-\d+$/.test(id.split(":")[1]) &&
+    id.split(":").length === 2;
+  const task = (t) =>
+    record(t) &&
+    [
+      "read",
+      "words",
+      "order",
+      "gap",
+      "initials",
+      "next",
+      "first",
+      "pair",
+      "stanza",
+      "chain",
+      "full",
+      "test",
+    ].includes(t.type) &&
+    index(t.a) &&
+    index(t.b) &&
+    t.a <= t.b &&
+    (t.tries === undefined || nat(t.tries)) &&
+    (t.type !== "gap" || [20, 40, 60, 80].includes(t.percent));
+  requireValid(
+    record(s) &&
+      s.version === 1 &&
+      ["new", "known", "partial"].includes(s.choice) &&
+      [5, 10, 15, 20].includes(s.minutes) &&
+      nat(s.block) &&
+      typeof s.finished === "boolean" &&
+      typeof s.validated === "boolean" &&
+      Array.isArray(s.queue) &&
+      s.queue.every(task) &&
+      (s.finished || s.queue.length) &&
+      Array.isArray(s.history) &&
+      s.history.every(
+        (e) =>
+          task(e) &&
+          e.id === p.id + ":" + e.a + "-" + e.b &&
+          (e.schedule === undefined ||
+            (record(e.schedule) &&
+              ["due", "level", "errors", "attempts"].every((field) =>
+                nat(e.schedule[field]),
+              ) &&
+              e.schedule.level <= 7)) &&
+          nat(e.at) &&
+          nat(e.hint) &&
+          e.hint <= 5 &&
+          typeof e.ok === "boolean" &&
+          typeof e.autonomous === "boolean",
+      ) &&
+      typeof s.draft === "string" &&
+      nat(s.hint) &&
+      s.hint <= 5 &&
+      typeof s.reveal === "boolean" &&
+      [s.order, s.hidden, s.picked, s.passed].every(
+        (a) => Array.isArray(a) && a.every(nat) && new Set(a).size === a.length,
+      ) &&
+      s.picked.every((i) => s.order.includes(i)) &&
+      (s.result === null ||
+        (record(s.result) &&
+          typeof s.result.ok === "boolean" &&
+          Array.isArray(s.result.diff) &&
+          s.result.diff.every(
+            (d) =>
+              record(d) &&
+              typeof d.kind === "string" &&
+              typeof d.word === "string",
+          ))),
+  );
+  const r = s.summary;
+  requireValid(
+    record(r) &&
+      nat(r.elapsed) &&
+      [r.fresh, r.reviews].every((a) => Array.isArray(a) && a.every(index)) &&
+      [r.success, r.missed].every((a) => Array.isArray(a) && a.every(unit)),
+  );
+}
+
 export function decode(raw) {
   const parsed = JSON.parse(raw);
   requireValid(
@@ -55,6 +141,9 @@ export function decode(raw) {
       requireValid(
         typeof p.source === "string" && /^https?:\/\//i.test(p.source),
       );
+    if (p.declared !== undefined)
+      requireValid(["new", "known", "partial"].includes(p.declared));
+    if (p.guide !== undefined) validateGuide(p.guide, p);
     ids.set(p.id, lines(p).length);
   }
   requireValid(ids.has(db.selected));

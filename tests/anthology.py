@@ -74,6 +74,7 @@ with sync_playwright() as pw:
         page.click("#heart")
         ctx.set_offline(True)
         page.reload()
+        page.select_option("#catalogPlacement", "partial")
         page.click("#enroll")
         assert len(data()["poems"]) == len(before["poems"])+1 and not data()["progress"]
         page.click("#writer")
@@ -81,6 +82,12 @@ with sync_playwright() as pw:
         assert page.locator("#cards a").count() == 1
         page.click("#cards a")
         page.click("#begin")
+        assert page.input_value("#placement") == "partial"
+        page.click("#guide")
+        page.click("#oral")
+        page.click("#miss")
+        page.click("#pause")
+        page.click("#learn")
         page.click("#hide")
         page.click("#show")
         page.click('[data-grade="0"]')

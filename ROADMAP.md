@@ -2,9 +2,13 @@
 
 ## Apprentissage
 
-- [ ] **Apprentissage progressif par strophe** — mémoriser une strophe, puis la relier aux précédentes.
-- [ ] **Test de placement** — réciter les passages déjà connus pour initialiser leur niveau de rappel.
-- [ ] **Récitation intégrale** — saisir le poème d’un seul tenant, puis comparer les vers et les omissions avec le texte original. La première version guide la récitation vers par vers.
+- [x] **Séances guidées** — durée cible, exercices adaptatifs, cinq indices, bilan et reprise hors connexion.
+- [x] **Correction écrite** — alignement des mots et reprise ciblée des omissions.
+- [ ] **Évaluation pédagogique** — observer les intervalles, les faux positifs de correction et la durée des exercices sur les textes longs. Voir [les règles actuelles](APPRENTISSAGE.md).
+
+- [x] **Apprentissage progressif par strophe** — mémoriser une strophe, puis la relier aux précédentes.
+- [x] **Test de placement** — réciter les passages déjà connus pour initialiser leur niveau de rappel.
+- [x] **Récitation intégrale** — saisir le poème d’un seul tenant, puis comparer les vers et les omissions avec le texte original. La récitation orale repose sur une autoévaluation.
 
 ## Mémoire et continuité
 

@@ -1,11 +1,13 @@
 const prefix = "verso:" + self.registration.scope + ":";
-const cacheName = prefix + "7";
+const cacheName = prefix + "8";
 const files = [
   "./",
   "index.html",
   "manifest.webmanifest",
   "style.css",
   "js/app.js",
+  "js/learning.js",
+  "js/correction.js",
   "js/poems.js",
   "data/initial.json",
   "data/authors.json",

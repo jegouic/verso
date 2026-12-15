@@ -20,3 +20,9 @@ Verso aide à retenir des poèmes par rappel actif. Privilégier la lecture, le 
 - La consultation et les favoris ne modifient jamais la progression. Ne pas remplacer un texte du répertoire lors d’une mise à jour du catalogue. Ne pas mettre les données personnelles dans le cache PWA.
 
 - Dans `data/authors.json`, distinguer les identifiants de textes disponibles (`selection`) des simples indications bibliographiques (`references`). Ne jamais inclure les références seules dans les exercices ou dans le décompte des poèmes. Vérifier la concordance des dates et du mouvement avec les textes sélectionnés.
+
+## Parcours guidé
+
+- Garder le choix des exercices, les seuils et la reprise dans `js/learning.js`, la comparaison dans `js/correction.js`, les dates dans `js/scheduler.js` et les interactions dans `js/app.js`. Vérifier les nouvelles données à l’import dans `js/storage.js`.
+- Une déclaration de niveau, une remise en ordre ou un indice ne valide jamais un rappel autonome. Distinguer une autoévaluation après récitation de la consultation d’un indice. Réserver la validation du poème à une restitution intégrale autonome.
+- Conserver les indices de vers de la copie privée et la version de `guide`. Tester la reprise en cours de saisie et de correction. Exécuter `node --test tests/learning.mjs` et `python3 tests/guided.py` en complément des parcours existants. Voir [le moteur pédagogique](APPRENTISSAGE.md).

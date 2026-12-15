@@ -27,12 +27,15 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     dest = public / "verso"
     profile = Path(tmp) / "profile"
     dest.mkdir(parents=True)
-    for name in ["index.html", "style.css", "manifest.webmanifest", "sprig.svg", "sw.js"]:
+    for name in ["index.html", "style.css", "manifest.webmanifest", "sw.js"]:
         shutil.copy(ROOT / name, dest)
     for name in ["icons", "data", "js"]:
         shutil.copytree(ROOT / name, dest / name)
 
     # Ancien cache et ancienne page, sans toucher au dépôt.
+    # Le cache historique référençait encore cette illustration.
+    (dest / "sprig.svg").write_bytes(subprocess.check_output(
+        ["git", "show", "7282549:sprig.svg"], cwd=ROOT))
     index = dest / "index.html"
     resources = ["sw.js", "js/app.js", "js/poems.js", "js/storage.js", "style.css"]
     for path in resources:
@@ -55,6 +58,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         saved = page.evaluate("localStorage['verso-v2']")
         assert "hugo:0" in saved
         page.evaluate("caches.open('autre-application')")
+        (dest / "sprig.svg").unlink()
         shutil.copy(ROOT / "index.html", index)
         for path in resources:
             shutil.copy(ROOT / path, dest / path)

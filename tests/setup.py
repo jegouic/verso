@@ -28,8 +28,10 @@ def check_browser(browser):
     box = page.locator("#settings").bounding_box()
     assert min(box["width"], box["height"]) >= 44
     assert page.locator(".brand").bounding_box()["height"] < 44
+    page.click("#tabStats")
     assert page.inner_text(".stats .stat:first-child b") == "0/12"
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.click("#tabRead")
     page.click("#recite")
     page.fill("#answer", "demain des laube a lheure ou blanchit la campagne")
     page.click("#check")

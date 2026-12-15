@@ -34,6 +34,7 @@ with sync_playwright() as pw:
     assert "Reprendre" in page.inner_text("#begin")
     page.click("#openCopy")
     assert page.evaluate("JSON.parse(localStorage['verso-v2']).data.poems.length") == 3
+    page.click("#tabStats")
     assert "1/12" in page.inner_text("#main")
     page.evaluate("""data => {
         localStorage.clear()

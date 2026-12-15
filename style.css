@@ -1,9 +1,9 @@
 :root {
-  --ink: #173e34;
-  --muted: #61695e;
+  --ink: #103e32;
+  --muted: #586359;
   --line: #dbd8c9;
-  --paper: #f7f4eb;
-  --gold: #975331;
+  --paper: #faf8f2;
+  --gold: #943f27;
   --serif: Georgia, "Times New Roman", serif;
   color: var(--ink);
   background: var(--paper);
@@ -51,7 +51,6 @@ a {
 header,
 .topline,
 .actions,
-.tabs,
 .stats,
 .grade {
   display: flex;
@@ -79,9 +78,9 @@ header {
 }
 .btn {
   border: 1px solid #b8bfb2;
-  border-radius: 8px;
+  border-radius: 4px;
   padding: 10px 14px;
-  background: #fffdf65e;
+  background: transparent;
 }
 .primary {
   background: var(--ink);
@@ -108,8 +107,19 @@ button:hover:enabled {
 }
 #toggle {
   width: 100%;
-  text-align: left;
-  margin: 6px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+}
+#toggle::after {
+  content: "+";
+  font: 24px var(--serif);
+}
+#toggle[aria-expanded="true"]::after {
+  content: "−";
 }
 #shelf.open {
   display: block;
@@ -122,8 +132,8 @@ button:hover:enabled {
 }
 .eyebrow {
   text-transform: uppercase;
-  letter-spacing: 0.16em;
-  font-size: 11px;
+  letter-spacing: 0.08em;
+  font-size: 13px;
   font-weight: 700;
 }
 .sideitem {
@@ -135,9 +145,16 @@ button:hover:enabled {
   font-weight: 400;
 }
 .sideitem.active {
-  background: #e6eadf;
-  border-radius: 6px;
-  border-color: transparent;
+  box-shadow: inset 2px 0 var(--gold);
+}
+.sideitem.active strong {
+  color: var(--gold);
+}
+.reading {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--muted);
 }
 .sideitem strong {
   display: block;
@@ -167,17 +184,16 @@ small {
   margin-top: 20px;
   width: 100%;
 }
-#main,
+#main {
+  padding: 24px 0;
+  min-width: 0;
+}
 dialog {
   background: #fffdf7;
   border: 1px solid var(--line);
   border-radius: 14px;
   padding: clamp(15px, 4vw, 48px);
   min-width: 0;
-}
-.heading {
-  background: url("./sprig.svg") right center/auto 100% no-repeat;
-  padding: 8px 21% 8px 0;
 }
 h1,
 h2,
@@ -188,11 +204,14 @@ h2,
   letter-spacing: -0.025em;
   margin: 12px 0;
 }
+h1, h2 {
+  text-wrap: balance;
+}
 h1 {
-  font-size: clamp(30px, 5vw, 50px);
+  font-size: clamp(34px, 5vw, 58px);
 }
 .heading p {
-  font: italic 20px var(--serif);
+  font: italic 21px var(--serif);
   margin: 0;
   color: var(--muted);
 }
@@ -218,18 +237,33 @@ h1 {
 .stat span {
   font-size: clamp(11px, 3vw, 13px);
 }
-.tabs {
-  gap: 16px;
-  margin-bottom: 18px;
-  border-bottom: 1px solid var(--line);
+#main > .heading {
+  margin-bottom: 24px;
 }
-.tab {
+#main > .heading h1 {
+  margin: 0 0 6px;
+}
+#tabStats, #tabRead {
+  text-decoration: underline;
+  text-underline-offset: 5px;
   color: var(--muted);
-  border-bottom: 2px solid transparent;
 }
-.tab.active {
-  color: var(--ink);
-  border-color: currentColor;
+#tabStats {
+  margin-left: auto;
+  flex: 0 0 auto;
+  padding: 0;
+}
+#main > .actions button.btn {
+  flex: 0 1 auto;
+}
+@media (max-width: 370px) {
+  #main > .actions button.btn {
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+  #tabStats {
+    font-size: 13px;
+  }
 }
 .actions,
 .grade {
@@ -247,8 +281,10 @@ h1 {
   line-height: 1.75;
 }
 .poem {
-  font-size: clamp(17px, 4.6vw, 23px);
-  margin: 28px 0;
+  font-size: clamp(17px, 4.4vw, 23px);
+  border-top: 1px solid var(--line);
+  padding-top: 1.25em;
+  margin: 22px 0;
   color: #282f28;
   padding-left: 0;
 }
@@ -347,17 +383,16 @@ footer {
     display: block;
   }
   #main {
+    padding: 4px 0 48px clamp(28px, 5vw, 72px);
+    border-left: 1px solid var(--line);
     min-height: 64vh;
-  }
-  .heading {
-    padding-right: 25%;
   }
   .actions button {
     flex: 0 1 auto;
     padding-inline: 20px;
   }
   .poem {
-    margin: 38px 0;
+    margin: 28px 0;
   }
 }
 .poem {
@@ -400,15 +435,23 @@ article > a {
   font-weight: 650;
 }
 .opening {
-  background: url(sprig.svg) right center/auto 95% no-repeat;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
   padding: 32px 0 16px;
 }
 #collections button {
   padding: 6px 11px;
-  border: 1px solid var(--line);
-  border-radius: 24px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 450;
 }
-#catalog [aria-pressed="true"] {
+#collections [aria-pressed="true"] {
+  border-color: var(--gold);
+  color: var(--gold);
+  font-weight: 650;
+}
+#catalog .btn[aria-pressed="true"] {
   background: var(--ink);
   color: var(--paper);
 }
@@ -493,9 +536,6 @@ article .poem {
   outline: none;
 }
 @media (max-width: 500px) {
-  .opening {
-    background-size: 18% auto;
-  }
   .search label {
     flex-basis: 100%;
   }

@@ -68,13 +68,13 @@ function mastered(p) {
   return lines(p).filter((_, i) => info(p, i).level >= 3).length;
 }
 function renderSide() {
-  $("dueCount").textContent = "· " + due().length;
+  const count = due().length;
+  $("dueCount").textContent = count ? " · " + count : "";
   $("library").innerHTML =
-    '<div class="eyebrow">Mon répertoire</div>' +
+    '<div class="eyebrow">Mes poèmes</div>' +
     db.poems
       .map((p) => {
         const n = lines(p).length,
-          m = mastered(p),
           seen = lines(p).filter((_, i) => info(p, i).attempts > 0).length;
         return /* HTML */ `<button
           class="sideitem ${p.id === db.selected ? "active" : ""}"
@@ -82,10 +82,7 @@ function renderSide() {
         >
           <strong>${esc(p.title)}</strong
           ><span class="small">${esc(p.author || "Auteur inconnu")}</span>
-          <div class="bar"><i style="width:${(100 * m) / n}%"></i></div>
-          <span class="small"
-            >${statusOf(p)} · ${seen}/${n} étudiés · ${m} consolidés</span
-          >
+          ${seen ? `<span class="reading">${seen}/${n} vers étudiés</span>` : ""}
         </button>`;
       })
       .join("");
@@ -121,6 +118,7 @@ function render() {
     content = /* HTML */ `<div class="actions">
         <button class="btn primary" id="learn">Apprendre</button
         ><button class="btn" id="recite">Réciter</button>
+        <button id="tabStats">Progression</button>
       </div>
       <div class="poem">
         ${p.text
@@ -163,11 +161,11 @@ function render() {
         .join("");
   }
   $("main").innerHTML = /* HTML */ `<div class="heading">
-      <div class="eyebrow">
-        Poème · ${String(db.poems.indexOf(p) + 1).padStart(2, "0")} · ${statusOf(p)}
-      </div>
       <h1>${esc(p.title)}</h1>
       <p>${esc(p.author || "Auteur inconnu")}</p>
+    </div>
+    ${mode === "stats" ? `<div class="topline">
+      <button id="tabRead">← Le poème</button><span class="small">${statusOf(p)}</span>
     </div>
     <div class="stats">
       <div class="stat">
@@ -180,21 +178,13 @@ function render() {
       </div>
       <div class="stat"><b>${d}</b><span class="small">À réviser</span></div>
     </div>
-    <nav class="tabs">
-      <button class="tab ${mode === "read" ? "active" : ""}" id="tabRead">
-        Le poème</button
-      ><button class="tab ${mode === "stats" ? "active" : ""}" id="tabStats">
-        Vers & progression
-      </button>
-    </nav>
+    ` : ""}
     ${content}`;
-  $("tabRead").onclick = () => {
-    mode = "read";
+  const switchView = $("tabStats") || $("tabRead");
+  switchView.onclick = () => {
+    mode = mode === "read" ? "stats" : "read";
     render();
-  };
-  $("tabStats").onclick = () => {
-    mode = "stats";
-    render();
+    ($("tabStats") || $("tabRead")).focus({ preventScroll: true });
   };
   if ($("learn"))
     $("learn").onclick = () =>
@@ -228,7 +218,7 @@ function start(cards, type) {
   window.scrollTo(0, 0);
   if (!cards.length) {
     $("main").innerHTML =
-      '<div class="eyebrow">Révisions</div><h1>Tout est à jour.</h1><p>Les vers déjà étudiés reviendront à leur échéance. En attendant, tu peux apprendre un nouveau poème.</p><button id="back" class="btn primary">Retour à la bibliothèque</button>';
+      '<h1>Tout est à jour.</h1><p>Les vers déjà étudiés reviendront à leur échéance. En attendant, tu peux apprendre un nouveau poème.</p><button id="back" class="btn primary">Retour à la bibliothèque</button>';
     $("back").onclick = render;
     return;
   }
@@ -253,8 +243,7 @@ function resetCard() {
 function renderSession() {
   window.scrollTo(0, 0);
   if (session.index >= session.cards.length) {
-    $("main").innerHTML = /* HTML */ `<div class="eyebrow">Séance terminée</div>
-      <h1>Encore quelques vers en mémoire.</h1>
+    $("main").innerHTML = /* HTML */ `<h1>Séance terminée</h1>
       <div class="stats">
         <div class="stat">
           <b>${session.done}</b><span class="small">Tentatives évaluées</span>
@@ -624,7 +613,7 @@ function authorDates(a) {
 function directory({ authors, poems }) {
   $("catalog").innerHTML =
     `<a class="directoryLink" href="#anthologie">← L’anthologie</a>
-    <div class="opening"><div class="eyebrow">Parcours littéraire</div><h1>${authors.length} voix de la poésie</h1></div>
+    <div class="opening"><h1>${authors.length} voix de la poésie</h1></div>
     <label>Rechercher un auteur, un mouvement ou une œuvre
       <input id="authorSearch" class="field" type="search" value="${esc(authorSearch)}" placeholder="Éluard, négritude, Liberté…">
     </label><p class="small" role="status" id="authorCount"></p>
@@ -667,8 +656,8 @@ function authorPage(a, poems) {
   const selected = a.selection.map((id) => available.find((p) => p.id === id));
   $("catalog").innerHTML = `<article>
     <a href="#auteurs">← Toutes les fiches</a>
-    <div class="heading"><div class="eyebrow">${esc(authorDates(a))} · ${esc(a.movement)}</div>
-      <h1>${esc(a.name)}</h1></div>
+    <div class="heading"><h1>${esc(a.name)}</h1>
+      <p>${esc(authorDates(a))} · ${esc(a.movement)}</p></div>
     <p class="lead">${esc(a.bio)}</p>
     ${
       selected.length
@@ -710,7 +699,7 @@ function browse(data) {
       .join("")}</select></label>`;
   };
   $("catalog").innerHTML =
-    `<div class="opening"><div class="eyebrow">Verso · Collections</div><h1>L’anthologie</h1><a class="directoryLink" href="#auteurs">Explorer les ${data.authors.length} fiches d’auteurs →</a></div>
+    `<div class="opening"><h1>L’anthologie</h1><a class="directoryLink" href="#auteurs">Explorer les ${data.authors.length} fiches d’auteurs →</a></div>
  <label id="collectionPicker">Collection<select class="field" id="collectionChoice">${["", ...Object.keys(collections)].map((c) => `<option value="${esc(c)}" ${collection === c ? "selected" : ""}>${esc(c || "Tout parcourir")}</option>`).join("")}</select></label>
  <div id="collections">${["", ...Object.keys(collections)].map((c) => `<button data-name="${esc(c)}" aria-pressed="${collection === c}">${esc(c || "Tout parcourir")}</button>`).join("")}</div>
  <div class="search"><label>Rechercher<input class="field" id="query" type="search" placeholder="Titre, auteur, vers…" value="${esc(query)}"></label>${select("author")}
@@ -757,7 +746,7 @@ function poemPage(p, authors) {
   const text = p.stanzas.map((s) => s.join("\n")).join("\n\n");
   const started = copy && lines(copy).some((_, i) => info(copy, i).attempts);
   $("catalog").innerHTML = `<article><a href="#anthologie">← L’anthologie</a>
- <div class="heading"><div class="eyebrow">${esc(p.book)}${p.year ? " · " + p.year : ""}</div><h1>${esc(p.title)}</h1>
+ <div class="heading"><h1>${esc(p.title)}</h1><p>${esc(p.book)}${p.year ? " · " + p.year : ""}</p>
  <button class="by" id="writer">${esc(p.author)} (${esc(authorDates(p))})</button>
  ${profile ? `<a class="directoryLink" href="#auteur/${esc(profile.id)}">Fiche de l’auteur →</a>` : ""}</div>
  <p class="lead">${esc(p.intro)}</p><p class="small">${description(p)} · ${p.words} mots<br>${esc([p.movement, ...p.themes].join(" · "))}</p>

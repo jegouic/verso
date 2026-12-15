@@ -665,3 +665,14 @@ article .authorWork:hover {
 .tiles { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1rem 0; }
 .tiles.selected { padding: .8rem 0; border-bottom: 1px solid var(--line); }
 .tiles button { white-space: normal; text-align: left; }
+
+.memory {
+  border-block: 1px solid #244c392b;
+  padding: 1rem 0;
+  margin: 1rem 0 2rem;
+}
+.memory h2 { margin: .6rem 0; }
+.memory label { display: grid; gap: .35rem; margin-bottom: .8rem; }
+.memory :is(select,input,summary,button) { min-height: 44px; max-width: 100%; }
+.memory summary { cursor: pointer; padding-block: .7rem; }
+#cue { white-space: pre-line; }

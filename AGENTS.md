@@ -26,3 +26,9 @@ Verso aide à retenir des poèmes par rappel actif. Privilégier la lecture, le 
 - Garder le choix des exercices, les seuils et la reprise dans `js/learning.js`, la comparaison dans `js/correction.js`, les dates dans `js/scheduler.js` et les interactions dans `js/app.js`. Vérifier les nouvelles données à l’import dans `js/storage.js`.
 - Une déclaration de niveau, une remise en ordre ou un indice ne valide jamais un rappel autonome. Distinguer une autoévaluation après récitation de la consultation d’un indice. Réserver la validation du poème à une restitution intégrale autonome.
 - Conserver les indices de vers de la copie privée et la version de `guide`. Tester la reprise en cours de saisie et de correction. Exécuter `node --test tests/learning.mjs` et `python3 tests/guided.py` en complément des parcours existants. Voir [le moteur pédagogique](APPRENTISSAGE.md).
+
+## Répétition espacée
+
+- Garder ts-fsrs local, avec sa licence, dans `js/vendor`. Passer par `js/scheduler.js` pour les cartes et par `js/reviews.js` pour la file. Vérifier les changements de version sur une copie de la sauvegarde et actualiser le cache.
+- Conserver une seule carte par vers. Un oubli ou un indice pendant un rappel impose À revoir. Ne pas noter les exercices intermédiaires. Conserver les événements et les réglages dans les exports.
+- Lire [Mémoire](MEMOIRE.md), exécuter `node --test tests/*.mjs` et compléter la recette par `python3 tests/reviews.py` et `python3 tests/update.py`.

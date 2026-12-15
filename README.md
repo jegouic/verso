@@ -12,6 +12,8 @@ Le prototype monolithique est séparé en HTML, CSS et modules JavaScript. Sur t
 
 **Vers par vers** conserve la séance libre de six vers au plus. **Réciter** parcourt le texte un vers à la fois. **Réviser aujourd’hui** rassemble les vers échus du répertoire actif. Ces commandes restent indépendantes du parcours guidé. **Progression** détaille les niveaux et les passages travaillés.
 
+**Commencer mes révisions** propose une séance du répertoire, avec les passages échus en priorité. Récite de mémoire puis compare, ou écris ta réponse. Ouvre **Prévisions et réglages** pour choisir la durée, la limite de nouveautés, le mode et la rétention. Voir [le fonctionnement de la mémoire et la migration](MEMOIRE.md).
+
 ## Installation et utilisation hors ligne
 
 Ouvrir la page GitHub Pages en HTTPS avec une connexion et attendre « Disponible hors connexion » en bas de page.
@@ -27,7 +29,7 @@ Dans **••• → Sauvegarde**, exporter régulièrement le fichier JSON. Il 
 
 Le stockage dépend du navigateur, du profil et de l’origine. Une application installée peut utiliser un espace distinct. Transférer alors la sauvegarde par export et import. Effacer les données du site ou manquer d’espace peut entraîner une perte de données. Une sauvegarde téléchargée reste la meilleure protection.
 
-Au premier lancement sur la même origine, Verso reprend `verso-v1` sans le supprimer. Le format `verso-v2` enveloppe les données dans `{version: 2, data: …}`. Les clés de progression combinent l’identifiant du poème et l’index du vers hors lignes vides, à partir de zéro. Les échéances sont en millisecondes Unix. Une copie de l’état précédent est conservée dans `verso-v2-backup`. Si le contenu est illisible, l’application tente de récupérer une copie et suspend les écritures automatiques. Exporter la copie, la vérifier puis la réimporter. En cas de conflit entre onglets, exporter avant de recharger.
+Au premier lancement sur la même origine, Verso reprend `verso-v1` sans le supprimer. La clé historique `verso-v2` contient désormais `{version: 3, data: …}`. Les clés de progression combinent l’identifiant du poème et l’index du vers hors lignes vides, à partir de zéro. Les échéances sont en millisecondes Unix. Une copie de l’état précédent est conservée dans `verso-v2-backup`. Si le contenu est illisible, l’application tente de récupérer une copie et suspend les écritures automatiques. Exporter la copie, la vérifier puis la réimporter. En cas de conflit entre onglets, exporter avant de recharger.
 
 ## Développement et tests
 
@@ -57,7 +59,7 @@ La lecture est libre. L’ajout copie le texte dans **Mon répertoire**. Commenc
 
 Le parcours guidé passe en révision après une récitation intégrale autonome. « Maîtrisé » suppose aussi que chaque vers a atteint le niveau 3. Les révisions restent dues selon le calendrier habituel.
 
-Les trois poèmes initiaux figurent à la fois dans l’anthologie et dans le répertoire par défaut. Les fiches retrouvent les vers déjà appris grâce aux mêmes identifiants. Si un poème quitte le catalogue, sa copie dans le répertoire reste lisible et révisable. Un favori seul conserve uniquement l’identifiant et disparaît de la liste des favoris visibles en cas de retrait. Les textes personnels et les copies du catalogue ne sont jamais publiés. Le champ facultatif `favorites` des sauvegardes v2 contient les identifiants favoris. Les anciennes sauvegardes sans ce champ restent lisibles. Un changement du catalogue laisse les copies intactes. Pour une future synchronisation Supabase, les relations par compte pourront réutiliser ces identifiants et les index de vers de la copie privée. Aucune connexion distante ni résolution de conflits entre appareils n’est active.
+Les trois poèmes initiaux figurent à la fois dans l’anthologie et dans le répertoire par défaut. Les fiches retrouvent les vers déjà appris grâce aux mêmes identifiants. Si un poème quitte le catalogue, sa copie dans le répertoire reste lisible et révisable. Un favori seul conserve uniquement l’identifiant et disparaît de la liste des favoris visibles en cas de retrait. Les textes personnels et les copies du catalogue ne sont jamais publiés. Le champ facultatif `favorites` des sauvegardes contient les identifiants favoris. Les anciennes sauvegardes sans ce champ restent lisibles. Un changement du catalogue laisse les copies intactes. Pour une future synchronisation Supabase, les relations par compte pourront réutiliser ces identifiants et les index de vers de la copie privée. Aucune connexion distante ni résolution de conflits entre appareils n’est active.
 
 Pour les poèmes en prose comme [Enivrez-vous](https://jegouic.github.io/verso/#poeme/charles-baudelaire-enivrez-vous), la lecture conserve les paragraphes. Chaque entrée de `stanzas` représente un paragraphe, chaque élément un passage à mémoriser. Les passages sont réunis par des espaces à la lecture. Leur ordre détermine les clés de progression, comme pour les vers.
 

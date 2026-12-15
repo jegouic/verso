@@ -1,4 +1,47 @@
 {
+  "Les grands classiques de la poésie française": [
+    "paul-eluard-liberte",
+    "guillaume-apollinaire-le-pont-mirabeau",
+    "pierre-de-ronsard-a-cassandre-mignonne-allons-voir-si-la-rose",
+    "rimbaud",
+    "arthur-rimbaud-le-bateau-ivre",
+    "paul-verlaine-mon-reve-familier",
+    "hugo",
+    "alphonse-de-lamartine-lisolement",
+    "rene-francois-sully-prudhomme-ce-qui-dure",
+    "germain-nouveau-le-baiser-ii",
+    "germain-nouveau-les-baisers",
+    "germain-nouveau-lame",
+    "germain-nouveau-dernier-madrigal",
+    "antoine-vincent-arnault-la-feuille",
+    "sophie-d-arbouville-la-grand-mere",
+    "sophie-d-arbouville-lhirondelle",
+    "alfred-de-musset-chanson-jai-dit-a-mon-coeur",
+    "marceline-desbordes-valmore-quen-avez-vous-fait",
+    "victor-hugo-il-faut-que-le-poete",
+    "auguste-angellier-les-caresses-des-yeux",
+    "jean-pierre-claris-de-florian-plaisir-damour",
+    "theophile-gautier-a-deux-beaux-yeux",
+    "pierre-de-ronsard-quand-vous-serez-bien-vieille",
+    "pierre-de-ronsard-bonjour-mon-coeur",
+    "jean-de-la-fontaine-eloge-de-lamour",
+    "jean-de-la-fontaine-le-lievre-et-la-tortue",
+    "voltaire-lenfant-prodigue-ii",
+    "felix-arvers-lamour-cache",
+    "paul-verlaine-compagne-savoureuse-et-bonne",
+    "paul-verlaine-art-poetique",
+    "victor-hugo-aimons-toujours-aimons-encore",
+    "charles-baudelaire-spleen-ii-jai-plus-de-souvenirs-que-si-javais-mille-ans",
+    "charles-baudelaire-je-tadore-a-legal-de-la-voute-nocturne",
+    "charles-baudelaire-hymne",
+    "alfred-de-musset-tristesse",
+    "alfred-de-musset-la-nuit-de-mai",
+    "victor-hugo-rosa-fachee",
+    "victor-hugo-o-mes-lettres-damour",
+    "victor-hugo-lorsque-lenfant-parait",
+    "pierre-corneille-chanson-i-si-je-perds-bien-des-maitresses",
+    "pierre-corneille-chanson-ii-toi-qui-pres-dun-beau-visage"
+  ],
   "Les incontournables": [
     "arthur-rimbaud-sensation",
     "charles-baudelaire-correspondances",
@@ -59,7 +102,24 @@
     "paul-eluard-la-courbe-de-tes-yeux",
     "joachim-du-bellay-si-nostre-vie-est-moins-quune-journee",
     "alfred-de-musset-chanson-de-fortunio",
-    "louise-labe-ne-reprenez-dames-si-jai-ayme"
+    "louise-labe-ne-reprenez-dames-si-jai-ayme",
+    "germain-nouveau-le-baiser-ii",
+    "germain-nouveau-les-baisers",
+    "germain-nouveau-lame",
+    "germain-nouveau-dernier-madrigal",
+    "alfred-de-musset-chanson-jai-dit-a-mon-coeur",
+    "marceline-desbordes-valmore-quen-avez-vous-fait",
+    "auguste-angellier-les-caresses-des-yeux",
+    "jean-pierre-claris-de-florian-plaisir-damour",
+    "theophile-gautier-a-deux-beaux-yeux",
+    "pierre-de-ronsard-bonjour-mon-coeur",
+    "felix-arvers-lamour-cache",
+    "paul-verlaine-compagne-savoureuse-et-bonne",
+    "victor-hugo-aimons-toujours-aimons-encore",
+    "charles-baudelaire-je-tadore-a-legal-de-la-voute-nocturne",
+    "charles-baudelaire-hymne",
+    "pierre-corneille-chanson-i-si-je-perds-bien-des-maitresses",
+    "pierre-corneille-chanson-ii-toi-qui-pres-dun-beau-visage"
   ],
   "Les grandes voix féminines": [
     "anna-de-noailles-jai-tant-reve-par-vous",
@@ -95,7 +155,10 @@
     "louise-labe-ne-reprenez-dames-si-jai-ayme",
     "cecile-sauvage-je-me-souviens-de-mon-enfance",
     "anna-de-noailles-je-dormais-je-meveille",
-    "anna-de-noailles-jespere-de-mourir"
+    "anna-de-noailles-jespere-de-mourir",
+    "sophie-d-arbouville-la-grand-mere",
+    "sophie-d-arbouville-lhirondelle",
+    "marceline-desbordes-valmore-quen-avez-vous-fait"
   ],
   "Les Fleurs du mal": [
     "charles-baudelaire-correspondances",
@@ -118,7 +181,9 @@
     "charles-baudelaire-lhorloge",
     "charles-baudelaire-a-une-passante",
     "charles-baudelaire-le-vin-des-amants",
-    "charles-baudelaire-linvitation-au-voyage"
+    "charles-baudelaire-linvitation-au-voyage",
+    "charles-baudelaire-spleen-ii-jai-plus-de-souvenirs-que-si-javais-mille-ans",
+    "charles-baudelaire-je-tadore-a-legal-de-la-voute-nocturne"
   ],
   "Voyage et évasion": [
     "arthur-rimbaud-sensation",
@@ -170,7 +235,9 @@
     "christine-de-pizan-quelque-chiere-que-je-face",
     "francois-de-malherbe-consolation-a-monsieur-du-perier",
     "cecile-sauvage-je-me-souviens-de-mon-enfance",
-    "anna-de-noailles-je-dormais-je-meveille"
+    "anna-de-noailles-je-dormais-je-meveille",
+    "charles-baudelaire-spleen-ii-jai-plus-de-souvenirs-que-si-javais-mille-ans",
+    "alfred-de-musset-tristesse"
   ],
   "Nature et contemplation": [
     "charles-baudelaire-correspondances",
@@ -204,7 +271,9 @@
     "paul-eluard-la-courbe-de-tes-yeux",
     "pierre-de-ronsard-a-un-aubespin",
     "pierre-de-ronsard-chanson-pour-boire-dessus-lherbe-tendre",
-    "anna-de-noailles-jespere-de-mourir"
+    "anna-de-noailles-jespere-de-mourir",
+    "antoine-vincent-arnault-la-feuille",
+    "sophie-d-arbouville-lhirondelle"
   ],
   "Les poèmes courts": [
     "hugo",
@@ -231,7 +300,10 @@
     "nicolas-boileau-enigme",
     "nicolas-boileau-lamateur-dhorloges",
     "paul-eluard-lamoureuse",
-    "cecile-sauvage-je-me-souviens-de-mon-enfance"
+    "cecile-sauvage-je-me-souviens-de-mon-enfance",
+    "jean-pierre-claris-de-florian-plaisir-damour",
+    "jean-de-la-fontaine-eloge-de-lamour",
+    "charles-baudelaire-je-tadore-a-legal-de-la-voute-nocturne"
   ],
   "Les grands défis": [
     "arthur-rimbaud-le-bateau-ivre",
@@ -261,6 +333,9 @@
     "francois-de-malherbe-consolation-a-monsieur-du-perier",
     "paul-eluard-liberte",
     "pierre-de-ronsard-a-un-aubespin",
-    "anna-de-noailles-jespere-de-mourir"
+    "anna-de-noailles-jespere-de-mourir",
+    "germain-nouveau-dernier-madrigal",
+    "sophie-d-arbouville-lhirondelle",
+    "alfred-de-musset-la-nuit-de-mai"
   ]
 }

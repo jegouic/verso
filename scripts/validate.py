@@ -53,6 +53,8 @@ def validate(poems, collections, update=False):
         check("year" in p and (p["year"] is None or
               type(p["year"]) is int and p["birth"] <= p["year"] <= datetime.date.today().year), key)
         check(isinstance(p.get("stanzas"), list) and p["stanzas"] and all(map(array,p["stanzas"])), key)
+        if "speakers" in p:
+            check(array(p["speakers"]) and len(p["speakers"]) == len(p["stanzas"]), key)
         lines = [v for stanza in p["stanzas"] for v in stanza]
         check(all(len(v.splitlines()) == 1 and "\n" not in v and "\r" not in v for v in lines), key)
         if key in initial:

@@ -917,6 +917,10 @@ function results({ poems, collections, authors }) {
   $("count").textContent = list.length
     ? list.length + " poème" + (list.length > 1 ? "s" : "")
     : "Aucun poème. Essaie d’élargir ta recherche.";
+  if (collection === classics) {
+    const order = collections[classics];
+    list.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+  }
   $("cards").innerHTML = list
     .map(
       (p) =>
@@ -1009,6 +1013,8 @@ function byAuthor(name) {
   location.hash = "anthologie";
 }
 
+const classics = "Les grands classiques de la poésie française";
+
 function browse(data) {
   const { poems, collections } = data;
   const select = (k) => {
@@ -1036,6 +1042,7 @@ function browse(data) {
   };
   $("collectionChoice").onchange = (e) => chooseCollection(e.target.value);
   function chooseCollection(name) {
+    history.replaceState(null, "", name === classics ? "#grands-classiques" : "#anthologie");
     collection = name;
     $("collectionChoice").value = name;
     for (const b of $("collections").children)
@@ -1058,6 +1065,7 @@ function browse(data) {
   };
   $("clear").onclick = () => {
     filters = {};
+    history.replaceState(null, "", "#anthologie");
     collection = query = "";
     onlyFavorites = false;
     browse(data);
@@ -1080,7 +1088,7 @@ function poemPage(p, authors) {
  ${copy ? '<button class="btn" id="openCopy">' + (copy.archived ? "Restaurer dans mon répertoire" : "Voir dans mon répertoire") + '</button>' : '<button class="btn" id="enroll">Ajouter à mon répertoire</button>'}
  <button id="heart" class="btn" aria-pressed="${!!favorite(p)}">${favorite(p) ? "Retirer des favoris" : "Ajouter aux favoris"}</button></div>
  ${copy && copy.text !== text ? "<p>Ton répertoire conserve une autre version. Tu apprendras cette copie personnelle.</p>" : ""}
- <div class="poem">${isProse(p) ? proseHTML(p.stanzas) : p.stanzas.map((s, i) => `${p.envoi && i === p.stanzas.length - 1 ? '<div class="eyebrow">Envoi</div>' : ""}<p>${s.map((v) => `<span>${esc(v)}</span>`).join("")}</p>`).join("")}</div>
+ <div class="poem">${isProse(p) ? proseHTML(p.stanzas) : p.stanzas.map((s, i) => `${p.speakers ? `<div class="eyebrow">${esc(p.speakers[i])}</div>` : ""}${p.envoi && i === p.stanzas.length - 1 ? '<div class="eyebrow">Envoi</div>' : ""}<p>${s.map((v) => `<span>${esc(v)}</span>`).join("")}</p>`).join("")}</div>
  <a href="${esc(p.source)}" target="_blank" rel="noopener">Source · ${esc(p.edition)}</a><p class="small">${esc(p.rights)}</p></article>`;
   function enroll() {
     if (!member(p)) {
@@ -1128,6 +1136,7 @@ async function route() {
   const active =
     hash === "#auteurs" ||
     hash.startsWith("#auteur/") ||
+    hash === "#grands-classiques" ||
     hash === "#anthologie" ||
     hash.startsWith("#poeme/");
   $("personal").hidden = active;
@@ -1155,6 +1164,12 @@ async function route() {
     $("catalog").textContent =
       "Catalogue indisponible. Recharge la page en ligne.";
     return;
+  }
+  if (hash === "#grands-classiques") {
+    filters = {};
+    query = "";
+    onlyFavorites = false;
+    collection = classics;
   }
   const p = data.poems.find((x) => hash === "#poeme/" + x.id);
   const author = data.authors.find((a) => hash === "#auteur/" + a.id);

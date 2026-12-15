@@ -117,6 +117,15 @@ with sync_playwright() as pw:
         page.wait_for_selector("#recite")
         assert page.locator("#main .poem p").all_text_contents() == paragraphs
         assert data()["progress"]["charles-baudelaire-enivrez-vous:0"]["attempts"] == 1
+        page.goto("http://127.0.0.1:3000/verso/#grands-classiques")
+        page.wait_for_selector("#cards a")
+        assert page.locator("#cards a").count() == 41
+        assert page.locator("#cards a").first.get_attribute("href") == "#poeme/paul-eluard-liberte"
+        fits()
+        page.click('a[href="#poeme/alfred-de-musset-la-nuit-de-mai"]')
+        page.wait_for_selector("article .poem .eyebrow")
+        assert page.locator("article .poem .eyebrow").all_text_contents() == ["La muse", "Le poète"] * 5
+        fits()
         assert not errors, errors
         ctx.close()
     browser.close()

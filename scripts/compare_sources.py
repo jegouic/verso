@@ -1,4 +1,6 @@
 """Comparer les textes à leurs transcriptions téléchargées séparément."""
+import csv
+from functools import lru_cache
 import json
 import re
 import sys
@@ -18,7 +20,26 @@ def manuscript(path):
             for stanza in group.findall(".//{*}lg")]
 
 
+@lru_cache(maxsize=2)
+def archive(path):
+    with path.open(encoding="utf8") as file:
+        return list(csv.reader(file))
+
+
 def extract(p, folder, corpus):
+    if "csvRow" in p:
+        row = archive(folder / p["source"].split("/")[-1])[p["csvRow"]]
+        check(row[0] == p["author"], p["id"])
+        blocks = re.split(r"\n\s*\n", row[-1].strip())
+        if blocks[0] in ("xxFable XVI, Livre V.", "Sonnet.", "Romance."):
+            blocks.pop(0)
+        if blocks[-1] == "Paris, mai 1842.":
+            blocks.pop()
+        if "speakers" in p:
+            check(blocks[::2] == p["speakers"], p["id"])
+            blocks = blocks[1::2]
+        return [[line.rstrip() for line in block.splitlines()] for block in blocks]
+
     if p["id"] == "guillaume-apollinaire-le-pont-mirabeau":
         return manuscript(folder / "recueilpoetique_alcools.xml")
     if p["author"] == "Louise Labé":

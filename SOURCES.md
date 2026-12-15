@@ -1,20 +1,27 @@
 # Sources et méthode
 
-L’anthologie réunit 128 textes de 27 auteurs, dont 34 textes de 11 poétesses. Les 27 premières fiches présentent chacune une voix différente. Le choix de cinq textes de Renée Vivien couvre la solitude, la strophe saphique, le sonnet, l’hymne et la déclaration amoureuse. Les 25 autres textes ont quitté le catalogue. Leurs identifiants restent réservés. Les copies personnelles et la progression sont conservées.
+L’anthologie réunit 161 textes de 37 auteurs, dont 37 textes de 12 poétesses. Les 27 premières fiches présentent chacune une voix différente. Le choix de cinq textes de Renée Vivien couvre la solitude, la strophe saphique, le sonnet, l’hymne et la déclaration amoureuse. Les 25 autres textes ont quitté le catalogue. Leurs identifiants restent réservés. Les copies personnelles et la progression sont conservées.
 
 Les trois poèmes historiques reprennent exactement les titres, les vers, les sources et les identifiants de `data/initial.json`. Le contrôle compare ces fiches à la version initiale de Verso. Les pages de référence externes n’ont pas pu être revérifiées.
 
 ## Parcours des 30 auteurs
 
-Les notices biographiques et les rapprochements littéraires sont des choix éditoriaux. Chaque fiche oriente vers des poèmes de Verso ou vers des titres à rechercher séparément, dont certains recueils et essais. Les liens BnF ouvrent une recherche par nom. Ils ne constituent pas une vérification des éditions. Les références seules ne comptent pas dans les 128 textes.
+Les notices biographiques et les rapprochements littéraires sont des choix éditoriaux. Chaque fiche oriente vers des poèmes de Verso ou vers des titres à rechercher séparément, dont certains recueils et essais. Les liens BnF ouvrent une recherche par nom. Ils ne constituent pas une vérification des éditions. Les références seules ne comptent pas dans les 161 textes.
 
-Sur les 30 auteurs, 17 ont trois à cinq textes sélectionnés et Malherbe en a un. Les deux autres textes de Malherbe repérés dans *French Lyrics* présentent un refrain abrégé ou un vers manifestement tronqué. Élisa Mercœur attend une transcription fiable. Les onze autres fiches sans texte concernent des œuvres protégées ou nécessitant un examen particulier des droits, notamment pour Robert Desnos. Aucun texte de ces auteurs n’est reproduit.
+Sur les 30 auteurs, 17 ont trois à cinq textes sélectionnés sur leur fiche et Malherbe en a un. Les deux autres textes de Malherbe repérés dans *French Lyrics* présentent un refrain abrégé ou un vers manifestement tronqué. Élisa Mercœur attend une transcription fiable. Les onze autres fiches sans texte concernent des œuvres protégées ou nécessitant un examen particulier des droits, notamment pour Robert Desnos. Aucun texte de ces auteurs n’est reproduit.
+
+## Les grands classiques de la poésie française
+
+La [liste de départ](https://www.poesie-francaise.fr/les-grands-classiques-de-la-poesie-francaise/) compte 43 titres. La collection reprend 38 correspondances identifiées, dont sept déjà dans Verso. Elle propose les deux *Chansons* de Corneille, sans pouvoir déterminer laquelle désigne la liste, et s’ouvre sur *Liberté* de Paul Éluard. Les trois titres d’Aragon figurent en bibliographie. *Es-tu brune ou blonde ?* attend une source vérifiable.
+
+Les indications de forme, la date en fin de poème chez Hugo et l’épigraphe italienne d’*Ô mes lettres d’amour* sont écartées des exercices. Dans *La Nuit de mai*, les noms des interlocuteurs figurent sur la fiche et sont exclus du décompte des vers.
 
 ## Transcriptions
 
-Wikisource et Gallica étaient inaccessibles directement pendant la constitution du catalogue. Les vers proviennent des fichiers suivants. Les liens Gutenberg des fiches désignent les livres. Les fichiers de travail viennent des dépôts GITenberg. Pour reproduire la comparaison, télécharger les douze fichiers dans un même dossier en conservant leurs noms, puis lancer `python3 -B scripts/compare_sources.py chemin/du/dossier`.
+Wikisource et Gallica étaient inaccessibles directement pendant la constitution du catalogue. Les vers proviennent des fichiers suivants. Les liens Gutenberg des fiches désignent les livres. Les fichiers de travail viennent des dépôts GITenberg. Pour reproduire la comparaison, télécharger les quatorze fichiers dans un même dossier en conservant leurs noms, puis lancer `python3 -B scripts/compare_sources.py chemin/du/dossier`.
 
-- [French Poetry Corpus, Marion Fechino et collaborateurs](https://github.com/MarionFech/French-Poetry-Corpus) — [French_poetry_corpus.json](https://raw.githubusercontent.com/MarionFech/French-Poetry-Corpus/a0bd09abbc87f1471bd02a5151f0cca04b8530f3/French_poetry_corpus.json), 84 textes. La fiche donne le recueil et la clé du poème. Le fichier volumineux peut nécessiter un téléchargement. Les clés des titres ont parfois perdu des signes ou des capitales. Les titres affichés sont éditorialisés.
+- Poésie française, copie collectée en avril 2024 par NLPoetry. [poem_data.csv](https://raw.githubusercontent.com/Romain-Jochum/NLPoetry/e261d550937df36f5fe4c43fa4e9e3c475fb8074/web-scraping/poem_data.csv) fournit 28 textes et [poem_data_with_theme.csv](https://raw.githubusercontent.com/Romain-Jochum/NLPoetry/e261d550937df36f5fe4c43fa4e9e3c475fb8074/web-scraping/poem_data_with_theme.csv) fournit *Rosa fâchée*. Le numéro d’entrée compte les enregistrements CSV à partir de zéro pour l’en-tête. Seule la dernière colonne sert à transcrire les vers.
+- [French Poetry Corpus, Marion Fechino et collaborateurs](https://github.com/MarionFech/French-Poetry-Corpus) — [French_poetry_corpus.json](https://raw.githubusercontent.com/MarionFech/French-Poetry-Corpus/a0bd09abbc87f1471bd02a5151f0cca04b8530f3/French_poetry_corpus.json), 88 textes. La fiche donne le recueil et la clé du poème. Le fichier volumineux peut nécessiter un téléchargement. Les clés des titres ont parfois perdu des signes ou des capitales. Les titres affichés sont éditorialisés.
 - [55554-0.txt](https://raw.githubusercontent.com/GITenberg/Le-reve-et-la-vie-Les-filles-du-feu-La-boheme-galante_55554/master/55554-0.txt) — Nerval, cinq sonnets des *Chimères*.
 - [68327-0.txt](https://raw.githubusercontent.com/GITenberg/Le-livre-des-enfants_68327/master/68327-0.txt) — Desbordes-Valmore, cinq textes du *Livre des enfants*. La transcription signale des corrections mineures possibles de ponctuation.
 - [17941-8.txt](https://raw.githubusercontent.com/GITenberg/Fables-de-La-FontaineTome-Premier_17941/master/17941-8.txt) — La Fontaine, sept fables du premier livre.
